@@ -8,6 +8,7 @@ import { EggMenu } from "@/components/site/EggMenu";
 import { ConfirmHost } from "@/components/site/ConfirmBox";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { TermsNotice } from "@/components/site/TermsNotice";
+import { AutoSignIn } from "@/components/site/AccountMenu";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { HEAD_SCRIPT, SeasonProvider } from "@/components/site/ThemeContext";
 import { ThemeLayer, ThemedGarland } from "@/components/site/ThemeLayer";
@@ -52,6 +53,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SeasonProvider season={season}>
         <ScoresProvider initialUser={session?.user ?? null}>
           <SiteHeader />
+          <AutoSignIn />
           <ThemedGarland />
           <Notices />
           <main className="relative mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8">{children}</main>

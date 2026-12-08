@@ -4,11 +4,11 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useScores } from "@/components/ScoresProvider";
-import { UserAvatar } from "@/components/UserLook";
 import { Logo } from "./Logo";
 import { ThemeMenu } from "./ThemeMenu";
 import { useSeason } from "./ThemeContext";
 import { SoundToggle } from "./SeasonFx";
+import { AccountMenu } from "./AccountMenu";
 
 /** The menu bar: every part of Jace Live. `match` decides which item is lit up. */
 const LINKS: { href: string; label: string; icon: string; signedIn?: boolean; match?: (p: string) => boolean }[] = [
@@ -75,23 +75,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-1">
           <SoundToggle season={season} />
           <ThemeMenu />
-          {user ? (
-            <Link
-              href="/profile"
-              aria-current={pathname === "/profile" ? "page" : undefined}
-              className="flex items-center gap-2 rounded-full border border-line bg-panel py-1 pl-1 pr-1 text-sm font-medium transition-colors hover:bg-accent/10 2xl:pr-3"
-            >
-              <UserAvatar userId={user.id} name={user.displayName || user.username} picture={user.picture} size={26} />
-              <span className="hidden max-w-32 truncate 2xl:inline">{user.displayName || user.username}</span>
-            </Link>
-          ) : (
-            <a
-              href={signInHref(pathname)}
-              className="flex h-9 items-center gap-2 rounded-full bg-accent px-4 text-sm font-semibold text-on-accent shadow-sm transition-colors hover:bg-accent-hover"
-            >
-              Sign in
-            </a>
-          )}
+          <AccountMenu pathname={pathname} />
         </div>
       </div>
     </header>

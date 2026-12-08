@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { JaceUnauthorized, JaceUnavailable, getUserInfo } from "@/lib/jace";
 import { profileStore } from "@/lib/db/profiles";
 import { clearSessionCookie, getSession, setSessionCookie } from "@/lib/session";
+import { getAccounts, setAccountsCookie, withoutAccount } from "@/lib/accounts";
 
 /**
  * Re-checks the signed-in account with Jace (called once per page load).
@@ -16,6 +17,7 @@ export async function GET(): Promise<NextResponse> {
     if (info.banned) {
       const res = NextResponse.json({ user: null, banned: true });
       clearSessionCookie(res);
+      setAccountsCookie(res, withoutAccount(await getAccounts(), session.user.id));
       return res;
     }
     const displayName = await profileStore()

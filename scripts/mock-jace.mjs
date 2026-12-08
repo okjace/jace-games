@@ -41,6 +41,7 @@ const SOCIAL_FRIENDS = {
 };
 const externalIds = new Set();
 const codes = new Map(); // code -> account
+let jaceSession = "oldplayer"; // who's signed in to mock Jace (prompt=none uses it)
 const tokens = new Map([["mock-access-token", USER], ["mock-access-token-friend", FRIEND]]);
 
 const json = (res, status, body) => {
@@ -61,8 +62,29 @@ createServer(async (req, res) => {
   const authed = !!me;
   console.log(req.method, url.pathname + url.search);
 
-  if (url.pathname === "/oauth/authorize") {
+  // Who's signed in to (mock) Jace in this browser: GET /_jace?as=friend|oldplayer|none.
+  if (url.pathname === "/_jace") {
     const as = url.searchParams.get("as");
+    jaceSession = as && ACCOUNTS[as] ? as : null;
+    return json(res, 200, { signedIn: jaceSession });
+  }
+  if (url.pathname === "/oauth/authorize") {
+    const prompt = url.searchParams.get("prompt");
+    // prompt=none: straight back with a code when signed in to Jace, else login_required (no screen).
+    if (prompt === "none") {
+      const back = new URL(url.searchParams.get("redirect_uri"));
+      back.searchParams.set("state", url.searchParams.get("state"));
+      if (!jaceSession) back.searchParams.set("error", "login_required");
+      else {
+        const code = randomUUID();
+        codes.set(code, ACCOUNTS[jaceSession]);
+        back.searchParams.set("code", code);
+      }
+      res.writeHead(302, { Location: back.toString() });
+      return res.end();
+    }
+    const as = url.searchParams.get("as");
+    if (as && ACCOUNTS[as]) jaceSession = as;
     if (!as || !ACCOUNTS[as]) {
       const links = Object.keys(ACCOUNTS)
         .map((name) => {

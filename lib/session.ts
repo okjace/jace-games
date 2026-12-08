@@ -73,7 +73,10 @@ export function clearSessionCookie(res: NextResponse): void {
   res.cookies.set(SESSION_COOKIE, "", { ...cookieOptions, maxAge: 0 });
 }
 
-export function setStateCookie(res: NextResponse, value: { state: string; next: string }): void {
+/** What a sign-in started with: where to go after, and whether it was the quiet automatic one. */
+export type SignInState = { state: string; next: string; silent?: boolean };
+
+export function setStateCookie(res: NextResponse, value: SignInState): void {
   res.cookies.set(STATE_COOKIE, seal(value), { ...cookieOptions, maxAge: 10 * 60 });
 }
 

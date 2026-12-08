@@ -28,13 +28,15 @@ export function clientCredentials(): { clientId: string; clientSecret: string } 
   return { clientId, clientSecret };
 }
 
-export function authorizeUrl(opts: { redirectUri: string; state: string }): string {
+/** prompt: "none" signs in quietly (or comes back with an error); "select_account" shows Jace's account picker. */
+export function authorizeUrl(opts: { redirectUri: string; state: string; prompt?: "none" | "select_account" }): string {
   const url = new URL(`${JACE_URL}/oauth/authorize`);
   url.searchParams.set("response_type", "code");
   url.searchParams.set("client_id", clientCredentials().clientId);
   url.searchParams.set("redirect_uri", opts.redirectUri);
   url.searchParams.set("scope", "profile scores");
   url.searchParams.set("state", opts.state);
+  if (opts.prompt) url.searchParams.set("prompt", opts.prompt);
   return url.toString();
 }
 
