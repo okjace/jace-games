@@ -157,7 +157,7 @@ export function OpsHost({ view, secondsLeft, onScores }: { view: HostView; secon
           🤖 bots fill teams to 3: {bots ? "on" : "off"}
         </button>
         <p className="mt-auto text-xs text-muted">
-          {mode === "beacon" ? "freeze tag only, no weapons! plant the beacon or freeze the whole other team." : "bring their flag home while urs is safe. frozen players thaw in 5 secs."} right ansers = shop coins.
+          {mode === "beacon" ? "freeze tag only, no weapons! plant the beacon or freeze the whole other team." : "bring their flag home while urs is safe. frozen players thaw in 5 secs."} right answers = shop coins.
         </p>
       </div>
     </div>
@@ -180,7 +180,7 @@ export function Banner({ snap, big = false, at }: { snap: OpsSnapshot; big?: boo
   const now = at ?? snap.t;
   const secs = (t: number) => Math.max(0, Math.ceil((t - now) / 1000));
   let text: string | null = null;
-  if (snap.phase === "over" && snap.winner !== null) text = `🏆 ${TEAM_INFO[snap.winner].icon} ${TEAM_INFO[snap.winner].name} wins!!`;
+  if (snap.phase === "over" && snap.winner !== null) text = `🏆 ${TEAM_INFO[snap.winner].icon} ${TEAM_INFO[snap.winner].name} wins!`;
   else if (snap.mode === "beacon" && snap.phase === "buy") text = `🛒 shop time! go in ${secs(snap.phaseEnds)}`;
   else if (snap.mode === "beacon" && snap.beacon?.planted) text = `🔦 beacon at ${snap.beacon.site}! ${secs(snap.beacon.endsAt)}s`;
   else if (snap.mode === "beacon" && snap.phase === "play") text = `⏱️ ${secs(snap.phaseEnds)}s`;

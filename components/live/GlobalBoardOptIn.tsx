@@ -43,7 +43,7 @@ export function GlobalBoardOptIn({ code, token, view }: { code: string; token: s
       return;
     }
     if (body.best) sfx.levelUp();
-    setMsg(body.best ? `🏆 ur on the ${name} leaderboard!!` : `ur best is still ${body.previous} (this one didn't beat it)`);
+    setMsg(body.best ? `🏆 you're on the ${name} leaderboard!` : `your best is still ${body.previous} (this one didn't beat it)`);
     setState("done");
   };
   return (
@@ -55,7 +55,7 @@ export function GlobalBoardOptIn({ code, token, view }: { code: string; token: s
           nah
         </button>
         <button type="button" onClick={() => void submit()} disabled={state === "busy"} className="rounded-full bg-accent px-4 py-1.5 text-sm font-bold text-on-accent disabled:opacity-60">
-          {state === "busy" ? "saving…" : "yes pls!!"}
+          {state === "busy" ? "saving…" : "yes please!"}
         </button>
       </div>
     </div>

@@ -11,7 +11,7 @@ import { getSession } from "@/lib/session";
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Sign in w/ Jace to upload." }, { status: 401 });
+  if (!session) return NextResponse.json({ error: "Sign in with Jace to upload." }, { status: 401 });
   if (!allow(`theme-upload:${session.user.id}`, 10, 60_000)) return NextResponse.json({ error: "Slow down a little!" }, { status: 429 });
   const body = ((await req.json().catch(() => null)) ?? {}) as { type?: unknown; size?: unknown };
   const type = typeof body.type === "string" ? body.type : "";
@@ -26,7 +26,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const store = uploadStore();
   try {
     const since = new Date(Date.now() - 86_400_000).toISOString();
-    if ((await store.countSince(session.user.id, since)) >= UPLOAD.perDay) return NextResponse.json({ error: `U can upload ${UPLOAD.perDay} files a day. Try again tomorrow.` }, { status: 429 });
+    if ((await store.countSince(session.user.id, since)) >= UPLOAD.perDay) return NextResponse.json({ error: `You can upload ${UPLOAD.perDay} files a day. Try again tomorrow.` }, { status: 429 });
     const folder = session.user.id.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 64) || "user";
     const path = `${folder}/${crypto.randomUUID()}.${info.ext}`;
     const { uploadUrl } = await store.begin({ user_id: session.user.id, path, type, bytes: size });

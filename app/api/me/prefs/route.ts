@@ -16,7 +16,7 @@ export async function GET(): Promise<NextResponse> {
 
 export async function PUT(req: NextRequest): Promise<NextResponse> {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Sign in to save ur settings." }, { status: 401 });
+  if (!session) return NextResponse.json({ error: "Sign in to save your settings." }, { status: 401 });
   if (!allow(`prefs:${session.user.id}`, 30, 60_000)) return NextResponse.json({ error: "Slow down a little!" }, { status: 429 });
   const body = ((await req.json().catch(() => null)) ?? {}) as Record<string, unknown>;
   const cur = (await getPrefs(session.user.id)) ?? {};

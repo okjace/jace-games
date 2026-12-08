@@ -6,9 +6,9 @@ import { appOrigin } from "@/lib/routes";
 import { getSession } from "@/lib/session";
 
 const MESSAGES: Record<string, string> = {
-  not_friends: "U can only invite ur Jace Social friends.",
-  rate_limited: "Thats a lot of invites. Wait a minute n try again.",
-  not_linked: "Open Jace Social once with ur Jace account to invite friends.",
+  not_friends: "You can only invite your Jace Social friends.",
+  rate_limited: "That's a lot of invites. Wait a minute and try again.",
+  not_linked: "Open Jace Social once with your Jace account to invite friends.",
   account_banned: "This account can't send invites.",
 };
 
@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/live/games/
   const g = await store.gameByCode(code);
   if (!g || g.status === "ended" || (g.settings as { solo?: boolean }).solo) return NextResponse.json({ error: "That game isn't open." }, { status: 404 });
   const inIt = g.host_id === session.user.id || (await store.players(g.id)).some((p) => p.user_id === session.user.id);
-  if (!inIt) return NextResponse.json({ error: "Ur not in this game." }, { status: 403 });
+  if (!inIt) return NextResponse.json({ error: "You're not in this game." }, { status: 403 });
   try {
     await socialInvite(session.token, { to: body.to, game: `Jace Live: ${MODES[g.mode].name}`, url: `${appOrigin(req)}/live/play/${g.code}`, code: g.code });
     return NextResponse.json({ ok: true });

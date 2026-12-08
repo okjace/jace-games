@@ -16,7 +16,7 @@ export function CopyPaste({ prompt, onPaste, pasteLabel, disabled = false }: { p
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      setMsg({ ok: false, text: "couldnt copy. select the prompt text n copy it urself." });
+      setMsg({ ok: false, text: "couldn't copy. select the prompt text and copy it urself." });
     }
   };
   return (
@@ -38,7 +38,7 @@ export function CopyPaste({ prompt, onPaste, pasteLabel, disabled = false }: { p
             const err = onPaste(answer);
             if (err) setMsg({ ok: false, text: err });
             else {
-              setMsg({ ok: true, text: "done!! 🎉 it's marked as made with AI." });
+              setMsg({ ok: true, text: "done! 🎉 it's marked as made with AI." });
               setAnswer("");
             }
           }}
@@ -48,7 +48,7 @@ export function CopyPaste({ prompt, onPaste, pasteLabel, disabled = false }: { p
         </button>
       </div>
       {msg && <p className={`text-sm font-semibold ${msg.ok ? "" : "text-danger"}`}>{msg.text}</p>}
-      <p className="text-xs text-muted">AI can make mistakes: check it before u share it. stuff made this way always shows a 🤖 made with AI label.</p>
+      <p className="text-xs text-muted">AI can make mistakes: check it before you share it. stuff made this way always shows a 🤖 made with AI label.</p>
     </div>
   );
 }
@@ -62,7 +62,7 @@ export function MadeWithAi({ value, onChange }: { value: "helper" | "self" | nul
       <span>
         <span className="font-medium">🤖 made with AI</span>
         <span className="block text-xs text-muted">
-          {locked ? "on for good: the AI helper was used for this." : "turn this on if an AI (any one) helped make this. it shows a label so ppl know."}
+          {locked ? "on for good: the AI helper was used for this." : "turn this on if an AI (any one) helped make this. it shows a label so people know."}
         </span>
       </span>
     </label>

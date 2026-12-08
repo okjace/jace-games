@@ -28,7 +28,7 @@ export const TEMPLATES: Template[] = [
   { id: "clicker", name: "Cookie Rush", icon: "🍪", description: "Clicker: tap the cookie, buy helpers, bake as much as you can in 60 seconds.", multiplayer: null },
   { id: "duel", name: "Paddle Duel", icon: "🏓", description: "2 players: first to 5 points wins. Uses jace.room to play online.", multiplayer: { mode: "live", min: 2, max: 2 } },
   { id: "live", name: "Star Garden", icon: "🌟", description: "Live mode: spend coins from right answers on flowers that grow stars. Uses jace.live.", multiplayer: null, liveMode: true },
-  { id: "blank", name: "Blank Live mode", icon: "🎮", description: "An empty canvas, a game loop, ur coins from right answers and an earn button. Build anything!", multiplayer: null, liveMode: true },
+  { id: "blank", name: "Blank Live mode", icon: "🎮", description: "An empty canvas, a game loop, your coins from right answers and an earn button. Build anything!", multiplayer: null, liveMode: true },
 ];
 
 const BASE_STYLE = `<style>
@@ -400,7 +400,7 @@ const W = canvas.width, H = canvas.height;
 const PH = 70, PW = 10, WIN = 5;
 
 const room = jace.room;
-const online = !!room && room.mode === "live" && room.players.length >= 2;
+const online = !room && room.mode === "live" && room.players.length >= 2;
 const host = !online || room.isHost;
 const mySide = online ? (room.mySeat === 0 ? 0 : 1) : 0;
 const names = online
@@ -545,12 +545,12 @@ const BLANK = `<style>
 <script>
 // A Jace Live mode. Players earn coins by answering questions:
 // jace.live.coins is everything they've earned (it only goes up), so keep
-// track of what ur game spends. jace.live.earn() opens the questions.
+// track of what your game spends. jace.live.earn() opens the questions.
 // jace.submitScore(n) is their score; jace.theme has the site's colours.
 const canvas = document.getElementById("game");
 const ctx = canvas.getContext("2d");
 const theme = jace.theme;
-const live = jace.live; // null when u test it outside of Live
+const live = jace.live; // null when you test it outside of Live
 let earned = live ? live.coins : 50;
 let spent = 0;
 let t = 0;
@@ -580,7 +580,7 @@ function frame() {
   ctx.textAlign = "left";
   ctx.fillStyle = theme.text;
   ctx.fillText("🪙 " + (earned - spent), 12, 28);
-  // Ur game goes here!
+  // Your game goes here!
   ctx.fillStyle = theme.accent;
   ctx.font = "bold 28px system-ui";
   ctx.textAlign = "center";

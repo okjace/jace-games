@@ -10,8 +10,6 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { HEAD_SCRIPT, SeasonProvider } from "@/components/site/ThemeContext";
 import { ThemeLayer } from "@/components/site/ThemeLayer";
 import { ScoresProvider } from "@/components/ScoresProvider";
-import { getThemeChoice } from "@/lib/db/siteSettings";
-import { activeSeason } from "@/lib/seasons";
 import { getSession } from "@/lib/session";
 import "./globals.css";
 
@@ -31,9 +29,10 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const [session, choice] = await Promise.all([getSession(), getThemeChoice()]);
+  const session = await getSession();
   // The site theme: the owner's pick, or the one for today's date.
-  const season = activeSeason(choice);
+  // One plain look for everyone (no themes).
+  const season = "plain" as const;
 
   return (
     <html

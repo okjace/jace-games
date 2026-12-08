@@ -119,7 +119,7 @@ export function CommunityRoomPlay({
           onGameOver={onGameOver}
           autoFocus
         />
-        <p className="mt-2 text-xs text-muted">Click da game to use the keyboard. Community games are made by playas.</p>
+        <p className="mt-2 text-xs text-muted">Click the game to use the keyboard. Community games are made by playas.</p>
       </section>
       <aside className="flex flex-col gap-3">
         <div className="rounded-2xl border border-line bg-panel p-4">
@@ -140,7 +140,7 @@ export function CommunityRoomPlay({
           </ul>
           {mode === "race" ? (
             <>
-              <p className="mt-3 text-xs text-muted">Highest score wins. Ur result is sent when da game ends.</p>
+              <p className="mt-3 text-xs text-muted">Highest score wins. Your result is sent when the game ends.</p>
               {!submitted ? (
                 <button
                   type="button"
@@ -154,7 +154,7 @@ export function CommunityRoomPlay({
               )}
             </>
           ) : (
-            <p className="mt-3 text-xs text-muted">{isHost ? "Ur the host: da game ends when ur game says so." : "The host's game decides who wins."}</p>
+            <p className="mt-3 text-xs text-muted">{isHost ? "You're the host: the game ends when your game says so." : "The host's game decides who wins."}</p>
           )}
         </div>
       </aside>

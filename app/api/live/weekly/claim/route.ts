@@ -12,8 +12,8 @@ export async function POST(): Promise<NextResponse> {
   const week = lastWeek();
   const top = await weeklyTop(week, 3);
   const place = top.findIndex((r) => r.user_id === session.user.id) + 1;
-  if (!place) return NextResponse.json({ error: "U weren't in last week's top 3." }, { status: 403 });
-  if (!(await markClaimed(week, session.user.id))) return NextResponse.json({ error: "U already got this prize." }, { status: 409 });
+  if (!place) return NextResponse.json({ error: "You weren't in last week's top 3." }, { status: 403 });
+  if (!(await markClaimed(week, session.user.id))) return NextResponse.json({ error: "You already got this prize." }, { status: 409 });
   const prizes = weeklyPrizes(place);
   const locker = await lockerStore().get(session.user.id);
   await lockerStore().setGranted(session.user.id, [...new Set([...(locker.granted_badges ?? []), ...prizes])]);

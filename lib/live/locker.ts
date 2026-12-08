@@ -252,7 +252,7 @@ export const BADGES: { id: string; emoji: string; name: string; how: string; ear
   { id: "streak25", emoji: "☄️", name: "Unstoppable", how: "Get 25 right in a row", earned: (s) => s.bestStreak >= 25, progress: (s) => [s.bestStreak, 25] },
   { id: "right100", emoji: "🧠", name: "Brainiac", how: "Answer 100 questions right", earned: (s) => s.right >= 100, progress: (s) => [s.right, 100] },
   { id: "right1000", emoji: "🎓", name: "Encyclopedia", how: "Answer 1,000 questions right", earned: (s) => s.right >= 1000, progress: (s) => [s.right, 1000] },
-  { id: "team", emoji: "🤝", name: "Team Player", how: "Win 5 games w/ ur team", earned: (s) => (s.teamWins ?? 0) >= 5, progress: (s) => [s.teamWins ?? 0, 5] },
+  { id: "team", emoji: "🤝", name: "Team Player", how: "Win 5 games with your team", earned: (s) => (s.teamWins ?? 0) >= 5, progress: (s) => [s.teamWins ?? 0, 5] },
   { id: "tourney", emoji: "🏟️", name: "Champion", how: "Win a tournament", earned: (s) => (s.tourneyWins ?? 0) >= 1 },
   { id: "jackpot", emoji: "🎰", name: "Jackpot!", how: "Win a power-up jackpot", earned: (s) => (s.jackpots ?? 0) >= 1 },
   { id: "explorer", emoji: "🧭", name: "Explorer", how: "Play 10 different game modes", earned: (s) => (s.modes?.length ?? 0) >= 10, progress: (s) => [s.modes?.length ?? 0, 10] },

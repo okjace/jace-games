@@ -240,7 +240,7 @@ export function SledDash({ view, act, earn }: PartyProps) {
                   <p className="text-4xl">💥</p>
                   <p className="text-xl font-black">crashed!</p>
                   <p className="text-sm">
-                    {run.dist} m + 🎁 {run.gifts} = <b>{run.score}</b> {run.score >= saved.best && run.score > 0 ? "🏆 new best!!" : ""}
+                    {run.dist} m + 🎁 {run.gifts} = <b>{run.score}</b> {run.score >= saved.best && run.score > 0 ? "🏆 new best!" : ""}
                   </p>
                 </>
               ) : (

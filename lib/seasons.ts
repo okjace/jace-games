@@ -61,7 +61,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "fall",
     density: 26,
     garland: "🍁🍂🍃🌰🍁🍂🎃🍁🍂🍃🌰🍁🍂🍎🍁🍂🍃🌰🍁🍂🌽🍁🍂🍃",
-    greeting: "its cozy szn 🍂 grab a cider n host a game",
+    greeting: "its cozy szn 🍂 grab a cider and host a game",
   },
   halloween: {
     id: "halloween",
@@ -72,7 +72,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "drift",
     density: 22,
     garland: "🎃🦇👻🕸️🍬🎃🦇💀🕷️🍭🎃🦇👻🕸️🍬🎃🦇🧙🕷️🍭",
-    greeting: "spooky szn!! 👻 trick or quiz??",
+    greeting: "spooky szn! 👻 trick or quiz??",
   },
   thanksgiving: {
     id: "thanksgiving",
@@ -83,7 +83,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "fall",
     density: 24,
     garland: "🦃🍂🥧🌽🍁🍂🦃🍠🍁🍂🥧🌽🦃🍂🍁🥖🦃🍂🥧🌽",
-    greeting: "happy thanksgiving 🦃 thankful for u, quiz champ",
+    greeting: "happy thanksgiving 🦃 thankful for you, quiz champ",
   },
   christmas: {
     id: "christmas",
@@ -94,7 +94,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "snow",
     density: 40,
     garland: "🎄🎁⭐🔔❄️🎅🎄🍪🦌🎁⭐🔔❄️🧦🎄🎁⭐🔔❄️⛄🎄🍬",
-    greeting: "merry christmas!! 🎄 ho ho HOST a game",
+    greeting: "merry christmas! 🎄 ho ho HOST a game",
   },
   winter: {
     id: "winter",
@@ -127,7 +127,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "drift",
     density: 20,
     garland: "🏮🧧🐉🏮🧨✨🏮🧧🐉🏮🧨✨🏮🧧🐉🏮",
-    greeting: "happy lunar new year 🧧 good luck in evry game",
+    greeting: "happy lunar new year 🧧 good luck in every game",
   },
   valentines: {
     id: "valentines",
@@ -138,7 +138,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "rise",
     density: 26,
     garland: "💖💕🌹💘💗💌🍫💖💕🌹💘💗💌🍫💖💕🌹",
-    greeting: "luv is in the air 💖 host a game w ur favorite ppl",
+    greeting: "luv is in the air 💖 host a game w your favorite people",
   },
   stpatricks: {
     id: "stpatricks",
@@ -182,7 +182,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "drift",
     density: 20,
     garland: "🌎🌱🌳♻️🍃🐢🌎🌱🌳♻️🍃🐢🌎🌱🌳",
-    greeting: "happy earth day 🌎 quizes are 100% recyclable",
+    greeting: "happy earth day 🌎 quizzes are 100% recyclable",
   },
   summer: {
     id: "summer",
@@ -204,7 +204,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "twinkle",
     density: 28,
     garland: "🇺🇸🎆⭐🎇🦅✨🇺🇸🎆⭐🎇🦅✨🇺🇸🎆⭐",
-    greeting: "happy 4th!! 🎆 light up the leaderboard",
+    greeting: "happy 4th! 🎆 light up the leaderboard",
   },
   school: {
     id: "school",
@@ -226,7 +226,7 @@ export const SEASONS: Record<SeasonId, Season> = {
     motion: "twinkle",
     density: 34,
     garland: "🚀🪐⭐🌙☄️👽🛸🚀🪐⭐🌙☄️👽🛸🚀",
-    greeting: "to infinity n beyond 🚀",
+    greeting: "to infinity and beyond 🚀",
   },
   ocean: {
     id: "ocean",

@@ -41,13 +41,13 @@ export const PARTY_MODES: LiveMode[] = ["gold", "rocket", "tower", "snack", "fac
 /** Each mode's look: background, accent, and its tap button with questions off. */
 export const THEMES: Record<string, { bg: string; accent: string; tap: [string, string] }> = {
   gold: { bg: "radial-gradient(circle at 50% 0%, #6d3fd1 0%, #2b1462 55%, #160a36 100%)", accent: "#facc15", tap: ["💰 DIG", "Every dig opens a chest."] },
-  rocket: { bg: "radial-gradient(circle at 50% 120%, #1e3a8a 0%, #0b1026 60%, #05060f 100%)", accent: "#38bdf8", tap: ["🔥 BOOST", "Every boost fires ur rocket."] },
+  rocket: { bg: "radial-gradient(circle at 50% 120%, #1e3a8a 0%, #0b1026 60%, #05060f 100%)", accent: "#38bdf8", tap: ["🔥 BOOST", "Every boost fires your rocket."] },
   tower: { bg: "linear-gradient(180deg, #2f6b3a 0%, #1d4527 100%)", accent: "#facc15", tap: ["⛏️ MINE", "Each tap digs up a few coins."] },
   snack: { bg: "linear-gradient(180deg, #ff9a5a 0%, #e8573c 100%)", accent: "#fff3c4", tap: ["🥕 FORAGE", "Each tap brings in a little food."] },
   factory: { bg: "linear-gradient(180deg, #3b4252 0%, #1f242e 100%)", accent: "#fbbf24", tap: ["🔩 CRANK", "Each tap earns a few coins."] },
   fishing: { bg: "linear-gradient(180deg, #38bdf8 0%, #0369a1 60%, #0c4a6e 100%)", accent: "#fde68a", tap: ["🎣 CAST", "Each tap is a cast."] },
   hack: { bg: "linear-gradient(180deg, #04130b 0%, #000 100%)", accent: "#3ddc84", tap: ["💻 MINE", "Each tap mines a few bits."] },
-  baseball: { bg: "linear-gradient(180deg, #166534 0%, #14532d 70%, #052e16 100%)", accent: "#facc15", tap: ["⚾ PLAY BALL", "Each tap puts u up to bat."] },
+  baseball: { bg: "linear-gradient(180deg, #166534 0%, #14532d 70%, #052e16 100%)", accent: "#facc15", tap: ["⚾ PLAY BALL", "Each tap puts you up to bat."] },
   custom: { bg: "linear-gradient(180deg, #4338ca 0%, #1e1b4b 100%)", accent: "#a5f3fc", tap: ["🪙 EARN", "Each tap earns a few coins."] },
   banana: { bg: "radial-gradient(circle at 50% 0%, #fde047 0%, #f59e0b 55%, #b45309 100%)", accent: "#fef08a", tap: ["🍌 PEEL", "Each peel is a random banana event!"] },
   summit: { bg: "linear-gradient(180deg, #0ea5e9 0%, #0369a1 55%, #1e3a5f 100%)", accent: "#e0f2fe", tap: ["⛰️ CLIMB", ""] },
@@ -57,7 +57,7 @@ export const THEMES: Record<string, { bg: string; accent: string; tap: [string, 
   hatchery: { bg: "radial-gradient(circle at 50% 30%, #fb923c 0%, #c2410c 55%, #431407 100%)", accent: "#fde68a", tap: ["🥚 HATCH", "Each tap warms an egg until it hatches."] },
   rare: { bg: "radial-gradient(circle at 50% 0%, #0ea5e9 0%, #1e3a8a 55%, #0f172a 100%)", accent: "#bae6fd", tap: ["💎 FIND", ""] },
   mparty: { bg: "linear-gradient(160deg, #4c1d95 0%, #7e22ce 50%, #db2777 100%)", accent: "#f0abfc", tap: ["🎴 THINK", "Each think earns a turn (flip 2 cards)."] },
-  snake: { bg: "linear-gradient(160deg, #052e16 0%, #14532d 50%, #0f766e 100%)", accent: "#a3e635", tap: ["🐍 SNACK", "Each snack makes ur snake longer."] },
+  snake: { bg: "linear-gradient(160deg, #052e16 0%, #14532d 50%, #0f766e 100%)", accent: "#a3e635", tap: ["🐍 SNACK", "Each snack makes your snake longer."] },
   beacon: { bg: "radial-gradient(circle at 50% 0%, #334155 0%, #0f172a 60%, #020617 100%)", accent: "#fde047", tap: ["🪙 EARN", "Each tap earns a few shop coins."] },
   flag: { bg: "linear-gradient(160deg, #1e3a8a 0%, #0f172a 50%, #92400e 100%)", accent: "#fbbf24", tap: ["🪙 EARN", "Each tap earns a few shop coins."] },
   territory: { bg: "linear-gradient(160deg, #14532d 0%, #166534 45%, #0f766e 100%)", accent: "#86efac", tap: ["🗺️ SCOUT", "Each scout earns moves to claim land."] },
@@ -97,7 +97,7 @@ function FeedbackCard({ f, onDone, accent }: { f: Feedback; onDone: () => void; 
     <div className="flex flex-col gap-3 rounded-3xl bg-red-500/90 p-5 text-center shadow-[0_6px_0_rgba(0,0,0,0.25)]" role="alert" style={{ animation: "jg-rise 0.2s ease-out" }}>
       <span className="text-5xl">❌</span>
       <p className="text-3xl font-black">Not quite!</p>
-      {f.shielded && <p className="font-bold">🛡️ Ur shield saved ur streak.</p>}
+      {f.shielded && <p className="font-bold">🛡️ Your shield saved your streak.</p>}
       <div className="rounded-2xl bg-black/25 p-3 text-left">
         <Markdown text={f.prompt} className="text-sm font-semibold text-white/80" />
         <p className="mt-2 text-sm">
@@ -249,7 +249,7 @@ function Stage({ view, busy, act, chat, embedded = false, overlay }: { view: Pla
           <div className="flex min-w-0 flex-1 items-center gap-2 rounded-full bg-black/25 py-1.5 pl-2 pr-4 backdrop-blur">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/15 text-xl">{def.icon}</span>
             {view.teams && view.teams.mine !== null && (
-              <span className="shrink-0" title="Ur team (and its place)">
+              <span className="shrink-0" title="Your team (and its place)">
                 <TeamBadge team={view.teams.mine} small />
                 <span className="ml-1 text-xs font-bold">#{view.teams.scores.find((t) => t.team === view.teams!.mine)?.rank}</span>
               </span>
@@ -279,8 +279,8 @@ function Stage({ view, busy, act, chat, embedded = false, overlay }: { view: Pla
           {view.solo && (
             <button
               type="button"
-              onClick={() => void ask("End this game now? Ur score so far counts.").then((ok) => { if (ok) void act({ action: "solo", op: "end" }); })}
-              title="End da game now"
+              onClick={() => void ask("End this game now? Your score so far counts.").then((ok) => { if (ok) void act({ action: "solo", op: "end" }); })}
+              title="End the game now"
               className="rounded-full bg-black/25 px-3 py-2 text-sm font-bold backdrop-blur hover:bg-black/40"
             >
               🏁 End

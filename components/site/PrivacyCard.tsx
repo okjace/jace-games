@@ -20,9 +20,9 @@ export function PrivacyCard() {
   return (
     <section className="rounded-3xl border border-line bg-panel p-5 shadow-[0_10px_30px_-18px_rgba(30,20,10,0.25)]">
       <h2 className="mb-2 font-display text-xl font-bold">🔒 chat & calls</h2>
-      {row("chat", "💬", "no chat in any game", "u wont see or send chat messages anywhere. hosts still can.")}
-      {row("calls", "📵", "no voice calls in any game", "the call button never shows for u, even when a host turns calls on.")}
-      <p className="mt-1 text-xs text-muted">saved to ur account, so it works on every device. u can also turn them off for just one game in ⚙️ game settings.</p>
+      {row("chat", "💬", "no chat in any game", "you won't see or send chat messages anywhere. hosts still can.")}
+      {row("calls", "📵", "no voice calls in any game", "the call button never shows for you, even when a host turns calls on.")}
+      <p className="mt-1 text-xs text-muted">saved to your account, so it works on every device. you can also turn them off for just one game in ⚙️ game settings.</p>
     </section>
   );
 }

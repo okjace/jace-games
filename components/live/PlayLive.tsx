@@ -165,7 +165,7 @@ export function PlayLive({ code, embedded = false }: { code: string; embedded?: 
     return (
       <Centered>
         <p className="text-4xl">👋</p>
-        <p className="text-lg font-semibold">The host removed u from this game.</p>
+        <p className="text-lg font-semibold">The host removed you from this game.</p>
         <Link href="/" className={primary}>
           🏠 Home
         </Link>
@@ -254,8 +254,8 @@ export function PlayLive({ code, embedded = false }: { code: string; embedded?: 
             <button
               type="button"
               disabled={busy}
-              onClick={() => void ask("End this game now? Ur score so far counts.").then((ok) => { if (ok) void act({ action: "solo", op: "end" }); })}
-              title="End da game now"
+              onClick={() => void ask("End this game now? Your score so far counts.").then((ok) => { if (ok) void act({ action: "solo", op: "end" }); })}
+              title="End the game now"
               className="-my-1 rounded-full border border-line px-2.5 py-1 text-xs font-semibold hover:bg-foreground/[.05]"
             >
               🏁 End
@@ -279,7 +279,7 @@ export function PlayLive({ code, embedded = false }: { code: string; embedded?: 
       {view.status === "lobby" && (
         <Centered>
           <p className="text-4xl">🎉</p>
-          <p className="text-xl font-bold">Ur in!</p>
+          <p className="text-xl font-bold">You&apos;re in!</p>
           <p className="text-muted">Watch the big screen. The game starts soon.</p>
           <p className="text-sm text-muted">{view.playerCount} playing</p>
           <AiNotice ai={view.ai} what={view.mode === "custom" ? "game" : "set"} />
@@ -297,7 +297,7 @@ export function PlayLive({ code, embedded = false }: { code: string; embedded?: 
           {view.me.rank === 1 && view.playerCount > 1 && <Celebration effect={view.me.avatar?.effect} />}
           <p className="text-5xl">{view.me.rank === 1 ? "🥇" : view.me.rank === 2 ? "🥈" : view.me.rank === 3 ? "🥉" : "🎮"}</p>
           <p className="text-2xl font-bold">
-            {view.me.rank === 1 ? "U won!" : `You came #${view.me.rank} of ${view.playerCount}`}
+            {view.me.rank === 1 ? "You won!" : `You came #${view.me.rank} of ${view.playerCount}`}
           </p>
           <p className="text-muted">
             {score(view, view.me.score)} · {view.me.correct}/{view.me.answered} right
@@ -379,10 +379,10 @@ function JoinForm({ code, defaultName, note, onJoined }: { code: string; default
       <p className="flex items-center justify-center gap-2 text-sm text-muted">
         <LiveAvatar avatar={look} size={36} />
         <Link href="/live/locker" className="text-accent hover:underline">
-          Change ur look
+          Change your look
         </Link>
       </p>
-      <input value={name} onChange={(e) => setName(e.target.value.slice(0, 20))} placeholder="Ur nickname" aria-label="Nickname" autoFocus maxLength={20} className={`${input} h-12 text-center text-lg`} />
+      <input value={name} onChange={(e) => setName(e.target.value.slice(0, 20))} placeholder="Your nickname" aria-label="Nickname" autoFocus maxLength={20} className={`${input} h-12 text-center text-lg`} />
       {needsPin && (
         <input
           value={pin}
@@ -399,7 +399,7 @@ function JoinForm({ code, defaultName, note, onJoined }: { code: string; default
       <button type="submit" disabled={!name.trim() || busy || (needsPin && pin.length > 0 && pin.length < 4)} className={primary}>
         {busy ? "Joining…" : needsPin && pin.length === 4 ? "Rejoin" : "Join"}
       </button>
-      <p className="text-center text-xs text-muted">Left by accident? Join w/ the same name. Signed in, ur back right away; as a guest, use ur rejoin code (its in ⚙️ game settings).</p>
+      <p className="text-center text-xs text-muted">Left by accident? Join with the same name. Signed in, you&apos;re back right away; as a guest, use your rejoin code (its in ⚙️ game settings).</p>
     </form>
   );
 }
@@ -456,7 +456,7 @@ export function ClassicPlay({ view, busy, skew, act }: { view: PlayerView; busy:
       <Centered>
         <p className="text-4xl">⏳</p>
         <p className="text-xl font-bold">Answer locked in!</p>
-        <p className="text-muted">Waitin for evryone else…</p>
+        <p className="text-muted">Waitin for everyone else…</p>
       </Centered>
     );
   }
@@ -507,7 +507,7 @@ function SoloResults({ view, code, token }: { view: PlayerView; code: string; to
       <p className="text-4xl font-black tabular-nums">{score(view, view.me.score)}</p>
       {view.replay && (
         <a href={`/replay/${view.replay}`} target="_blank" rel="noopener" className="rounded-full border border-line px-4 py-2 font-semibold hover:bg-accent/10">
-          🎬 watch ur replay
+          🎬 watch your replay
         </a>
       )}
       <p className="text-muted">

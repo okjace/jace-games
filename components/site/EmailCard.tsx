@@ -16,7 +16,7 @@ export function EmailCard({ moderator = false }: { moderator?: boolean }) {
     setTest({ busy: true, msg: null, ok: false });
     const res = await fetch("/api/me/test-email", { method: "POST" }).catch(() => null);
     const b = await res?.json().catch(() => null);
-    setTest({ busy: false, msg: b?.message ?? b?.error ?? "couldnt send it right now. try again in a bit.", ok: b?.result === "sent" });
+    setTest({ busy: false, msg: b?.message ?? b?.error ?? "couldn't send it right now. try again in a bit.", ok: b?.result === "sent" });
   };
   useEffect(() => {
     let live = true;
@@ -36,7 +36,7 @@ export function EmailCard({ moderator = false }: { moderator?: boolean }) {
     const res = await fetch("/api/me/prefs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ emails: { [kind]: on } }) }).catch(() => null);
     if (!res?.ok) {
       setPrefs(before);
-      setError("couldnt save that, try again");
+      setError("couldn't save that, try again");
     }
   };
 
@@ -66,7 +66,7 @@ export function EmailCard({ moderator = false }: { moderator?: boolean }) {
         )}
       </div>
       <p className="mt-1 text-xs text-muted">
-        sent by Jace to the email on ur Jace account (Jace Live never sees it). no ads, ever. turning off &quot;Emails from Jace&apos;s apps&quot; in ur Jace settings stops them all.
+        sent by Jace to the email on your Jace account (Jace Live never sees it). no ads, ever. turning off &quot;Emails from Jace&apos;s apps&quot; in your Jace settings stops them all.
       </p>
     </section>
   );

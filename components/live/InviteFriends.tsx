@@ -20,7 +20,7 @@ export function InviteFriends({ code, className = "" }: { code: string; classNam
   }, [open]);
   return (
     <div ref={ref} className="relative">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} title="Invite ur Jace Social friends" className={className}>
+      <button type="button" aria-expanded={open} onClick={() => setOpen((o) => !o)} title="Invite your Jace Social friends" className={className}>
         📨 Invite friends
       </button>
       {open && (

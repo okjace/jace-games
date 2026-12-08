@@ -250,12 +250,12 @@ export async function setRemoved(session: Session, id: string, removed: boolean)
   if (!updated) throw new StudioError("That game doesn't exist.", 404);
   if (before && before.removed !== removed) {
     emailUser(updated.owner_id, "moderation", {
-      subject: removed ? `Ur Studio game ${updated.title} was taken down` : `Ur Studio game ${updated.title} is back up`,
+      subject: removed ? `Your Studio game ${updated.title} was taken down` : `Your Studio game ${updated.title} is back up`,
       heading: removed ? "🛡️ game taken down" : "✅ game is back",
       message: removed
-        ? `A moderator took ${updated.icon} ${updated.title} down from Game Studio, usually because it broke the rules after someone reported it. U can still open n edit it.\n\nIf u think it was a mistake, fix what might be wrong n reach out to the Jace Live team.`
-        : `Good news: ${updated.icon} ${updated.title} is back up on Game Studio for evryone to play.`,
-      button: { label: "Open ur game", url: `/studio/${id}` },
+        ? `A moderator took ${updated.icon} ${updated.title} down from Game Studio, usually because it broke the rules after someone reported it. You can still open and edit it.\n\nIf you think it was a mistake, fix what might be wrong and reach out to the Jace Live team.`
+        : `Good news: ${updated.icon} ${updated.title} is back up on Game Studio for everyone to play.`,
+      button: { label: "Open your game", url: `/studio/${id}` },
     });
   }
   return updated;
@@ -294,10 +294,10 @@ export async function addPlay(id: string, who: string): Promise<void> {
   const plays = row.plays + 1;
   if (plays > 1 && milestone(plays)) {
     emailUser(row.owner_id, "community", {
-      subject: `Ur Studio game ${row.title} hit ${plays} plays!`,
+      subject: `Your Studio game ${row.title} hit ${plays} plays!`,
       heading: `🎮 ${plays} plays!`,
       message: `${row.icon} ${row.title} has now been played ${plays} times on Game Studio. Keep it up!`,
-      button: { label: "Open ur game", url: `/studio/${id}` },
+      button: { label: "Open your game", url: `/studio/${id}` },
     });
   }
 }
@@ -316,9 +316,9 @@ export async function submitScore(session: Session, id: string, score: unknown):
   // Took the #1 spot from someone else: they'd want to know (n come back for it).
   if (best && top && top.user_id !== session.user.id && score > top.score) {
     emailUser(top.user_id, "community", {
-      subject: `${session.user.username} beat ur top score in ${row.title}`,
-      heading: "🏆 ur #1 spot was taken!",
-      message: `${session.user.username} scored ${score} in ${row.icon} ${row.title}, beating ur ${top.score}. Think u can get it back?`,
+      subject: `${session.user.username} beat your top score in ${row.title}`,
+      heading: "🏆 your #1 spot was taken!",
+      message: `${session.user.username} scored ${score} in ${row.icon} ${row.title}, beating your ${top.score}. Think you can get it back?`,
       button: { label: "Play it again", url: `/studio/${id}` },
     });
   }

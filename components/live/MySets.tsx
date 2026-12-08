@@ -40,8 +40,8 @@ export function MySets() {
     return (
       <div className={`${card} mx-auto flex max-w-md flex-col items-center gap-3 py-10 text-center`}>
         <p className="text-5xl">📚</p>
-        <h1 className="font-display text-2xl font-extrabold">ur question sets</h1>
-        <p className="text-sm text-muted">sign in w Jace to make sets, keep em, n host em for ur class or frens.</p>
+        <h1 className="font-display text-2xl font-extrabold">your question sets</h1>
+        <p className="text-sm text-muted">sign in w Jace to make sets, keep em, and host em for your class or frens.</p>
         <a href={signInHref("/live/sets")} className={primary}>
           Sign in
         </a>
@@ -72,9 +72,9 @@ export function MySets() {
         <div className={`${card} flex flex-col items-center gap-3 py-12 text-center`}>
           <p className="text-5xl">✏️</p>
           <p className="text-lg font-semibold">no sets yet 😢</p>
-          <p className="max-w-sm text-sm text-muted">rite ur own questons, import em from a spredsheet, or host somthing from Discover.</p>
+          <p className="max-w-sm text-sm text-muted">rite your own questons, import em from a spredsheet, or host something from Discover.</p>
           <button type="button" onClick={newSet} disabled={busy} className={primary}>
-            make ur first set!!
+            make your first set!
           </button>
         </div>
       ) : (

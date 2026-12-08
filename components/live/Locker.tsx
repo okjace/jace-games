@@ -84,10 +84,10 @@ export function Locker() {
       .then((d: LockerData | null) => d && setData(d))
       .catch(() => {});
   const redeem = async (kind: ItemKind, id: string, name: string) => {
-    if (!(await ask(`use a free pick to unlock ${name}?`, { yes: "unlock it!!", danger: false }))) return;
+    if (!(await ask(`use a free pick to unlock ${name}?`, { yes: "unlock it!", danger: false }))) return;
     const res = await fetch("/api/live/locker/redeem", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind, id }) }).catch(() => null);
     const body = await res?.json().catch(() => null);
-    setStatus(res?.ok ? `🎁 unlocked ${name}!! go pick it` : (body?.error ?? "couldnt unlock it"));
+    setStatus(res?.ok ? `🎁 unlocked ${name}! go pick it` : (body?.error ?? "couldn't unlock it"));
     if (res?.ok) await reload();
   };
   // Admins: right-click any item to give it to someone.
@@ -126,7 +126,7 @@ export function Locker() {
       }) }).catch(() => null);
     const body = await res?.json().catch(() => null);
     if (res?.ok && user) refreshLook(user.id);
-    setStatus(res?.ok ? "Saved. This is how u show up across Jace Live now." : (body?.error ?? "Couldn't save."));
+    setStatus(res?.ok ? "Saved. This is how you show up across Jace Live now." : (body?.error ?? "Couldn't save."));
   };
 
   const tile = (selected: boolean, locked: boolean) =>
@@ -137,12 +137,12 @@ export function Locker() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div>
-        <h1 className="font-display text-3xl font-extrabold tracking-tight">🎽 ur locker</h1>
-        <p className="text-muted">pick how u show up evrywhere on Jace Live. look fresh 😎</p>
+        <h1 className="font-display text-3xl font-extrabold tracking-tight">🎽 your locker</h1>
+        <p className="text-muted">pick how you show up everywhere on Jace Live. look fresh 😎</p>
       </div>
       {picks > 0 && (
         <p className="jl-pop-in rounded-3xl border-2 border-dashed border-accent bg-accent/10 px-4 py-3 text-center font-bold">
-          🎁 u have {picks} free pick{picks === 1 ? "" : "s"}!! tap any 🔒 item to unlock it for free
+          🎁 you have {picks} free pick{picks === 1 ? "" : "s"}! tap any 🔒 item to unlock it for free
         </p>
       )}
       {data?.owner && <p className="text-center text-xs text-muted">👑 admin: right-click any item to give it to someone</p>}
@@ -161,15 +161,15 @@ export function Locker() {
               <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-foreground/10">
                 <div className="h-full rounded-full bg-accent transition-all" style={{ width: `${data.level >= 99 ? 100 : Math.round((data.into / data.need) * 100)}%` }} />
               </div>
-              <p className="mt-1 text-xs text-muted">Finish Live games (hosted or solo) to earn XP. Right ansers and good placings earn more.</p>
+              <p className="mt-1 text-xs text-muted">Finish Live games (hosted or solo) to earn XP. Right answers and good placings earn more.</p>
             </>
           ) : (
             <p className="text-sm text-muted">
               Guests get the starter icons.{" "}
               <a href={signInHref("/live/locker")} className="text-accent hover:underline">
-                Sign in w/ Jace
+                Sign in with Jace
               </a>{" "}
-              to level up, unlock more, and use ur Jace profile picture.
+              to level up, unlock more, and use your Jace profile picture.
             </p>
           )}
         </div>
@@ -186,7 +186,7 @@ export function Locker() {
               onClick={() => choose({ ...look, icon: "jace" })}
               aria-pressed={look.icon === "jace"}
               className={tile(look.icon === "jace", !data?.picture)}
-              title={data?.picture ? "Ur Jace profile picture" : "Add a profile picture on Jace to use it here"}
+              title={data?.picture ? "Your Jace profile picture" : "Add a profile picture on Jace to use it here"}
             >
               <LiveAvatar avatar={{ icon: "jace", frame: "none", picture: data?.picture }} size={40} />
               Jace pic
@@ -317,7 +317,7 @@ export function Locker() {
 
       <section className={card}>
         <h2 className="mb-1 text-sm font-semibold">Title</h2>
-        <p className="mb-3 text-xs text-muted">shows up under ur name in games.{!user && " Sign in to unlock titles."}</p>
+        <p className="mb-3 text-xs text-muted">shows up under your name in games.{!user && " Sign in to unlock titles."}</p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
           {TITLES.map((t) => {
             const locked = !user || lockedItem("title", t.id, t.level);
@@ -405,7 +405,7 @@ function OwnerXp({ me, onMine, onBadges }: { me: string; onMine: (xp: number) =>
     <section className={`${card} flex flex-col gap-3 border-amber-500/40`}>
       <div>
         <h2 className="text-sm font-semibold">👑 Give XP (site owner)</h2>
-        <p className="text-xs text-muted">Only u see this. People show up here once they&apos;ve opened their locker or played Live signed in.</p>
+        <p className="text-xs text-muted">Only you see this. People show up here once they&apos;ve opened their locker or played Live signed in.</p>
         <Link href="/live/moderation" className="mt-1 inline-block text-xs text-accent hover:underline">
           🚩 Review reported sets →
         </Link>
@@ -561,7 +561,7 @@ function GiveItem({ item, onClose }: { item: { kind: ItemKind; id: string; name:
   const give = async (userId: string, name: string) => {
     const res = await fetch("/api/live/admin/gift-item", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ userId, kind: item.kind, id: item.id }) }).catch(() => null);
     const body = await res?.json().catch(() => null);
-    setMsg(res?.ok ? `🎁 gave ${item.name} to ${name}!!` : (body?.error ?? "couldnt give it"));
+    setMsg(res?.ok ? `🎁 gave ${item.name} to ${name}!!` : (body?.error ?? "couldn't give it"));
   };
   return (
     <div role="dialog" aria-modal="true" aria-label={`Give ${item.name}`} className="fixed inset-0 z-[150] flex items-center justify-center bg-black/40 p-4" onPointerDown={(e) => e.target === e.currentTarget && onClose()}>
@@ -578,7 +578,7 @@ function GiveItem({ item, onClose }: { item: { kind: ItemKind; id: string; name:
           {people === null ? (
             <li className="h-20 animate-pulse rounded-xl bg-foreground/[.04]" />
           ) : people.length === 0 ? (
-            <li className="text-sm text-muted">nobody found (ppl show up once they open their locker or play Live signed in)</li>
+            <li className="text-sm text-muted">nobody found (people show up once they open their locker or play Live signed in)</li>
           ) : (
             people.map((p) => (
               <li key={p.userId} className="flex items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-accent/10">
@@ -623,7 +623,7 @@ function FrameMaker({
         <LiveAvatar avatar={{ ...look, frame: "custom", custom: { ...draft, colors } }} size={96} />
         <div>
           <p className="font-semibold">🎨 Frame maker</p>
-          <p className="text-xs text-muted">Pick a style and ur colors. More styles unlock as u level up.</p>
+          <p className="text-xs text-muted">Pick a style and your colors. More styles unlock as you level up.</p>
         </div>
       </div>
       <div>

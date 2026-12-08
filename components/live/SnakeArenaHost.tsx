@@ -156,7 +156,7 @@ export function SnakeArenaHost({ view, secondsLeft, onScores }: { view: HostView
         >
           🤖 bots: {bots ? "on" : "off"}
         </button>
-        <p className="mt-auto text-xs text-muted">join at {typeof window !== "undefined" ? window.location.host : ""}/join w/ code {view.code}. right ansers = longer snake!!</p>
+        <p className="mt-auto text-xs text-muted">join at {typeof window !== "undefined" ? window.location.host : ""}/join with code {view.code}. right answers = longer snake!</p>
       </div>
     </div>
   );

@@ -4,7 +4,7 @@ import { MAX_TEAMS, TEAMS, type TeamPick, type TeamSettings } from "@/lib/live/t
 
 const PICKS: { id: TeamPick; label: string; note: string }[] = [
   { id: "players", label: "🙋 playas pick", note: "everyone picks a team in the lobby" },
-  { id: "host", label: "📺 i pick", note: "u put people on teams" },
+  { id: "host", label: "📺 i pick", note: "you put people on teams" },
   { id: "random", label: "🎲 random", note: "teams get dealt out evenly" },
 ];
 

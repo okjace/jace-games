@@ -126,7 +126,7 @@ export function HostSetup() {
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <h1 className="text-3xl font-bold tracking-tight">{soloFirst ? "play solo 🎮" : "host a game 📺"}</h1>
-      {soloFirst && <p className="-mt-3 text-muted">pick a set n a mode n play on ur own, no host or room needed.</p>}
+      {soloFirst && <p className="-mt-3 text-muted">pick a set and a mode and play on your own, no host or room needed.</p>}
       <RejoinBanner />
 
       <section className={card}>
@@ -135,7 +135,7 @@ export function HostSetup() {
           <input type="checkbox" checked={noSet} onChange={(e) => setNoSet(e.target.checked)} className="h-5 w-5" />
           <span>
             <span className="block font-medium">No questons</span>
-            <span className="block text-sm text-muted">Turn sets off: playas tap a button instead of answering. Works w/ Gold Rush and Rocket Race.</span>
+            <span className="block text-sm text-muted">Turn sets off: playas tap a button instead of answering. Works with Gold Rush and Rocket Race.</span>
           </span>
         </label>
         {!noSet && (
@@ -253,7 +253,7 @@ export function HostSetup() {
             <div className="mb-2 flex items-center justify-between text-sm">
               <span className="font-semibold">Map</span>
               <Link href="/live/maps" className="text-accent hover:underline">
-                Make ur own map →
+                Make your own map →
               </Link>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -292,10 +292,10 @@ export function HostSetup() {
                   </option>
                 ))}
                 <option value="custom">✏️ custom…</option>
-                <option value="0">♾️ forever (till u press End)</option>
+                <option value="0">♾️ forever (till you press End)</option>
               </select>
               {customTime && <CustomTime minutes={minutes} onChange={setMinutes} />}
-              {minutes === 0 && !customTime && <span className="text-xs text-muted">no timer, it keeps goin till u end it 👍</span>}
+              {minutes === 0 && !customTime && <span className="text-xs text-muted">no timer, it keeps goin till you end it 👍</span>}
             </div>
           ) : (
             <label className="flex items-center gap-2">
@@ -309,7 +309,7 @@ export function HostSetup() {
             </div>
           )}
           {mode !== "snake" && mode !== "mparty" && mode !== "beacon" && mode !== "flag" && (
-            <label className="flex items-center gap-2" title="Every couple minutes: double points, jackpots, lucky streaks n more">
+            <label className="flex items-center gap-2" title="Every couple minutes: double points, jackpots, lucky streaks and more">
               <input type="checkbox" checked={powerups} onChange={(e) => setPowerups(e.target.checked)} />
               ⚡ power-up events (double points, jackpots…)
             </label>
@@ -330,7 +330,7 @@ export function HostSetup() {
 
       {error && <p className="text-sm text-danger">{error}</p>}
       <label className="flex max-w-sm flex-col gap-1 text-sm">
-        <span className="font-semibold">🎮 ur name for solo games</span>
+        <span className="font-semibold">🎮 your name for solo games</span>
         <input
           value={soloName}
           onChange={(e) => setSoloName(e.target.value.slice(0, 20))}

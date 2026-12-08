@@ -25,7 +25,7 @@ const RESPAWN_MS = 2200;
 const MIN_SNAKES = 7;
 
 export const SNAKE_COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#14b8a6", "#3b82f6", "#8b5cf6", "#ec4899", "#84cc16", "#06b6d4", "#f43f5e", "#a855f7"];
-const BOT_NAMES = ["noodle", "wiggles", "sir slithers", "danger noodle", "spaghetti", "zoomie", "lil worm", "hissy fit", "mr snek", "slinky"];
+const BOT_NAMES = ["noodle", "wiggles", "sir slithers", "danger noodle", "spaghetti", "zoomie", "little worm", "hissy fit", "mr snek", "slinky"];
 
 export type Food = { x: number; y: number; v: number; c: string };
 export type Snake = {
@@ -432,7 +432,7 @@ export function drawArena(ctx: CanvasRenderingContext2D, w: number, h: number, s
     ctx.font = `bold ${camera ? Math.max(12, 13 / zoom) : 15 / zoom}px sans-serif`;
     ctx.textAlign = "center";
     ctx.fillStyle = id === me ? "#fde047" : "rgba(255,255,255,0.85)";
-    ctx.fillText(id === me ? `${name} (u)` : name, hx, hy - r - 8 / zoom);
+    ctx.fillText(id === me ? `${name} (you)` : name, hx, hy - r - 8 / zoom);
   }
   ctx.restore();
 }

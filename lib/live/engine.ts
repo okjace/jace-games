@@ -548,7 +548,7 @@ export async function chatSend(code: string, token: unknown, session: Session | 
   const now = Date.now();
   if (now - (lastChat.get(key) ?? 0) < CHAT_GAP_MS) throw new LiveError("Slow down a little!", 429);
   lastChat.set(key, now);
-  if (toTeam && who.team === null) throw new LiveError("Ur not on a team yet.", 409);
+  if (toTeam && who.team === null) throw new LiveError("You're not on a team yet.", 409);
   const team = toTeam ? who.team : null;
   const row = await chatStore().add({ game_id: g.id, player_id: who.playerId, name: who.name, host: who.host, text, team });
   if (team === null) await broadcast(topicOf(g), "chat", { message: chatOut(row, null) }).catch(() => {});
@@ -850,7 +850,7 @@ export async function submitToBoard(code: string, token: unknown, session: Sessi
   const g = await getGame(code);
   const me = await playerFor(g, token);
   if (g.status !== "ended") throw new LiveError("Finish the game first.", 409);
-  if (!session || !me.user_id || me.user_id !== session.user.id) throw new LiveError("Sign in w/ Jace to go on the leaderboards.", 401);
+  if (!session || !me.user_id || me.user_id !== session.user.id) throw new LiveError("Sign in with Jace to go on the leaderboards.", 401);
   if (g.mode === "custom") throw new LiveError("Studio games don't have a global leaderboard.");
   // What the game was like, so the leaderboard can show it.
   const all = await liveStore().players(g.id);
@@ -1424,13 +1424,13 @@ async function recapEmails(g: LiveGameRow, all: LivePlayerRow[]) {
     const place = i === 0 ? "🥇 1st" : i === 1 ? "🥈 2nd" : i === 2 ? "🥉 3rd" : `#${i + 1}`;
     const lines = [
       `${def.icon} ${def.name}${g.set_title ? ` (${g.set_title})` : ""}, hosted by ${g.host_name}.`,
-      `U came ${place} of ${order.length} with ${def.unit(me.score)}.${i > 0 ? ` ${order[0].name} won with ${def.unit(order[0].score)}.` : " U won!! 🎉"}`,
+      `You came ${place} of ${order.length} with ${def.unit(me.score)}.${i > 0 ? ` ${order[0].name} won with ${def.unit(order[0].score)}.` : " You won! 🎉"}`,
       ...(topTeam ? [`Winning team: ${topTeam.icon} ${topTeam.name}.`] : []),
       "The replay (if the host saved one) is on the game's page for 30 days.",
     ];
     return {
-      subject: i === 0 ? `U won ${def.name}! 🏆` : `${def.name} recap: u came ${place.replace(/^\S+ /, "")}`,
-      heading: i === 0 ? "🏆 u won!" : "🏁 game over!",
+      subject: i === 0 ? `You won ${def.name}! 🏆` : `${def.name} recap: you came ${place.replace(/^\S+ /, "")}`,
+      heading: i === 0 ? "🏆 you won!" : "🏁 game over!",
       message: lines.join("\n\n"),
       button: { label: "See the results", url: `/live/play/${g.code}` },
     };
@@ -1610,11 +1610,11 @@ async function saveReport(g: LiveGameRow) {
   const def = MODES[g.mode];
   const solo = !!settings.solo;
   emailUser(owner, "gameReports", {
-    subject: solo ? `Ur solo ${def.name} report${g.set_title ? `: ${g.set_title}` : ""}` : `Ur game report: ${def.name}${g.set_title ? ` (${g.set_title})` : ""}`,
-    heading: "📊 ur game report is ready",
+    subject: solo ? `Your solo ${def.name} report${g.set_title ? `: ${g.set_title}` : ""}` : `Your game report: ${def.name}${g.set_title ? ` (${g.set_title})` : ""}`,
+    heading: "📊 your game report is ready",
     message: solo
-      ? `U played ${def.icon} ${def.name}${g.set_title ? ` with ${g.set_title}` : ""} solo, n ur report is ready: which questions u got right, which ones tripped u up, n how fast u answered.\n\nIt's saved for 90 days.`
-      : `Ur ${def.icon} ${def.name} game${g.set_title ? ` with ${g.set_title}` : ""} just ended (${players.length} ${players.length === 1 ? "player" : "players"}). The report shows how evryone did on each question, so u can see what to go over again.\n\nIt's saved for 90 days.`,
+      ? `You played ${def.icon} ${def.name}${g.set_title ? ` with ${g.set_title}` : ""} solo, and your report is ready: which questions you got right, which ones tripped you up, and how fast you answered.\n\nIt's saved for 90 days.`
+      : `Your ${def.icon} ${def.name} game${g.set_title ? ` with ${g.set_title}` : ""} just ended (${players.length} ${players.length === 1 ? "player" : "players"}). The report shows how everyone did on each question, so you can see what to go over again.\n\nIt's saved for 90 days.`,
     button: { label: "Open the report", url: `/live/reports/${id}` },
   });
 }

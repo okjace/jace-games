@@ -71,7 +71,7 @@ export function MapList() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold">🗺️ tower siege maps</h1>
-          <p className="text-sm text-muted">draw ur own road, pick a look, n host Tower Siege on it.</p>
+          <p className="text-sm text-muted">draw your own road, pick a look, and host Tower Siege on it.</p>
         </div>
         {user ? (
           <button type="button" onClick={create} disabled={busy} className={primary}>
@@ -90,7 +90,7 @@ export function MapList() {
         <>
           {user && (
             <section>
-              <h2 className="mb-2 text-sm font-semibold">ur maps</h2>
+              <h2 className="mb-2 text-sm font-semibold">your maps</h2>
               {lists.mine.length ? (
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                   {lists.mine.map((m) => (

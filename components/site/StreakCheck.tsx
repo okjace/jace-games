@@ -18,7 +18,7 @@ export function StreakCheck() {
       .then((r) => r.json())
       .then((d) => {
         if (!d?.isNew) return;
-        const shout = d.streak > 1 ? `🔥 ${d.streak}-day streak!! +${d.xp} XP` : `☀️ day 1 of ur streak! +${d.xp} XP (come back tmrw!)`;
+        const shout = d.streak > 1 ? `🔥 ${d.streak}-day streak! +${d.xp} XP` : `☀️ day 1 of your streak! +${d.xp} XP (come back tmrw!)`;
         window.dispatchEvent(new CustomEvent("jl-egg", { detail: { shout, big: d.streak >= 3, party: d.streak >= 3 ? ["🔥", "⭐", "🎉"] : undefined } }));
       })
       .catch(() => {});

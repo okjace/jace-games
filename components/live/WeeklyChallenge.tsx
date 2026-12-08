@@ -37,7 +37,7 @@ export function WeeklyChallenge() {
   const doClaim = async () => {
     const res = await fetch("/api/live/weekly/claim", { method: "POST" }).catch(() => null);
     const b = await res?.json().catch(() => null);
-    setClaim(res?.ok ? `🎉 got it: ${b.items.join(", ")}! (they're in ur locker)` : (b?.error ?? "couldnt claim :("));
+    setClaim(res?.ok ? `🎉 got it: ${b.items.join(", ")}! (they're in your locker)` : (b?.error ?? "couldn't claim :("));
     if (res?.ok) setD({ ...d, prize: null });
   };
   const board = (rows: Row[], unit: (n: number) => string) => (
@@ -58,12 +58,12 @@ export function WeeklyChallenge() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="font-display text-4xl font-extrabold tracking-tight">🗓️ weekly challenge</h1>
-        <p className="text-muted">one mode a week. top 3 when it ends win prizes u cant get anywhere else!! 🏆</p>
+        <p className="text-muted">one mode a week. top 3 when it ends win prizes you can&apos;t get anywhere else! 🏆</p>
       </div>
       {d.prize && (
         <div className={`${card} flex flex-wrap items-center gap-3 border-2 border-amber-400`}>
           <span className="text-4xl">🏆</span>
-          <p className="min-w-0 flex-1 font-bold">u came #{d.prize.place} in last week&apos;s challenge!! claim ur prize:</p>
+          <p className="min-w-0 flex-1 font-bold">you came #{d.prize.place} in last week&apos;s challenge! claim your prize:</p>
           <button type="button" onClick={() => void doClaim()} className={primary}>
             🎁 claim it
           </button>
@@ -92,8 +92,8 @@ export function WeeklyChallenge() {
           </div>
         </div>
         <p className="text-sm text-muted">{def.blurb}</p>
-        <p className="text-xs text-muted">to get on here: finish a {def.name} game signed in, then hit &ldquo;yes pls&rdquo; to go on the leaderboards. ur best this week counts. prizes: 🥇 gold frame + 🏆 icon + title · 🥈🥉 🎖️ icon + title.</p>
-        {d.top.length === 0 ? <p className="py-6 text-center text-muted">nobody yet this week. be the frist!!</p> : board(d.top, def.unit)}
+        <p className="text-xs text-muted">to get on here: finish a {def.name} game signed in, then hit &ldquo;yes please&rdquo; to go on the leaderboards. your best this week counts. prizes: 🥇 gold frame + 🏆 icon + title · 🥈🥉 🎖️ icon + title.</p>
+        {d.top.length === 0 ? <p className="py-6 text-center text-muted">nobody yet this week. be the frist!</p> : board(d.top, def.unit)}
       </section>
       {d.last.top.length > 0 && (
         <section className={`${card} flex flex-col gap-3`}>

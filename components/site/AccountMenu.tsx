@@ -82,7 +82,7 @@ export function AccountMenu({ pathname }: { pathname: string }) {
     // Its sign-in ran out: sign it in again with Jace (the account picker).
     if (b?.reauth) return goTo(`/api/auth/signin?add=1&next=${next}`);
     setBusy(null);
-    setMsg(b?.error ?? "couldnt switch, try again");
+    setMsg(b?.error ?? "couldn't switch, try again");
     void load();
   };
   const remove = async (a: Account) => {
@@ -112,7 +112,7 @@ export function AccountMenu({ pathname }: { pathname: string }) {
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
-          aria-label="Ur accounts"
+          aria-label="Your accounts"
           className="flex items-center gap-2 rounded-full border border-line bg-panel py-1 pl-1 pr-1 text-sm font-medium transition-colors hover:bg-accent/10 2xl:pr-3"
         >
           <UserAvatar userId={user.id} name={user.displayName || user.username} picture={user.picture} size={26} />
@@ -135,11 +135,11 @@ export function AccountMenu({ pathname }: { pathname: string }) {
                 </span>
               </div>
               <Link href="/profile" onClick={() => setOpen(false)} className={row}>
-                😎 ur profile
+                😎 your profile
               </Link>
             </>
           )}
-          {others.length > 0 && <p className="px-2 pt-2 text-xs font-bold text-muted">{user ? "switch to" : "ur accounts on this device"}</p>}
+          {others.length > 0 && <p className="px-2 pt-2 text-xs font-bold text-muted">{user ? "switch to" : "your accounts on this device"}</p>}
           {others.map((a) => (
             <div key={a.id} className="flex items-center gap-1">
               <button type="button" disabled={!!busy} onClick={() => void switchTo(a)} className={row} title={`Switch to ${a.displayName || a.username}`}>
@@ -163,7 +163,7 @@ export function AccountMenu({ pathname }: { pathname: string }) {
             </a>
           ) : (
             <a href={signInHref} className={row}>
-              🔑 sign in w/ Jace
+              🔑 sign in with Jace
             </a>
           )}
           {user && (

@@ -55,7 +55,7 @@ function DetailsCard({ d, code }: { d: Details; code: string | null }) {
     ["🔀 shuffled", d.noSet ? "–" : d.shuffle ? "yes" : "no"],
     ["👥 playas", d.solo ? "solo (just them + bots)" : String(d.players)],
     ["🏅 place", `${ordinal(d.place)} of ${d.players}`],
-    ["✅ right ansers", d.noSet ? "–" : `${d.correct} of ${d.answered}${acc !== null ? ` (${acc}%)` : ""}`],
+    ["✅ right answers", d.noSet ? "–" : `${d.correct} of ${d.answered}${acc !== null ? ` (${acc}%)` : ""}`],
     ["🔥 streak at the end", String(d.streak)],
     ["📺 hosted by", d.solo ? "solo game" : d.host],
   ];
@@ -98,7 +98,7 @@ export function LiveBoards() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="font-display text-4xl font-extrabold tracking-tight">🏆 leaderboards</h1>
-        <p className="text-muted">the best of the best, for evry game mode. finish a game n hit &ldquo;yes pls&rdquo; to get on here!!</p>
+        <p className="text-muted">the best of the best, for every game mode. finish a game and hit &ldquo;yes please&rdquo; to get on here!</p>
       </div>
       <div className="flex flex-wrap gap-1.5">
         {modes.map((m) => (
@@ -124,7 +124,7 @@ export function LiveBoards() {
         {rows === null ? (
           <div className="h-40 animate-pulse rounded-2xl bg-foreground/[.04]" />
         ) : rows.length === 0 ? (
-          <p className="py-8 text-center text-muted">nobody&apos;s on this one yet 👀 be the frist!!</p>
+          <p className="py-8 text-center text-muted">nobody&apos;s on this one yet 👀 be the frist!</p>
         ) : (
           <ol className="flex flex-col gap-1.5">
             {rows.map((r, i) => (

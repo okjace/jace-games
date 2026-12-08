@@ -23,7 +23,7 @@ export function PowerBanner({ event, serverNow, big = false }: { event: EventVie
       <span className="min-w-0 flex-1">
         <span className={`block font-black uppercase tracking-wide ${big ? "text-3xl" : "text-lg"}`}>{event.name}!</span>
         <span className={`block font-semibold opacity-90 ${big ? "text-lg" : "text-xs"}`}>
-          {event.kind === "jackpot" && event.claimedBy ? `🎉 ${event.claimedBy} won the jackpot!!` : event.desc}
+          {event.kind === "jackpot" && event.claimedBy ? `🎉 ${event.claimedBy} won the jackpot!` : event.desc}
         </span>
       </span>
       {left !== null && <span className={`shrink-0 font-mono font-black tabular-nums ${big ? "text-4xl" : "text-xl"}`}>{left}s</span>}

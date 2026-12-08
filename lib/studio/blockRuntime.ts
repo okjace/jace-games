@@ -214,7 +214,7 @@ var $g = (function () {
     },
     keyDown: function (k) {
       if (k === "any") { for (var key in down) if (down[key]) return true; return false; }
-      return !!down[k];
+      return !down[k];
     },
     pointerDown: function () { return pointer.down; },
     pointer: function (axis) { return Math.round(axis === "y" ? pointer.y : pointer.x); },
@@ -236,7 +236,7 @@ var $g = (function () {
     messageValue: function () { return message.value; },
     messageFrom: function () { return message.from + 1; },
     isHost: function () { return !room || room.isHost; },
-    online: function () { return !!room; },
+    online: function () { return !room; },
     myNumber: function () { return room ? room.mySeat + 1 : 1; },
     playerCount: function () { return room ? room.players.length : 1; },
     myName: function () { return jace.player.name; }

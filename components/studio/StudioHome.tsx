@@ -52,9 +52,9 @@ export function StudioHome() {
       <div className={`${card} mx-auto max-w-md text-center`}>
         <p className="text-5xl">🛠️</p>
         <h1 className="mt-2 font-display text-2xl font-extrabold">🧩 game studio</h1>
-        <p className="mt-1 text-sm text-muted">make ur own live modes w code or blocks, then share em w evryone. sign in w Jace to start.</p>
+        <p className="mt-1 text-sm text-muted">make your own live modes w code or blocks, then share em w everyone. sign in w Jace to start.</p>
         <a href={signInHref("/studio")} className={`${primary} mt-4`}>
-          Sign in w/ Jace
+          Sign in with Jace
         </a>
       </div>
     );
@@ -91,7 +91,7 @@ export function StudioHome() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight">🧩 game studio</h1>
-          <p className="mt-1 text-muted">make a live mode w code or blocks, publish it, n host it for ur frens.</p>
+          <p className="mt-1 text-muted">make a live mode w code or blocks, publish it, and host it for your frens.</p>
         </div>
         <div className="flex gap-2">
           <Link href="/community" className={secondary}>
@@ -155,12 +155,12 @@ export function StudioHome() {
         </section>
       )}
 
-      <section aria-label="Ur games">
-        <h2 className="mb-3 text-lg font-semibold">ur games</h2>
+      <section aria-label="Your games">
+        <h2 className="mb-3 text-lg font-semibold">your games</h2>
         {!games ? (
           <div className="h-32 animate-pulse rounded-2xl bg-foreground/[.04]" aria-busy="true" />
         ) : games.length === 0 ? (
-          <div className={`${card} text-center text-sm text-muted`}>No games yet. Press “New game” to make ur first one.</div>
+          <div className={`${card} text-center text-sm text-muted`}>No games yet. Press “New game” to make your first one.</div>
         ) : (
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {games.map((g) => (

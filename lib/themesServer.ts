@@ -23,7 +23,7 @@ export const summary = (t: ThemeRow): ThemeSummary => ({ id: t.id, owner_id: t.o
 
 export async function createTheme(session: Session, raw: unknown) {
   const mine = await themeStore.byOwner(session.user.id);
-  if (mine.length >= MAX_THEMES) throw new ThemeError(`u can have ${MAX_THEMES} themes. delete one first!`);
+  if (mine.length >= MAX_THEMES) throw new ThemeError(`you can have ${MAX_THEMES} themes. delete one first!`);
   const data = cleanTheme(raw);
   return summary(await themeStore.create(session.user.id, session.user.displayName || session.user.username, data));
 }
@@ -46,17 +46,17 @@ export async function saveTheme(session: Session, id: string, body: Record<strin
       const updated = summary((await themeStore.update(id, { removed: body.removed, updated_at: t.updated_at }))!);
       if (body.removed !== t.removed) {
         emailUser(t.owner_id, "moderation", {
-          subject: body.removed ? `Ur theme ${t.name} was taken off the market` : `Ur theme ${t.name} is back on the market`,
+          subject: body.removed ? `Your theme ${t.name} was taken off the market` : `Your theme ${t.name} is back on the market`,
           heading: body.removed ? "🛡️ theme taken down" : "✅ theme is back",
           message: body.removed
-            ? `A moderator took ${t.icon} ${t.name} off the theme market, usually because it broke the rules after someone reported it. U still have it, n u can still use it urself.\n\nIf u think it was a mistake, change what might be wrong n reach out to the Jace Live team.`
+            ? `A moderator took ${t.icon} ${t.name} off the theme market, usually because it broke the rules after someone reported it. You still have it, and you can still use it urself.\n\nIf you think it was a mistake, change what might be wrong and reach out to the Jace Live team.`
             : `Good news: ${t.icon} ${t.name} is back on the theme market.`,
-          button: { label: "Open ur themes", url: "/themes" },
+          button: { label: "Open your themes", url: "/themes" },
         });
       }
       return updated;
     }
-    throw new ThemeError("Thats not ur theme.", 403);
+    throw new ThemeError("That's not your theme.", 403);
   }
   const patch: Partial<ThemeRow> = {};
   if (body.data !== undefined) {
@@ -70,9 +70,9 @@ export async function saveTheme(session: Session, id: string, body: Record<strin
     const from = await themeStore.get(remixOf.id).catch(() => null);
     if (from && from.owner_id !== session.user.id) {
       emailUser(from.owner_id, "community", {
-        subject: `${t.owner_name} remixed ur theme ${from.name}`,
-        heading: "🎨 ur theme got remixed!",
-        message: `${t.owner_name} made their own version of ${from.icon} ${from.name}, called ${patch.name ?? t.name}, n put it on the theme market.`,
+        subject: `${t.owner_name} remixed your theme ${from.name}`,
+        heading: "🎨 your theme got remixed!",
+        message: `${t.owner_name} made their own version of ${from.icon} ${from.name}, called ${patch.name ?? t.name}, and put it on the theme market.`,
         button: { label: "See the theme market", url: "/themes" },
       });
     }
@@ -84,7 +84,7 @@ export async function saveTheme(session: Session, id: string, body: Record<strin
 export async function deleteTheme(session: Session, id: string) {
   const t = await themeStore.get(id);
   if (!t) return;
-  if (t.owner_id !== session.user.id && !isSiteOwner(session.user.id)) throw new ThemeError("Thats not ur theme.", 403);
+  if (t.owner_id !== session.user.id && !isSiteOwner(session.user.id)) throw new ThemeError("That's not your theme.", 403);
   await themeStore.remove(id);
 }
 
@@ -115,7 +115,7 @@ export async function myThemes(session: Session) {
 export async function reportTheme(session: Session, id: string, reason: unknown) {
   await viewTheme(id, session);
   const why = typeof reason === "string" ? reason.replace(/[<>]/g, "").trim().slice(0, 300) : "";
-  if (!why) throw new ThemeError("Say whats wrong with it.");
+  if (!why) throw new ThemeError("Say what's wrong with it.");
   const fresh = await themeStore.report(id, session.user.id, why);
   if (fresh) {
     const t = await themeStore.get(id);

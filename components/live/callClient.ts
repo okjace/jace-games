@@ -170,7 +170,7 @@ export async function joinCall(code: string, room: Room) {
   } catch (e) {
     await leaveCall(false);
     const msg = e instanceof Error ? e.message : "";
-    set({ error: /Permission|NotAllowed|denied/i.test(msg) ? "u need to let the site use ur mic to join." : msg || "Couldn't join the call." });
+    set({ error: /Permission|NotAllowed|denied/i.test(msg) ? "you need to let the site use your mic to join." : msg || "Couldn't join the call." });
   }
 }
 

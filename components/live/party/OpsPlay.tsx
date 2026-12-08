@@ -259,10 +259,10 @@ export function OpsPlay({ view, act, earn }: StageProps) {
             <span className="absolute left-1/2 top-1/2 h-10 w-10 rounded-full bg-white/70" style={{ transform: `translate(calc(-50% + ${stick.dx}px), calc(-50% + ${stick.dy}px))` }} />
           </span>
         )}
-        {!me && !solo && <p className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/50 p-6 text-center font-bold">waitin for the big screen… (the host needs the game open) 📺</p>}
+        {!me && !solo && <p className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/50 p-6 text-center font-bold">waiting for the big screen… (the host needs the game open) 📺</p>}
         {me?.[5] === 1 && (
           <p className="pointer-events-none absolute inset-x-0 top-1/3 text-center text-xl font-black drop-shadow">
-            ❄️ frozen! {mode === "beacon" ? "a teammate can thaw u" : "thawing soon…"}
+            ❄️ frozen! {mode === "beacon" ? "a teammate can thaw you" : "thawing soon…"}
           </p>
         )}
         <div className="absolute bottom-3 right-3 flex flex-col items-end gap-2">
@@ -318,7 +318,7 @@ export function OpsPlay({ view, act, earn }: StageProps) {
       </div>
       <p className="text-center text-xs font-semibold text-white/80">
         drag on the map (or WASD / arrows) to move · ❄️ TAG freezes someone close · stand by a frozen teammate to thaw them
-        {mode === "beacon" ? " · carry the 🔦 to A or B n stay 3 secs to plant" : " · grab their flag, run it home"}
+        {mode === "beacon" ? " · carry the 🔦 to A or B and stay 3 secs to plant" : " · grab their flag, run it home"}
       </p>
       <p className="text-center text-sm font-black">answer right = shop coins 👇</p>
       {earn}

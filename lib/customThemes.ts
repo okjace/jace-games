@@ -248,7 +248,7 @@ export function registerCustom(t: ThemeData) {
   if (json === currentJson) return;
   currentJson = json;
   current = t;
-  const season: Season = { id: "custom" as Season["id"], name: t.name, icon: t.icon, when: "ur own", particles: t.particles, motion: t.motion, density: t.density, garland: t.garland, greeting: t.greeting };
+  const season: Season = { id: "custom" as Season["id"], name: t.name, icon: t.icon, when: "your own", particles: t.particles, motion: t.motion, density: t.density, garland: t.garland, greeting: t.greeting };
   const fx: SeasonFx = { flyby: t.flyby, flybyPath: t.flybyPath, props: t.props, hills: t.hills, click: t.click, scale: [261.63, 293.66, 329.63, 392, 440, 523.25, 587.33, 659.25], tempo: 480 };
   (SEASONS as Record<string, Season>).custom = season;
   (SEASON_FX as Record<string, SeasonFx>).custom = fx;

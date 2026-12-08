@@ -17,7 +17,7 @@ const TIMES = [5, 10, 20, 30, 60, 90, 120];
 const TYPES: { id: QuestionType; label: string }[] = [
   { id: "choice", label: "Multiple choice" },
   { id: "truefalse", label: "True or false" },
-  { id: "type", label: "Type the anser" },
+  { id: "type", label: "Type the answer" },
   { id: "html", label: "Custom HTML" },
 ];
 
@@ -160,7 +160,7 @@ export function SetEditor({ id }: { id: string }) {
           <textarea
             value={set.description}
             onChange={(e) => update({ description: e.target.value.slice(0, 400) })}
-            placeholder="What's this set abt?"
+            placeholder="What's this set about?"
             aria-label="Description"
             rows={2}
             className={`${input} h-auto py-2`}
@@ -174,8 +174,8 @@ export function SetEditor({ id }: { id: string }) {
               className={input}
             />
             <select value={set.visibility} onChange={(e) => update({ visibility: e.target.value as LiveSet["visibility"] })} aria-label="Who can see it" className={input}>
-              <option value="private">Private: only u</option>
-              <option value="unlisted">Unlisted: anyone w/ the link</option>
+              <option value="private">Private: only you</option>
+              <option value="unlisted">Unlisted: anyone with the link</option>
               <option value="public">Public: listed in Discover</option>
             </select>
           </div>
@@ -309,7 +309,7 @@ export function SetEditor({ id }: { id: string }) {
         <button
           type="button"
           onClick={async () => {
-            if (!(await ask("Delete this set? This cant be undone."))) return;
+            if (!(await ask("Delete this set? This can't be undone."))) return;
             const res = await fetch(`/api/live/sets/${id}`, { method: "DELETE" });
             if (res.ok) {
               dirty.current = false;
@@ -430,7 +430,7 @@ function QuestionForm({
 
       {(q.type === "type" || q.type === "html") && (
         <label className="flex flex-col gap-1 text-sm">
-          Accepted answers <span className="text-xs text-muted">One per line. Case, extra spaces and end punctuation dont matter.</span>
+          Accepted answers <span className="text-xs text-muted">One per line. Case, extra spaces and end punctuation don&apos;t matter.</span>
           <textarea
             value={(q.accepted ?? []).join("\n")}
             onChange={(e) => onChange((x) => ({ ...x, accepted: e.target.value.split("\n").slice(0, LIMITS.accepted) }))}
@@ -443,9 +443,9 @@ function QuestionForm({
       {q.type === "html" ? (
         <div className="grid gap-3 lg:grid-cols-2">
           <label className="flex flex-col gap-1 text-sm">
-            Ur HTML
+            Your HTML
             <span className="text-xs text-muted">
-              Runs sandboxed with no internet access. Call <code>jace.anser(value)</code> to anser; <code>jace.onLock(fn)</code> runs when time&apos;s up.
+              Runs sandboxed with no internet access. Call <code>jace.anser(value)</code> to answer; <code>jace.onLock(fn)</code> runs when time&apos;s up.
             </span>
             <textarea
               value={q.html ?? ""}

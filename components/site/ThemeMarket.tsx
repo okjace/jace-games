@@ -73,7 +73,7 @@ export function ThemeMarket() {
   }, [loadMine]);
 
   const like = async (t: ThemeSummary) => {
-    if (!user) return setMsg("sign in w/ Jace to like themes ❤️");
+    if (!user) return setMsg("sign in with Jace to like themes ❤️");
     const on = !liked.has(t.id);
     // Show it right away, then use the real count.
     setLiked((cur) => {
@@ -90,7 +90,7 @@ export function ThemeMarket() {
   const install = async (t: ThemeSummary) => {
     if (!user) return (window.location.href = signInHref("/themes"));
     const res = await fetch(`/api/themes/${t.id}/install`, { method: "POST" }).catch(() => null);
-    if (!res?.ok) return setMsg("couldnt install it :(");
+    if (!res?.ok) return setMsg("couldn't install it :(");
     pickCustomTheme(t);
     setMsg(`using "${t.name}" now 🎉`);
     loadMine();
@@ -100,7 +100,7 @@ export function ThemeMarket() {
     const body = await res?.json().catch(() => null);
     setReporting(null);
     setReason("");
-    setMsg(res?.ok ? (body?.already ? "u already reported that one" : "thx, reported 🚩 the site owner will check it") : (body?.error ?? "couldnt report it"));
+    setMsg(res?.ok ? (body?.already ? "you already reported that one" : "thx, reported 🚩 the site owner will check it") : (body?.error ?? "couldn't report it"));
   };
   const publish = async (t: ThemeSummary, on: boolean) => {
     await fetch(`/api/themes/${t.id}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ published: on }) }).catch(() => null);
@@ -108,7 +108,7 @@ export function ThemeMarket() {
     loadMarket();
   };
   const del = async (t: ThemeSummary) => {
-    if (!(await ask(`delete "${t.name}"? this cant be undone.`))) return;
+    if (!(await ask(`delete "${t.name}"? this can't be undone.`))) return;
     await fetch(`/api/themes/${t.id}`, { method: "DELETE" }).catch(() => null);
     if (mine === `custom:${t.id}`) setMyTheme("site");
     loadMine();
@@ -137,7 +137,7 @@ export function ThemeMarket() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="font-display text-4xl font-extrabold tracking-tight">🛍️ theme market</h1>
-          <p className="text-muted">themes made by ppl on Jace Live. install one, or make ur own!!</p>
+          <p className="text-muted">themes made by people on Jace Live. install one, or make your own!</p>
         </div>
         <Link href="/themes/new" className="rounded-full bg-accent px-5 py-2.5 font-bold text-on-accent shadow-md transition-transform hover:-rotate-1 hover:scale-105">
           + make a theme
@@ -147,13 +147,13 @@ export function ThemeMarket() {
 
       {user && (made.length > 0 || installed.length > 0) && (
         <section className={box}>
-          <h2 className="mb-3 font-display text-2xl font-extrabold">🎨 ur themes</h2>
+          <h2 className="mb-3 font-display text-2xl font-extrabold">🎨 your themes</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {made.map((t) => (
               <li key={t.id} className="flex flex-col gap-2 rounded-2xl border border-line p-3">
                 <Swatch t={t} />
                 <p className="font-semibold">
-                  {t.name} <span className="text-xs font-normal text-muted">{t.removed ? "· taken down" : t.published ? `· on the market · ${t.installs} installs` : "· just u"}</span>
+                  {t.name} <span className="text-xs font-normal text-muted">{t.removed ? "· taken down" : t.published ? `· on the market · ${t.installs} installs` : "· just you"}</span>
                 </p>
                 <div className="flex flex-wrap gap-1.5">
                   {applyBtn(t)}
@@ -221,7 +221,7 @@ export function ThemeMarket() {
                     {liked.has(t.id) ? "❤️" : "🤍"} {t.likes ?? 0}
                   </button>
                   {user && (
-                    <a href={`/themes/new?remix=${t.id}`} className={`${pill} border border-line`} title="Make ur own version of this theme">
+                    <a href={`/themes/new?remix=${t.id}`} className={`${pill} border border-line`} title="Make your own version of this theme">
                       🎨 remix
                     </a>
                   )}
@@ -251,7 +251,7 @@ export function ThemeMarket() {
                       void report(t);
                     }}
                   >
-                    <input value={reason} onChange={(e) => setReason(e.target.value.slice(0, 300))} placeholder="whats wrong w/ it?" aria-label="Why are you reporting this theme?" className="h-9 min-w-0 flex-1 rounded-full border border-line bg-background/60 px-3 text-xs outline-none focus:border-accent" />
+                    <input value={reason} onChange={(e) => setReason(e.target.value.slice(0, 300))} placeholder="what's wrong with it?" aria-label="Why are you reporting this theme?" className="h-9 min-w-0 flex-1 rounded-full border border-line bg-background/60 px-3 text-xs outline-none focus:border-accent" />
                     <button type="submit" disabled={!reason.trim()} className={`${pill} bg-danger text-white`}>
                       send
                     </button>
@@ -267,7 +267,7 @@ export function ThemeMarket() {
         <section className={box}>
           <h2 className="mb-3 font-display text-2xl font-extrabold">🚩 theme reports (admin)</h2>
           {reports.length === 0 ? (
-            <p className="text-sm text-muted">no reports. evryone&apos;s being nice 😇</p>
+            <p className="text-sm text-muted">no reports. everyone&apos;s being nice 😇</p>
           ) : (
             <ul className="flex flex-col gap-2">
               {reports.map((r) => (

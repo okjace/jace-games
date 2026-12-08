@@ -22,7 +22,7 @@ export function HostTeamLobby({ view, act, onKick }: { view: HostView; act: Act;
         <p className="font-display text-xl font-extrabold">👥 teams</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => act("teams-shuffle")} className="rounded-full border border-line px-3 py-1.5 text-sm font-semibold hover:bg-accent/10">
-            🎲 shuffle evryone
+            🎲 shuffle everyone
           </button>
         </div>
       </div>
@@ -72,7 +72,7 @@ export function HostTeamLobby({ view, act, onKick }: { view: HostView; act: Act;
         )}
       </div>
       <p className="text-xs text-muted">
-        {t.pick === "players" ? "playas pick their own team on their screen." : t.pick === "random" ? "teams got dealt out at random (shuffle to redo)." : "use the menus to put people on teams."} anyone without a team when u start goes on the smallest one.
+        {t.pick === "players" ? "playas pick their own team on their screen." : t.pick === "random" ? "teams got dealt out at random (shuffle to redo)." : "use the menus to put people on teams."} anyone without a team when you start goes on the smallest one.
       </p>
     </div>
   );
@@ -83,7 +83,7 @@ export function TeamBoard({ teams, big = false, mine = null }: { teams: TeamScor
   const top = Math.max(1, ...teams.map((t) => t.score));
   return (
     <div className={`${card} flex flex-col gap-2`}>
-      <p className={`font-display font-extrabold ${big ? "text-3xl" : "text-xl"}`}>{big ? `🏆 ${teams[0]?.icon ?? ""} ${teams[0]?.name ?? ""} win!!` : "👥 team scores"}</p>
+      <p className={`font-display font-extrabold ${big ? "text-3xl" : "text-xl"}`}>{big ? `🏆 ${teams[0]?.icon ?? ""} ${teams[0]?.name ?? ""} win!` : "👥 team scores"}</p>
       <ol className="flex flex-col gap-1.5">
         {teams.map((t) => (
           <li key={t.team} className={`flex flex-col gap-1 rounded-xl px-2 py-1 ${mine === t.team ? "ring-2 ring-accent" : ""}`}>
@@ -92,7 +92,7 @@ export function TeamBoard({ teams, big = false, mine = null }: { teams: TeamScor
               <span className="text-lg">{t.icon}</span>
               <span className="min-w-0 flex-1 truncate font-semibold">
                 {t.name} <span className="text-xs font-normal text-muted">({t.players})</span>
-                {mine === t.team && <span className="ml-1 text-xs font-bold text-accent">← u</span>}
+                {mine === t.team && <span className="ml-1 text-xs font-bold text-accent">← you</span>}
               </span>
               <span className="font-mono font-bold tabular-nums">{t.score.toLocaleString()}</span>
             </div>
@@ -112,16 +112,16 @@ export function PlayerTeamPicker({ teams, busy, onPick }: { teams: NonNullable<i
   if (teams.pick !== "players") {
     return mine !== null ? (
       <p className="flex items-center gap-2 text-lg font-bold">
-        ur on <TeamBadge team={mine} />
+        you&apos;re on <TeamBadge team={mine} />
       </p>
     ) : (
-      <p className="text-sm text-muted">{teams.pick === "host" ? "the host will put u on a team 👀" : "teams get picked at random"}</p>
+      <p className="text-sm text-muted">{teams.pick === "host" ? "the host will put you on a team 👀" : "teams get picked at random"}</p>
     );
   }
   const counts = new Map(teams.scores.map((t) => [t.team, t.players]));
   return (
     <div className="flex w-full flex-col items-center gap-2">
-      <p className="font-bold">{mine === null ? "pick ur team!!" : "ur team (u can still switch)"}</p>
+      <p className="font-bold">{mine === null ? "pick your team!" : "your team (you can still switch)"}</p>
       <div className="grid w-full grid-cols-2 gap-2 sm:grid-cols-3">
         {[...teams.scores].sort((a, b) => a.team - b.team).map((t) => (
           <button

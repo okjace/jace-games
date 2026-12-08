@@ -30,20 +30,20 @@ export function ReportList() {
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <div>
         <h1 className="font-display text-3xl font-extrabold tracking-tight">📋 reports</h1>
-        <p className="text-muted">wat evryone answered in the games u hosted, plus ur solo games. kept for 90 days.</p>
+        <p className="text-muted">wat everyone answered in the games you hosted, plus your solo games. kept for 90 days.</p>
       </div>
       {!user ? (
         <div className={`${card} text-center`}>
-          <p className="font-semibold">Sign in w/ Jace to see ur reports.</p>
+          <p className="font-semibold">Sign in with Jace to see your reports.</p>
           <a href={signInHref("/live/reports")} className={`${primary} mt-4`}>
-            Sign in w/ Jace
+            Sign in with Jace
           </a>
         </div>
       ) : reports === null ? (
         <p className="animate-pulse text-muted">Loading…</p>
       ) : reports.length === 0 ? (
         <p className={`${card} text-sm text-muted`}>
-          No reports yet. Host a game or play solo w/ a question set, and its report shows up here when it ends.
+          No reports yet. Host a game or play solo with a question set, and its report shows up here when it ends.
         </p>
       ) : (
         <>
@@ -105,7 +105,7 @@ export function SavedReport({ id }: { id: string }) {
   }, [id]);
 
   const remove = async () => {
-    if (!(await ask("Delete this report? This cant be undone."))) return;
+    if (!(await ask("Delete this report? This can't be undone."))) return;
     const res = await fetch(`/api/live/reports/${id}`, { method: "DELETE" }).catch(() => null);
     if (res?.ok) router.push("/live/reports");
   };

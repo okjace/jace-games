@@ -11,11 +11,11 @@ export type PowerKind = "double" | "triple" | "underdog" | "jackpot" | "lucky";
 export type PowerEvent = { id: number; kind: PowerKind; startsAt: number; endsAt: number; /** Jackpot: who won it. */ claimedBy?: string | null };
 
 export const POWERS: Record<PowerKind, { name: string; icon: string; desc: string; seconds: number }> = {
-  double: { name: "Double points", icon: "⚡", desc: "evrything u earn counts twice!", seconds: 45 },
-  triple: { name: "Triple points", icon: "🔥", desc: "3x evrything, quick!!", seconds: 20 },
+  double: { name: "Double points", icon: "⚡", desc: "everything you earn counts twice!", seconds: 45 },
+  triple: { name: "Triple points", icon: "🔥", desc: "3x everything, quick!", seconds: 20 },
   underdog: { name: "Underdog time", icon: "🐢", desc: "the bottom half of the leaderboard gets 3x!", seconds: 45 },
   jackpot: { name: "Jackpot", icon: "🎰", desc: "first one to score next wins a big bonus!", seconds: 40 },
-  lucky: { name: "Lucky streak", icon: "🍀", desc: "evry gain has a 1 in 3 chance to be 5x!", seconds: 45 },
+  lucky: { name: "Lucky streak", icon: "🍀", desc: "every gain has a 1 in 3 chance to be 5x!", seconds: 45 },
 };
 
 /** Modes where the host's screen runs the scores (power-ups can't touch those). */

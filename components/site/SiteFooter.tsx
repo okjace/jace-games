@@ -1,4 +1,3 @@
-import { CopyrightEgg } from "./CopyrightEgg";
 import { Logo } from "./Logo";
 
 const JACE = "https://jaceo.vercel.app";
@@ -17,7 +16,7 @@ export function SiteFooter() {
           <Logo size={24} />
           <div>
             <p className="text-sm font-semibold">Jace Live</p>
-            <p className="text-xs text-muted">live games for the hole room, from Jace ✌️</p>
+            <p className="text-xs text-muted">live games for the whole room, from Jace ✌️</p>
           </div>
         </div>
         <nav className="-mx-3 flex flex-wrap items-center gap-1 text-sm sm:mx-0">
@@ -32,9 +31,7 @@ export function SiteFooter() {
           </a>
         </nav>
       </div>
-      <div className="pb-8 text-center">
-        <CopyrightEgg />
-      </div>
+      <p className="pb-8 text-center text-xs text-muted">© {new Date().getFullYear()} Jace</p>
     </footer>
   );
 }

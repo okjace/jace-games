@@ -41,7 +41,7 @@ async function friendIds(session: Session): Promise<Set<string>> {
     if (friendCache.size > 2000) friendCache.clear();
     return subs;
   } catch (e) {
-    if (e instanceof SocialError && e.code === "not_linked") throw new CallError("Open Jace Social once w/ ur Jace account to use calls (u can only call friends there).", 403);
+    if (e instanceof SocialError && e.code === "not_linked") throw new CallError("Open Jace Social once with your Jace account to use calls (you can only call friends there).", 403);
     throw new CallError("Couldn't reach Jace Social right now.", 503);
   }
 }
@@ -53,7 +53,7 @@ const inCall = (p: LivePlayerRow, now: number) => {
 };
 
 async function me(g: LiveGameRow, session: Session | null): Promise<{ meRow: LivePlayerRow; all: LivePlayerRow[] }> {
-  if (!session) throw new CallError("Sign in w/ Jace to use calls.", 401);
+  if (!session) throw new CallError("Sign in with Jace to use calls.", 401);
   const settings = g.settings as { calls?: boolean; solo?: boolean };
   if (settings.solo || settings.calls !== true) throw new CallError("The host hasn't turned calls on.", 403);
   if (g.status === "ended") throw new CallError("The game is over.", 409);
@@ -92,7 +92,7 @@ export async function callState(g: LiveGameRow, session: Session | null, beat: b
 export async function callJoin(g: LiveGameRow, session: Session | null, room: unknown): Promise<CallState> {
   const { meRow } = await me(g, session);
   const r: CallRoom = room === "team" ? "team" : "game";
-  if (r === "team" && dataOf(meRow).team === undefined) throw new CallError("Ur not on a team.", 409);
+  if (r === "team" && dataOf(meRow).team === undefined) throw new CallError("You're not on a team.", 409);
   await friendIds(session!); // linked to Jace Social? (explains why not, if not)
   await liveStore().updatePlayer(g.id, meRow.id, { data: { ...meRow.data, call: { room: r, at: Date.now() } } });
   return callState(await liveStore().gameByCode(g.code).then((x) => x ?? g), session, false);
@@ -116,9 +116,9 @@ export async function callSignal(g: LiveGameRow, session: Session | null, raw: u
   if (kind !== "bye" && !sdp) throw new CallError("Bad call message.");
   const now = Date.now();
   if (kind !== "bye") {
-    if (!sameRoom(meRow, to, now)) throw new CallError("They're not in ur call.", 409);
+    if (!sameRoom(meRow, to, now)) throw new CallError("They're not in your call.", 409);
     const friends = await friendIds(session!);
-    if (!to.user_id || !friends.has(to.user_id)) throw new CallError("U can only call ur Jace Social friends.", 403);
+    if (!to.user_id || !friends.has(to.user_id)) throw new CallError("You can only call your Jace Social friends.", 403);
   }
   await broadcast(callTopicOf(g, to.id), "call-signal", { from: meRow.id, name: meRow.name, kind, sdp });
 }

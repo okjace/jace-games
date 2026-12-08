@@ -14,10 +14,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const store = lockerStore();
   const row = await store.get(session.user.id);
   const granted = grantedOf(row);
-  if ((row.stats?.vouchers ?? 0) < 1) return NextResponse.json({ error: "u dont have any free picks." }, { status: 409 });
-  if (item.level <= levelInfo(row.xp).level || granted.includes(itemGrant(kind, item.id))) return NextResponse.json({ error: "u already have that one!" }, { status: 409 });
+  if ((row.stats?.vouchers ?? 0) < 1) return NextResponse.json({ error: "you don't have any free picks." }, { status: 409 });
+  if (item.level <= levelInfo(row.xp).level || granted.includes(itemGrant(kind, item.id))) return NextResponse.json({ error: "you already have that one!" }, { status: 409 });
   // Prizes (weekly challenge, seasonal drops) can only be won, not picked.
-  if (item.level >= PRIZE_LEVEL) return NextResponse.json({ error: "thats a prize, u have to win it!" }, { status: 403 });
+  if (item.level >= PRIZE_LEVEL) return NextResponse.json({ error: "that's a prize, you have to win it!" }, { status: 403 });
   await store.setGranted(session.user.id, [...granted, itemGrant(kind, item.id)]);
   await store.addStats(session.user.id, (s) => ({ ...s, vouchers: Math.max(0, (s.vouchers ?? 0) - 1) }));
   return NextResponse.json({ ok: true, item: item.name });

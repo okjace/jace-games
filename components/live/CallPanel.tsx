@@ -21,7 +21,7 @@ export function CallControls({ code, hasTeam, tone = "panel" }: { code: string; 
   const outline = tone === "stage" ? "border-white/25 hover:bg-white/10" : "border-line hover:bg-accent/10";
   return (
     <section aria-label="Voice chat" className="flex flex-col gap-2 p-3 text-sm">
-      <p className={`text-xs ${muted}`}>📞 voice chat, only w/ ur Jace Social friends in this game. u join muted.</p>
+      <p className={`text-xs ${muted}`}>📞 voice chat, only with your Jace Social friends in this game. you join muted.</p>
       {!inCall ? (
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={ui.joining} onClick={() => void joinCall(code, "game")} className="flex-1 rounded-full bg-accent px-3 py-2 font-bold text-on-accent disabled:opacity-60">
@@ -51,7 +51,7 @@ export function CallControls({ code, hasTeam, tone = "panel" }: { code: string; 
           )}
           {ui.notFriends > 0 && (
             <p className={`text-xs ${muted}`}>
-              {ui.notFriends} other {ui.notFriends === 1 ? "person is" : "ppl are"} in this call but not ur friend, so u cant hear each other.
+              {ui.notFriends} other {ui.notFriends === 1 ? "person is" : "people are"} in this call but not your friend, so you can&apos;t hear each other.
             </p>
           )}
           <div className="flex gap-2">

@@ -155,7 +155,7 @@ export function Editor({ id }: { id: string }) {
   }
 
   async function convertToCode() {
-    if (!(await ask("Turn this game into code? U can edit evrything as HTML and JavaScript afterwards, but u cant go back to blocks."))) return;
+    if (!(await ask("Turn this game into code? You can edit everything as HTML and JavaScript afterwards, but you can't go back to blocks."))) return;
     setBusy("convert");
     try {
       const code = html;
@@ -192,7 +192,7 @@ export function Editor({ id }: { id: string }) {
   }
 
   async function restore(version: number) {
-    if (dirty && !(await ask("Replace ur unsaved changes w/ this version?"))) return;
+    if (dirty && !(await ask("Replace your unsaved changes with this version?"))) return;
     try {
       const v = await api<{ html: string; blocks_json: object | null }>(`/api/studio/games/${id}/versions/${version}`);
       if (kind === "blocks" && v.blocks_json) {
@@ -230,7 +230,7 @@ export function Editor({ id }: { id: string }) {
         <p className="text-4xl">🛠️</p>
         <h1 className="mt-2 text-xl font-bold">Sign in to use the Game Studio</h1>
         <a href={signInHref(`/studio/${id}`)} className={`${primary} mt-4`}>
-          Sign in w/ Jace
+          Sign in with Jace
         </a>
       </div>
     );
@@ -341,16 +341,16 @@ export function Editor({ id }: { id: string }) {
                 ))}
               </div>
               <label className="flex flex-col gap-1 text-sm">
-                <span className="font-semibold">{aiChange ? "what should change?" : "describe ur game idea"}</span>
-                <textarea value={aiIdea} onChange={(e) => setAiIdea(e.target.value.slice(0, 1500))} rows={3} placeholder={aiChange ? "make the rocks faster n add a shield u can buy for 20 coins" : "a fishing game where u spend coins on bait n rods, rarer fish = more points"} className="w-full rounded-xl border border-line bg-background/60 p-2 outline-none focus:border-accent" />
+                <span className="font-semibold">{aiChange ? "what should change?" : "describe your game idea"}</span>
+                <textarea value={aiIdea} onChange={(e) => setAiIdea(e.target.value.slice(0, 1500))} rows={3} placeholder={aiChange ? "make the rocks faster and add a shield you can buy for 20 coins" : "a fishing game where you spend coins on bait and rods, rarer fish = more points"} className="w-full rounded-xl border border-line bg-background/60 p-2 outline-none focus:border-accent" />
               </label>
               <CopyPaste
-                prompt={gamePrompt(aiIdea || "(describe ur idea above)", aiChange ? html : undefined)}
+                prompt={gamePrompt(aiIdea || "(describe your idea above)", aiChange ? html : undefined)}
                 disabled={!aiIdea.trim()}
                 pasteLabel="🎮 use this code"
                 onPaste={(text) => {
                   const code = readGameAnswer(text);
-                  if (!code) return "couldnt find game code in that. paste the AI's whole answer (with the ```html part).";
+                  if (!code) return "couldn't find game code in that. paste the AI's whole answer (with the ```html part).";
                   setHtml(code);
                   setMeta((m) => ({ ...m, ai: "helper" }));
                   return null;
@@ -443,7 +443,7 @@ export function Editor({ id }: { id: string }) {
               onGameOver={(w) => addLog({ level: "info", text: `jace.gameOver(${w ? `{ winners: [${w.join(", ")}] }` : ""})` })}
             />
           )}
-          <p className="text-xs text-muted">Click da game to give it the keyboard.</p>
+          <p className="text-xs text-muted">Click the game to give it the keyboard.</p>
           <div className="flex min-h-0 flex-1 flex-col rounded-xl border border-line bg-panel">
             <div className="flex items-center justify-between border-b border-line px-3 py-1.5">
               <span className="text-xs font-semibold">Console</span>
@@ -452,7 +452,7 @@ export function Editor({ id }: { id: string }) {
               </button>
             </div>
             <ul className="max-h-48 min-h-20 overflow-auto p-2 font-mono text-xs">
-              {logs.length === 0 && <li className="text-muted">console.log and errors from da game show up here.</li>}
+              {logs.length === 0 && <li className="text-muted">console.log and errors from the game show up here.</li>}
               {logs.map((l) => (
                 <li key={l.n} className={l.level === "error" ? "text-danger" : l.level === "warn" ? "text-warn" : l.level === "info" ? "text-accent" : ""}>
                   {l.who && <span className="text-muted">[{l.who}] </span>}
@@ -463,7 +463,7 @@ export function Editor({ id }: { id: string }) {
           </div>
           {kind === "blocks" && blocksCode && (
             <details className="rounded-xl border border-line bg-panel p-3 text-xs">
-              <summary className="cursor-pointer font-semibold">The JavaScript ur blocks make</summary>
+              <summary className="cursor-pointer font-semibold">The JavaScript your blocks make</summary>
               <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap font-mono text-muted">{blocksCode}</pre>
             </details>
           )}
@@ -515,7 +515,7 @@ function Settings({
           <span className="font-medium">Every Jace Live game is a Live mode</span>
           <span className="block text-muted">
             Players earn coins by answering questions. <code>jace.live.coins</code> is the total they&apos;ve earned (your game keeps track
-            of what it spends), <code>jace.live.onCoins(fn)</code> tells u when it goes up, and <code>jace.live.earn()</code> sends them to
+            of what it spends), <code>jace.live.onCoins(fn)</code> tells you when it goes up, and <code>jace.live.earn()</code> sends them to
             answer questions. Report progress with <code>jace.submitScore(n)</code>; a score counts up to 20× the coins earned. Others can only
             host it once it&apos;s published.
           </span>
@@ -539,7 +539,7 @@ function SdkHelp() {
   return (
     <details className={`${card} p-4 text-sm`}>
       <summary className="cursor-pointer font-semibold">The Jace game SDK (window.jace) for Live</summary>
-      <p className="mt-2 text-xs text-muted">evry Studio game is a Jace Live mode: playas earn coins by answering questions, and ur game is what they spend them on.</p>
+      <p className="mt-2 text-xs text-muted">every Studio game is a Jace Live mode: playas earn coins by answering questions, and your game is what they spend them on.</p>
       <div className="mt-3 grid gap-1.5 text-xs leading-relaxed text-muted">
         {SDK_ITEMS.map(([k, v]) => (
           <p key={k}>

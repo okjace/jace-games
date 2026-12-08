@@ -36,7 +36,7 @@ async function uploadThemeFile(picked: File, onPct: (pct: number) => void): Prom
   let file: Blob = picked;
   let type = picked.type || (/\.mp3$/i.test(picked.name) ? "audio/mpeg" : /\.m4a$/i.test(picked.name) ? "audio/mp4" : /\.ogg$/i.test(picked.name) ? "audio/ogg" : /\.wav$/i.test(picked.name) ? "audio/wav" : "");
   const info = THEME_UPLOAD.types[type];
-  if (!info) return { error: "that file type doesnt work. use a picture (PNG, JPG, GIF, WebP) or music (MP3, OGG, WAV, M4A)." };
+  if (!info) return { error: "that file type doesn't work. use a picture (PNG, JPG, GIF, WebP) or music (MP3, OGG, WAV, M4A)." };
   if (info.kind === "image" && type !== "image/gif") {
     const small = await shrinkImage(picked).catch(() => null);
     if (small) {
@@ -48,7 +48,7 @@ async function uploadThemeFile(picked: File, onPct: (pct: number) => void): Prom
   if (file.size > max) return { error: `${info.kind === "image" ? "pictures" : "music"} can be at most ${max / 1024 / 1024} MB` };
   const res = await fetch("/api/themes/upload", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ type, size: file.size }) }).catch(() => null);
   const start = await res?.json().catch(() => null);
-  if (!res?.ok || !start?.uploadUrl) return { error: start?.error ?? "couldnt start the upload :(" };
+  if (!res?.ok || !start?.uploadUrl) return { error: start?.error ?? "couldn't start the upload :(" };
   const ok = await new Promise<boolean>((resolve) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", start.uploadUrl);
@@ -58,7 +58,7 @@ async function uploadThemeFile(picked: File, onPct: (pct: number) => void): Prom
     xhr.onerror = () => resolve(false);
     xhr.send(file);
   });
-  return ok ? { path: start.path as string } : { error: "the upload didnt finish. check ur internet n try again" };
+  return ok ? { path: start.path as string } : { error: "the upload didn't finish. check your internet and try again" };
 }
 
 /**
@@ -84,7 +84,7 @@ export function ThemeMaker({ id }: { id?: string }) {
     setUploading(null);
     if ("error" in out) return setUploadError(out.error);
     const okKind = what === "music" ? /\.(mp3|ogg|wav|m4a)$/.test(out.path) : /\.(png|jpg|gif|webp)$/.test(out.path);
-    if (!okKind) return setUploadError(what === "music" ? "thats a picture, not music lol" : "thats music, not a picture lol");
+    if (!okKind) return setUploadError(what === "music" ? "that's a picture, not music" : "that's music, not a picture");
     setData((d) => ({ ...d, [what]: out.path }));
   };
 
@@ -100,7 +100,7 @@ export function ThemeMaker({ id }: { id?: string }) {
         if (!d?.theme) return;
         const src = d.theme as ThemeSummary;
         setData({ ...cleanTheme(src.data), name: `${src.name} remix`.slice(0, 40), remixOf: src.data.remixOf ?? { id: src.id, name: src.name, owner: src.owner_name } });
-        setStatus(`🎨 remixing "${src.name}" by ${src.owner_name}. make it ur own!`);
+        setStatus(`🎨 remixing "${src.name}" by ${src.owner_name}. make it your own!`);
       })
       .catch(() => setRemixLoaded(true));
   }, [id, remixId, remixLoaded]);
@@ -138,7 +138,7 @@ export function ThemeMaker({ id }: { id?: string }) {
       : await fetch("/api/themes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).catch(() => null);
     const out = await res?.json().catch(() => null);
     setBusy(false);
-    if (!res?.ok || !out?.theme) return setStatus(out?.error ?? "couldnt save :(");
+    if (!res?.ok || !out?.theme) return setStatus(out?.error ?? "couldn't save :(");
     let theme: ThemeSummary = out.theme;
     // A new theme gets published with a second save (now that it exists).
     if (!meta && opts.publish) {
@@ -148,12 +148,12 @@ export function ThemeMaker({ id }: { id?: string }) {
     }
     setMeta(theme);
     if (opts.use) pickCustomTheme(theme);
-    setStatus(opts.publish ? "published on the theme market!! 🛍️" : opts.use ? "saved n using it now 🎉" : "saved ✅ (its in ur themes)");
+    setStatus(opts.publish ? "published on the theme market! 🛍️" : opts.use ? "saved and using it now 🎉" : "saved ✅ (its in your themes)");
     if (!id) router.replace(`/themes/${theme.id}/edit`);
   };
 
   const remove = async () => {
-    if (!meta || !(await ask(`delete "${data.name}"? this cant be undone.`))) return;
+    if (!meta || !(await ask(`delete "${data.name}"? this can't be undone.`))) return;
     await fetch(`/api/themes/${meta.id}`, { method: "DELETE" }).catch(() => null);
     router.push("/themes");
   };
@@ -162,8 +162,8 @@ export function ThemeMaker({ id }: { id?: string }) {
     return (
       <div className={`${box} mx-auto flex max-w-md flex-col items-center gap-3 py-10 text-center`}>
         <p className="text-5xl">🎨</p>
-        <h1 className="font-display text-2xl font-extrabold">make ur own theme</h1>
-        <p className="text-sm text-muted">sign in w/ Jace to make themes (they get saved to ur account).</p>
+        <h1 className="font-display text-2xl font-extrabold">make your own theme</h1>
+        <p className="text-sm text-muted">sign in with Jace to make themes (they get saved to your account).</p>
         <a href={signInHref("/themes/new")} className="rounded-full bg-accent px-5 py-2 font-semibold text-on-accent">
           sign in
         </a>
@@ -187,14 +187,14 @@ export function ThemeMaker({ id }: { id?: string }) {
             ← themes
           </Link>
           <h1 className="font-display text-4xl font-extrabold tracking-tight">🎨 theme maker</h1>
-          <p className="text-muted">the hole site shows ur theme while u make it. go wild!!</p>
+          <p className="text-muted">the whole site shows your theme while you make it. go wild!</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" disabled={busy} onClick={() => void save()} className="rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold hover:bg-accent/10 disabled:opacity-50">
             💾 save
           </button>
           <button type="button" disabled={busy} onClick={() => void save({ use: true })} className="rounded-full bg-accent px-4 py-2 text-sm font-bold text-on-accent disabled:opacity-50">
-            ✅ save n use it
+            ✅ save and use it
           </button>
           <button type="button" disabled={busy} onClick={() => void save({ publish: !meta?.published })} className="rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold hover:bg-accent/10 disabled:opacity-50">
             {meta?.published ? "🙈 take off market" : "🛍️ publish to market"}
@@ -236,7 +236,7 @@ export function ThemeMaker({ id }: { id?: string }) {
             onChange={(e) => set("dark", e.target.checked ? { background: "#121318", panel: "#1a1c23", line: "#2b2e38", text: "#eceef2" } : null)}
             className="accent-[var(--accent)]"
           />
-          🌙 pick my own dark mode colors (otherwise theyre made for u)
+          🌙 pick my own dark mode colors (otherwise they&apos;re made for you)
         </label>
         {data.dark && (
           <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
@@ -251,7 +251,7 @@ export function ThemeMaker({ id }: { id?: string }) {
       </section>
 
       <section className={box}>
-        <h2 className="mb-3 font-display text-xl font-extrabold">✍️ fonts n shapes</h2>
+        <h2 className="mb-3 font-display text-xl font-extrabold">✍️ fonts and shapes</h2>
         <div className="grid gap-3 sm:grid-cols-3">
           {(["body", "heading"] as const).map((k) => (
             <label key={k} className={label}>
@@ -282,7 +282,7 @@ export function ThemeMaker({ id }: { id?: string }) {
           <label className={label}>
             how it moves
             <select value={data.motion} onChange={(e) => set("motion", e.target.value as Motion)} className={field}>
-              <option value="fall">falls n sways</option>
+              <option value="fall">falls and sways</option>
               <option value="snow">snow</option>
               <option value="rise">floats up</option>
               <option value="drift">drifts sideways</option>
@@ -338,7 +338,7 @@ export function ThemeMaker({ id }: { id?: string }) {
             </select>
           </label>
           <div className={`${label} sm:col-span-2`}>
-            leaves n trunk
+            leaves and trunk
             <div className="flex gap-2">
               {[0, 1, 2].map((i) => (
                 <input
@@ -368,7 +368,7 @@ export function ThemeMaker({ id }: { id?: string }) {
           <label className={label}>
             flyby goes
             <select value={data.flybyPath} onChange={(e) => set("flybyPath", e.target.value as "sky" | "ground")} className={field}>
-              <option value="sky">thru the sky</option>
+              <option value="sky">through the sky</option>
               <option value="ground">along the ground</option>
             </select>
           </label>
@@ -392,7 +392,7 @@ export function ThemeMaker({ id }: { id?: string }) {
         <div className="flex flex-wrap items-center gap-3">
           {data.bgImage ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={`/api/live/media/${data.bgImage}`} alt="Ur background picture" className="h-20 w-32 rounded-xl border border-line object-cover" />
+            <img src={`/api/live/media/${data.bgImage}`} alt="Your background picture" className="h-20 w-32 rounded-xl border border-line object-cover" />
           ) : (
             <span className="flex h-20 w-32 items-center justify-center rounded-xl border border-dashed border-line text-xs text-muted">no picture</span>
           )}
@@ -412,11 +412,11 @@ export function ThemeMaker({ id }: { id?: string }) {
             <input type="range" min={0.1} max={1} step={0.05} value={data.bgOpacity} onChange={(e) => set("bgOpacity", Number(e.target.value))} className="accent-[var(--accent)]" />
           </label>
         )}
-        <p className="mt-2 text-xs text-muted">PNG, JPG, GIF or WebP, up to 8 MB. dont upload stuff u dont have the rights to.</p>
+        <p className="mt-2 text-xs text-muted">PNG, JPG, GIF or WebP, up to 8 MB. don&apos;t upload stuff you don&apos;t have the rights to.</p>
       </section>
 
       <section className={box}>
-        <h2 className="mb-3 font-display text-xl font-extrabold">🔊 sound n music</h2>
+        <h2 className="mb-3 font-display text-xl font-extrabold">🔊 sound and music</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <label className={label}>
             click sound
@@ -441,7 +441,7 @@ export function ThemeMaker({ id }: { id?: string }) {
           </label>
         </div>
         <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-foreground/[.04] p-3">
-          <p className="text-sm font-semibold">🎵 or use ur own music (plays instead of the mood music, on repeat)</p>
+          <p className="text-sm font-semibold">🎵 or use your own music (plays instead of the mood music, on repeat)</p>
           <div className="flex flex-wrap items-center gap-3">
             <label className="cursor-pointer rounded-full border border-line bg-panel px-4 py-2 text-sm font-semibold hover:bg-accent/10">
               {uploading?.what === "music" ? `uploading… ${uploading.pct}%` : data.music ? "🔁 change song" : "📤 upload a song"}
@@ -456,7 +456,7 @@ export function ThemeMaker({ id }: { id?: string }) {
               </>
             )}
           </div>
-          <p className="text-xs text-muted">MP3, OGG, WAV or M4A, up to 15 MB. only upload music u made or have the rights to!!</p>
+          <p className="text-xs text-muted">MP3, OGG, WAV or M4A, up to 15 MB. only upload music you made or have the rights to!</p>
         </div>
         {uploadError && <p className="mt-2 text-sm font-semibold text-danger">{uploadError}</p>}
       </section>
@@ -464,7 +464,7 @@ export function ThemeMaker({ id }: { id?: string }) {
       <details className={box}>
         <summary className="cursor-pointer font-display text-xl font-extrabold">🧑‍💻 extra CSS (advanced)</summary>
         <p className="mt-2 text-xs text-muted">
-          add ur own CSS to style anything. it only shows for ppl using ur theme. no links to outside stuff (url() n @import get removed). tip: start rules w/ <code>:root[data-season=&quot;custom&quot;]</code>.
+          add your own CSS to style anything. it only shows for people using your theme. no links to outside stuff (url() n @import get removed). tip: start rules w/ <code>:root[data-season=&quot;custom&quot;]</code>.
         </p>
         <textarea
           value={data.css}

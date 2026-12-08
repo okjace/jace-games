@@ -223,7 +223,7 @@ export const MODES: Record<LiveMode, ModeDef> = {
   mparty: {
     name: "Memory Party",
     icon: "🎴",
-    blurb: "One big memory board for the hole room! Each right anser = flip 2 cards. EVRYONE sees every flip, so watch close. Matches r urs (n keep ur turn going). Most pairs wins.",
+    blurb: "One big memory board for the whole room! Each right answer = flip 2 cards. EVRYONE sees every flip, so watch close. Matches r urs (n keep your turn going). Most pairs wins.",
     needsSet: false,
     selfPaced: true,
     unit: (n) => `${num(n)} pts`,
@@ -231,7 +231,7 @@ export const MODES: Record<LiveMode, ModeDef> = {
   snake: {
     name: "Snake Arena",
     icon: "🐍",
-    blurb: "Evryone in one big arena: steer ur snake, eat glowy food, boost, n make others bonk into u. Right ansers make u WAY longer. Longest snake wins!",
+    blurb: "Everyone in one big arena: steer your snake, eat glowy food, boost, and make others bonk into you. Right answers make you WAY longer. Longest snake wins!",
     needsSet: false,
     selfPaced: true,
     unit: (n) => `${num(n)} long`,
@@ -287,7 +287,7 @@ export const MODES: Record<LiveMode, ModeDef> = {
   beacon: {
     name: "Beacon Rush",
     icon: "🔦",
-    blurb: "Team tactics, no weapons: Gold sneaks a glowing beacon to site A or B, Blue stops them with freeze tag (tap to freeze, stand by a frozen buddy to thaw them). Right ansers = coins for speed boots, shields n dashes. First team to 5 rounds!",
+    blurb: "Team tactics, no weapons: Gold sneaks a glowing beacon to site A or B, Blue stops them with freeze tag (tap to freeze, stand by a frozen buddy to thaw them). Right answers = coins for speed boots, shields and dashes. First team to 5 rounds!",
     needsSet: false,
     selfPaced: true,
     unit: (n) => `${num(n)} pts`,
@@ -295,7 +295,7 @@ export const MODES: Record<LiveMode, ModeDef> = {
   flag: {
     name: "Flag Frenzy",
     icon: "🚩",
-    blurb: "Capture the flag: grab the other team's flag n run it home while urs is safe. Freeze tag stops runners (frozen players thaw in a few secs). Right ansers = coins for speed boots, shields n dashes. Most captures wins!",
+    blurb: "Capture the flag: grab the other team's flag and run it home while urs is safe. Freeze tag stops runners (frozen players thaw in a few secs). Right answers = coins for speed boots, shields and dashes. Most captures wins!",
     needsSet: false,
     selfPaced: true,
     unit: (n) => `${num(n)} pts`,
@@ -303,7 +303,7 @@ export const MODES: Record<LiveMode, ModeDef> = {
   sled: {
     name: "Sled Dash",
     icon: "🛷",
-    blurb: "Ride a sled down a snowy hill: dodge trees, rocks n snowmen, grab gifts, and it keeps gettin faster! Right ansers = coins for runs n shields. Best run wins.",
+    blurb: "Ride a sled down a snowy hill: dodge trees, rocks and snowmen, grab gifts, and it keeps getting faster! Right answers = coins for runs and shields. Best run wins.",
     needsSet: false,
     selfPaced: true,
     unit: (n) => `${num(n)} pts`,

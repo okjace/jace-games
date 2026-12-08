@@ -37,8 +37,8 @@ export function FindPeople() {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h1 className="font-display text-4xl font-extrabold tracking-tight">👥 find ppl</h1>
-        <p className="text-muted">evryone who made their profile public. make urs public in ur <Link href="/profile" className="font-semibold text-accent hover:underline">profile settings</Link>!</p>
+        <h1 className="font-display text-4xl font-extrabold tracking-tight">👥 find people</h1>
+        <p className="text-muted">everyone who made their profile public. make urs public in your <Link href="/profile" className="font-semibold text-accent hover:underline">profile settings</Link>!</p>
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value.slice(0, 40))} placeholder="search by name…" aria-label="Search people" className="h-12 rounded-full border border-line bg-panel px-5 outline-none focus:border-accent" />
       {people === null ? (
@@ -81,9 +81,9 @@ export function PublicProfile({ username }: { username: string }) {
       <div className={`${box} mx-auto flex max-w-md flex-col items-center gap-2 py-10 text-center`}>
         <p className="text-5xl">🔒</p>
         <p className="font-display text-2xl font-extrabold">this profile is private</p>
-        <p className="text-sm text-muted">(or it doesnt exist. one of the two 🤷)</p>
+        <p className="text-sm text-muted">(or it doesn&apos;t exist. one of the two 🤷)</p>
         <Link href="/people" className="text-sm font-semibold text-accent hover:underline">
-          find ppl →
+          find people →
         </Link>
       </div>
     );
@@ -109,7 +109,7 @@ export function PublicProfile({ username }: { username: string }) {
         {[
           ["🎮", "games", p.stats.games],
           ["🏆", "wins", p.stats.wins],
-          ["✅", "right ansers", p.stats.right],
+          ["✅", "right answers", p.stats.right],
           ["🔥", "best streak", p.stats.bestStreak],
         ].map(([icon, label, n]) => (
           <div key={String(label)} className={`${box} !p-4 text-center`}>
@@ -191,7 +191,7 @@ export function PublicProfileCard() {
   const link = typeof window !== "undefined" ? `${window.location.origin}/u/${encodeURIComponent(user.username)}` : "";
   const save = async (patch: { publicProfile?: boolean; bio?: string }) => {
     const res = await fetch("/api/me/prefs", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(patch) }).catch(() => null);
-    setMsg(res?.ok ? "saved ✅" : "couldnt save :(");
+    setMsg(res?.ok ? "saved ✅" : "couldn't save :(");
   };
   return (
     <section className={box}>
@@ -209,7 +209,7 @@ export function PublicProfileCard() {
           {on ? "✅ public" : "🔒 private"}
         </button>
       </div>
-      <p className="mt-1 text-xs text-muted">public = anyone can see ur look, level, badges, public sets, themes n leaderboard bests at ur link, n find u on the find ppl page.</p>
+      <p className="mt-1 text-xs text-muted">public = anyone can see your look, level, badges, public sets, themes and leaderboard bests at your link, and find you on the find people page.</p>
       {on && (
         <div className="mt-3 flex flex-col gap-2">
           <label className="flex flex-col gap-1 text-sm font-semibold">

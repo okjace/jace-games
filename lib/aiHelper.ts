@@ -70,12 +70,12 @@ export function readSetAnswer(text: string): { ok: true; questions: Question[] }
   const raw = (fenced ? fenced[1] : text).trim();
   const start = raw.indexOf("[");
   const end = raw.lastIndexOf("]");
-  if (start < 0 || end <= start) return { ok: false, error: "couldnt find the questions in that. paste the AI's whole answer (the part in [ ])." };
+  if (start < 0 || end <= start) return { ok: false, error: "couldn't find the questions in that. paste the AI's whole answer (the part in [ ])." };
   let list: unknown;
   try {
     list = JSON.parse(raw.slice(start, end + 1));
   } catch {
-    return { ok: false, error: "that answer isnt valid JSON. ask the AI to fix it, then paste again." };
+    return { ok: false, error: "that answer isn't valid JSON. ask the AI to fix it, then paste again." };
   }
   if (!Array.isArray(list) || list.length === 0) return { ok: false, error: "no questions in that answer." };
   return cleanQuestions(list.slice(0, LIMITS.questions));

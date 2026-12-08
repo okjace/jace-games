@@ -95,7 +95,7 @@ export function Baseball({ view, act, busy, earn }: StageProps) {
       <div className="flex flex-col gap-3">
         {field}
         <div className="flex flex-col items-center gap-3 py-4">
-          <p className="text-lg font-black uppercase tracking-widest text-white/90">Ur up to bat!</p>
+          <p className="text-lg font-black uppercase tracking-widest text-white/90">You&apos;re up to bat!</p>
           <button
             type="button"
             autoFocus
@@ -118,7 +118,7 @@ export function Baseball({ view, act, busy, earn }: StageProps) {
       {field}
       {struck && (
         <p className="rounded-2xl bg-red-500/80 px-4 py-2 text-center font-black" style={{ animation: "jg-rise 0.25s ease-out" }}>
-          {lastPlay === "strikeout" ? "Strike three, ur out!" : `Strike ${ball?.strikes ?? 1}! Get the next one right.`}
+          {lastPlay === "strikeout" ? "Strike three, you're out!" : `Strike ${ball?.strikes ?? 1}! Get the next one right.`}
         </p>
       )}
       {earn}

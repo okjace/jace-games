@@ -81,7 +81,7 @@ export function MemoryParty({ view, act, earn, busy }: StageProps) {
       juice.shake();
     } else if (last.kind === "mp-late") {
       sfx.wrong();
-      juice.pop("too slow!! someone got it 😭", "#fca5a5");
+      juice.pop("too slow! someone got it 😭", "#fca5a5");
     } else sfx.tap();
     setTimeout(() => void act({ action: "mparty-view" }), 3700);
   };
@@ -99,7 +99,7 @@ export function MemoryParty({ view, act, earn, busy }: StageProps) {
           </span>
         </div>
         <MpBoard mp={mp} onFlip={(c) => void flip(c)} busy={busy} />
-        <p className="mt-2 text-center text-xs font-semibold text-white/80">evry flip shows for evryone for a sec. watch the board!! 👀</p>
+        <p className="mt-2 text-center text-xs font-semibold text-white/80">every flip shows for everyone for a sec. watch the board! 👀</p>
       </div>
       <p className="text-center text-sm font-black">answer right = a turn (flip 2 cards) 👇</p>
       {earn}

@@ -55,13 +55,13 @@ export function Discover() {
     <div className="flex flex-col gap-5">
       <div>
         <h1 className="font-display text-3xl font-extrabold tracking-tight">🔎 discover</h1>
-        <p className="mt-1 text-muted">question sets made by ppl on Jace. pick one n host it, its that ez.</p>
+        <p className="mt-1 text-muted">question sets made by people on Jace. pick one and host it, its that ez.</p>
       </div>
       <Link href="/live/games" className={`${card} flex items-center gap-3 hover:border-accent/50`}>
         <span className="text-3xl">🌍</span>
         <span className="flex-1">
           <span className="block font-semibold">Join a live game</span>
-          <span className="block text-sm text-muted">See games ppl are hosting right now and jump in.</span>
+          <span className="block text-sm text-muted">See games people are hosting right now and jump in.</span>
         </span>
         <span className="text-muted">→</span>
       </Link>

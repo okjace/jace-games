@@ -2,8 +2,8 @@
 
 import { NO_CALLS_KEY, NO_CHAT_KEY, notifyPrivacy } from "./privacy";
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
-import { isSeasonId, type SeasonId } from "@/lib/seasons";
-import { cleanTheme, registerCustom, themeCss, type ThemeData, type ThemeSummary } from "@/lib/customThemes";
+import { type SeasonId } from "@/lib/seasons";
+import { cleanTheme, themeCss, type ThemeData, type ThemeSummary } from "@/lib/customThemes";
 
 /**
  * Which theme this viewer sees: the site's (picked by the date, or by the
@@ -22,17 +22,17 @@ const CUSTOM_KEY = "jace-live:custom-theme";
 const CUSTOM_CSS_KEY = "jace-live:custom-css";
 
 export const SPECIAL_MODES = [
-  { id: "chaos", name: "🌀 chaos mode", blurb: "3× the falling stuff, n random easter eggs" },
+  { id: "chaos", name: "🌀 chaos mode", blurb: "3× the falling stuff, and random easter eggs" },
   { id: "chill", name: "🧘 chill mode", blurb: "no moving decorations. just vibes" },
-  { id: "crt", name: "📺 retro TV", blurb: "scanlines n a fuzzy old screen" },
-  { id: "comic", name: "💬 comic mode", blurb: "evrything in a comic font" },
+  { id: "crt", name: "📺 retro TV", blurb: "scanlines and a fuzzy old screen" },
+  { id: "comic", name: "💬 comic mode", blurb: "everything in a comic font" },
   { id: "rainbow", name: "🌈 rainbow mode", blurb: "colors slowly cycle forever" },
   { id: "bigtext", name: "🔠 big text", blurb: "bigger words, easier reading" },
 ] as const;
 export type SpecialMode = (typeof SPECIAL_MODES)[number]["id"];
 
 /** Runs in <head> before anything draws. */
-export const HEAD_SCRIPT = `try{var d=document.documentElement,l=localStorage.getItem("${LOOK_KEY}");if(l==="dark"||(l==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))d.dataset.theme="dark";var t=localStorage.getItem("${MY_THEME_KEY}");if(t&&t.indexOf("custom:")===0){var c=localStorage.getItem("${CUSTOM_CSS_KEY}");if(c){var s=document.createElement("style");s.id="jl-custom-css";s.textContent=c;document.head.appendChild(s);d.dataset.season="custom"}}else if(t&&t!=="site")d.dataset.season=t;void 0}catch(e){}`;
+export const HEAD_SCRIPT = `try{var d=document.documentElement,l=localStorage.getItem("${LOOK_KEY}");if(l==="dark"||((!l||l==="auto")&&matchMedia("(prefers-color-scheme: dark)").matches))d.dataset.theme="dark";void 0}catch(e){}`;
 
 const subs = new Set<() => void>();
 const notify = () => subs.forEach((f) => f());
@@ -61,10 +61,11 @@ function readModes(): SpecialMode[] {
 
 function readLook(): Look {
   try {
+    // Follows the system unless they picked light or dark.
     const v = localStorage.getItem(LOOK_KEY);
-    return v === "dark" || v === "auto" ? v : "light";
+    return v === "dark" || v === "light" ? v : "auto";
   } catch {
-    return "light";
+    return "auto";
   }
 }
 function applyLook(look: Look) {
@@ -80,7 +81,7 @@ export function setLook(look: Look) {
   pushPrefs();
 }
 export function useLook(): Look {
-  const look = useSyncExternalStore(subscribe, readLook, () => "light" as Look);
+  const look = useSyncExternalStore(subscribe, readLook, () => "auto" as Look);
   // "Auto" follows the computer, even when it switches while the page is open.
   useEffect(() => {
     applyLook(look);
@@ -237,22 +238,9 @@ export function useMyThemeChoice(): string {
   return useSyncExternalStore(subscribe, readTheme, () => "site");
 }
 
-/** The theme this viewer sees, kept in sync on <html data-season>. A custom theme shows as "custom". */
+/** The look everyone sees: one plain theme (Jace Games has no themes). */
 export function useSeason(): SeasonId {
-  const site = useSiteSeason();
-  const mine = useMyThemeChoice();
-  const preview = useSyncExternalStore(subscribe, previewSub, () => null);
-  const custom = useSyncExternalStore(subscribe, readCustom, () => null);
-  let season: SeasonId = mine !== "site" && isSeasonId(mine) ? mine : site;
-  const live = preview ?? (mine.startsWith("custom:") && custom && `custom:${custom.id}` === mine ? custom.data : null);
-  if (live) {
-    registerCustom(live);
-    season = "custom" as SeasonId;
-  }
-  useEffect(() => {
-    document.documentElement.dataset.season = season;
-  }, [season]);
-  return season;
+  return "plain" as SeasonId;
 }
 
 const NO_MODES: SpecialMode[] = [];

@@ -18,7 +18,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const session = await getSession();
-  if (!session) return NextResponse.json({ error: "Sign in w/ Jace to make themes." }, { status: 401 });
+  if (!session) return NextResponse.json({ error: "Sign in with Jace to make themes." }, { status: 401 });
   if (!allow(`themes-new:${session.user.id}`, 10, 60_000)) return NextResponse.json({ error: "Slow down a little!" }, { status: 429 });
   try {
     const body = ((await req.json().catch(() => null)) ?? {}) as { data?: unknown };

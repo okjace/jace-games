@@ -47,7 +47,7 @@ export const TEAM_INFO = [
 
 export const SHOP = {
   boots: { icon: "⚡", name: "Speed boots", desc: "25% faster (Beacon Rush: this round; Flag Frenzy: 60 s)", cost: 30 },
-  shield: { icon: "🛡️", name: "Shield", desc: "the next tag on u doesn't freeze u", cost: 40 },
+  shield: { icon: "🛡️", name: "Shield", desc: "the next tag on you doesn't freeze you", cost: 40 },
   dash: { icon: "💨", name: "Dash", desc: "a quick burst of speed (up to 3 saved)", cost: 15 },
 } as const;
 export type ShopItem = keyof typeof SHOP;
@@ -427,7 +427,7 @@ export class Ops {
     if (this.wins[winner] >= WIN_ROUNDS) {
       this.phase = "over";
       this.winner = winner;
-      this.say(`🏆 ${TEAM_INFO[winner].name} wins the match!!`);
+      this.say(`🏆 ${TEAM_INFO[winner].name} wins the match!`);
       return;
     }
     this.phase = "post";
@@ -522,8 +522,8 @@ export class Ops {
       if (now >= b.endsAt) return this.endRound(att, "the beacon went off ✨", now);
     } else if (now >= this.phaseEnds) return this.endRound(def, "time ran out", now);
     const alive = (t: 0 | 1) => all.some((p) => p.team === t && !p.frozen);
-    if (all.some((p) => p.team === att) && !alive(att) && !b?.planted) return this.endRound(def, "evry attacker frozen", now);
-    if (all.some((p) => p.team === def) && !alive(def)) return this.endRound(att, "evry defender frozen", now);
+    if (all.some((p) => p.team === att) && !alive(att) && !b?.planted) return this.endRound(def, "every attacker frozen", now);
+    if (all.some((p) => p.team === def) && !alive(def)) return this.endRound(att, "every defender frozen", now);
   }
 
   private flagStep(all: OpsPlayer[], now: number) {
@@ -788,7 +788,7 @@ export function drawOps(ctx: CanvasRenderingContext2D, w: number, h: number, sna
     if (frozen && thaw > 0) ring(ctx, x, y, RADIUS + 7, thaw, "#fb923c");
     ctx.fillStyle = "rgba(255,255,255,0.92)";
     ctx.font = `${id === me ? "bold " : ""}12px system-ui`;
-    ctx.fillText(id === me ? `${name} (u)` : name, x, y - RADIUS - 10);
+    ctx.fillText(id === me ? `${name} (you)` : name, x, y - RADIUS - 10);
   }
   ctx.restore();
 }

@@ -30,7 +30,7 @@ export function MyThemeChips({ compact = false }: { compact?: boolean }) {
             <button type="button" onClick={() => pickCustomTheme(t)} aria-pressed={on} className={`${chip} ${on ? "border-accent bg-accent/15 ring-2 ring-accent/40" : "border-line hover:bg-accent/10"}`}>
               <span className={compact ? "text-base" : "text-2xl"}>{t.icon}</span>
               <span className="truncate">{t.name}</span>
-              {!compact && <span className="text-xs font-normal text-muted">{t.owner_id === user?.id ? "made by u" : `by ${t.owner_name}`}</span>}
+              {!compact && <span className="text-xs font-normal text-muted">{t.owner_id === user?.id ? "made by you" : `by ${t.owner_name}`}</span>}
             </button>
           </li>
         );

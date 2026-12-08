@@ -109,7 +109,7 @@ export function LiveHome() {
 
       <section className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-2">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight">🔴 live rn</h2>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">🔴 live right now</h2>
           <Link href="/join" className="text-sm font-semibold text-accent hover:underline">
             see all →
           </Link>
@@ -132,7 +132,7 @@ export function LiveHome() {
       {user && sets && sets.length > 0 && (
         <section className="flex flex-col gap-4">
           <div className="flex items-end justify-between gap-2">
-            <h2 className="font-display text-3xl font-extrabold tracking-tight">📚 ur sets</h2>
+            <h2 className="font-display text-3xl font-extrabold tracking-tight">📚 your sets</h2>
             <Link href="/live/sets" className="text-sm font-semibold text-accent hover:underline">
               all my sets →
             </Link>

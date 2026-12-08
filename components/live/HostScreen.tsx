@@ -178,7 +178,7 @@ export function HostScreen({ code }: { code: string }) {
                 {view.tournament && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 text-sm">🏆 round {view.tournament.round + 1}/{view.tournament.rounds.length}</span>}
               </h1>
               <p className="text-sm text-muted">
-                Join at <b className="text-foreground">{joinUrl}</b> w/ code <b className="font-mono tracking-widest text-foreground">{view.code}</b>
+                Join at <b className="text-foreground">{joinUrl}</b> with code <b className="font-mono tracking-widest text-foreground">{view.code}</b>
               </p>
             </div>
           </div>
@@ -186,7 +186,7 @@ export function HostScreen({ code }: { code: string }) {
             {view.status !== "ended" && <InviteFriends code={view.code} className={secondary} />}
             {view.status !== "lobby" && view.status !== "ended" && (
               <div className="relative">
-                <button type="button" aria-expanded={showQr} onClick={() => setShowQr((v) => !v)} title="QR code n link for ppl joining late" className={secondary}>
+                <button type="button" aria-expanded={showQr} onClick={() => setShowQr((v) => !v)} title="QR code and link for people joining late" className={secondary}>
                   📱 Join QR
                 </button>
                 {showQr && (
@@ -201,10 +201,10 @@ export function HostScreen({ code }: { code: string }) {
                 <button type="button" aria-pressed={view.settings.emotes !== false} onClick={() => void act("emotes", { on: view.settings.emotes === false })} title="Let playas send emotes that float up the screen" className={secondary}>
                   {view.settings.emotes === false ? "🚫 Emotes off" : "😀 Emotes on"}
                 </button>
-                <button type="button" aria-pressed={view.settings.calls === true} onClick={() => void act("calls", { on: view.settings.calls !== true })} title="Let playas voice chat w/ their Jace Social friends (they press join; they start muted)" className={secondary}>
+                <button type="button" aria-pressed={view.settings.calls === true} onClick={() => void act("calls", { on: view.settings.calls !== true })} title="Let playas voice chat with their Jace Social friends (they press join; they start muted)" className={secondary}>
                   {view.settings.calls === true ? "📞 Calls on" : "📵 Calls off"}
                 </button>
-                <button type="button" aria-pressed={view.settings.spectators !== false} onClick={() => void act("spectators", { on: view.settings.spectators === false })} title="Let ppl watch this game (they never see chat)" className={secondary}>
+                <button type="button" aria-pressed={view.settings.spectators !== false} onClick={() => void act("spectators", { on: view.settings.spectators === false })} title="Let people watch this game (they never see chat)" className={secondary}>
                   {view.settings.spectators === false ? "🙈 No watchers" : "👀 Watchers ok"}
                 </button>
               </>
@@ -214,12 +214,12 @@ export function HostScreen({ code }: { code: string }) {
             </button>
             {view.status !== "ended" && (
               <button type="button" onClick={() => (playing ? setHostOpen(false) : playToo(true))} title="Play this game urself, right here" className={secondary}>
-                🎮 {playing ? "Back to playin" : "Play too"}
+                🎮 {playing ? "Back to playing" : "Play too"}
               </button>
             )}
             {hasQuestions && view.status === "playing" && (
               <button type="button" aria-pressed={showAnswers} onClick={() => setShowAnswers((v) => !v)} className={secondary}>
-                📋 {showAnswers ? "Hide ansers" : "Answers"}
+                📋 {showAnswers ? "Hide answers" : "Answers"}
               </button>
             )}
             {view.status !== "ended" && (
@@ -237,7 +237,7 @@ export function HostScreen({ code }: { code: string }) {
             <VolumeButton className={secondary} />
             <FullscreenButton on={full.on} toggle={full.toggle} className="border border-line bg-panel" />
             {view.status !== "ended" && (
-              <button type="button" onClick={() => void ask("End da game for evryone?").then((ok) => { if (ok) void act("end"); })} className={secondary}>
+              <button type="button" onClick={() => void ask("End the game for everyone?").then((ok) => { if (ok) void act("end"); })} className={secondary}>
                 End game
               </button>
             )}
@@ -285,7 +285,7 @@ export function HostScreen({ code }: { code: string }) {
                   </li>
                 ))}
               </ol>
-              <p className="mt-auto text-xs text-muted">board {view.mp.round + 1} · right ansers = turns. watch evry flip!!</p>
+              <p className="mt-auto text-xs text-muted">board {view.mp.round + 1} · right answers = turns. watch every flip!</p>
             </div>
           </div>
         )}
@@ -327,7 +327,7 @@ export function HostScreen({ code }: { code: string }) {
         hostOpen={hostOpen}
         onToggle={() => setHostOpen((o) => !o)}
         onStart={() => act("start")}
-        onEnd={() => void ask("End da game for evryone?").then((ok) => { if (ok) void act("end"); })}
+        onEnd={() => void ask("End the game for everyone?").then((ok) => { if (ok) void act("end"); })}
         onStop={() => playToo(false)}
       />
       {error && <p className="text-sm text-danger">{error}</p>}
@@ -381,14 +381,14 @@ function HostBar({
         </button>
       )}
       <button type="button" aria-expanded={hostOpen} onClick={onToggle} className={small}>
-        {hostOpen ? "🎮 Back to playin" : "📺 Host controls"}
+        {hostOpen ? "🎮 Back to playing" : "📺 Host controls"}
       </button>
       {view.status === "playing" && !hostOpen && (
         <button type="button" disabled={busy} onClick={onEnd} className={small}>
           End game
         </button>
       )}
-      <button type="button" onClick={onStop} title="Stop playin and go back to just hosting (u stay in da game)" aria-label="Stop playin" className={small}>
+      <button type="button" onClick={onStop} title="Stop playing and go back to just hosting (you stay in the game)" aria-label="Stop playing" className={small}>
         ✕
       </button>
     </div>
@@ -403,7 +403,7 @@ function Lobby({ view, busy, onStart, onKick, children }: { view: HostView; busy
           <AiNotice ai={view.settings.ai} what={view.mode === "custom" ? "game" : "set"} />
       <p className="text-sm text-muted">Game code</p>
           <p className="font-mono text-6xl font-black tracking-[0.25em] sm:text-7xl">{view.code}</p>
-          <p className="mt-1 text-sm text-muted">go to {typeof window !== "undefined" ? window.location.host : ""}/join n type it in</p>
+          <p className="mt-1 text-sm text-muted">go to {typeof window !== "undefined" ? window.location.host : ""}/join and type it in</p>
         </div>
         <JoinLink code={view.code} size={180} />
       </div>
@@ -490,7 +490,7 @@ function Classic({ view, secondsLeft, busy, onReveal, onNext }: { view: HostView
           </button>
         ) : (
           <button type="button" onClick={onReveal} disabled={busy} className={secondary}>
-            Skip to anser
+            Skip to answer
           </button>
         )}
       </div>
@@ -653,7 +653,7 @@ function PlayAgain({ view, busy, onAgain }: { view: HostView; busy: boolean; onA
     <section className={`${card} flex flex-wrap items-center gap-3`}>
       <span className="text-3xl">🔁</span>
       <div className="min-w-0 flex-1">
-        <p className="font-semibold">Play again w/ evryone</p>
+        <p className="font-semibold">Play again with everyone</p>
         <p className="text-sm text-muted">
           Same game code ({view.code}), the {view.players.length} player{view.players.length === 1 ? "" : "s"} still here, fresh scores.
         </p>

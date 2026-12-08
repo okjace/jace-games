@@ -50,13 +50,13 @@ export function ReplayViewer({ id }: { id: string }) {
     fetch(`/api/replays/${id}`)
       .then(async (r) => {
         const b = await r.json().catch(() => null);
-        if (!r.ok || !b?.replay) setError(b?.error ?? "couldnt load that replay :(");
+        if (!r.ok || !b?.replay) setError(b?.error ?? "couldn't load that replay :(");
         else {
           setData(b.replay);
           setPovs(Array.isArray(b.povs) ? b.povs : []);
         }
       })
-      .catch(() => setError("couldnt load that replay :("));
+      .catch(() => setError("couldn't load that replay :("));
   }, [id]);
 
   // Play: move time along at the chosen speed.
@@ -164,7 +164,7 @@ function Replay({ id, data, povs, t, setT, playing, setPlaying, speed, setSpeed 
         <div className="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Watch as">
           <span className="mr-1 text-sm font-bold">👀 watch as:</span>
           <button type="button" role="radio" aria-checked={!watch} onClick={() => setWatch(null)} className={`rounded-full px-3 py-1.5 text-sm font-semibold ${!watch ? "bg-accent text-on-accent" : "border border-line hover:bg-accent/10"}`}>
-            📊 evryone
+            📊 everyone
           </button>
           {watchable.map((p) => (
             <button
@@ -260,7 +260,7 @@ function Replay({ id, data, povs, t, setT, playing, setPlaying, speed, setSpeed 
           <section className={`${card} flex flex-col gap-1.5`}>
             <p className="font-display text-xl font-extrabold">⚡ moments</p>
             {events.length === 0 ? (
-              <p className="text-sm text-muted">nothin yet…</p>
+              <p className="text-sm text-muted">nothing yet…</p>
             ) : (
               <ul className="flex flex-col gap-1 text-sm">
                 {events.map((e, i) => (

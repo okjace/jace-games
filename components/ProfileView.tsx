@@ -5,7 +5,7 @@ import { signInHref } from "@/components/site/SiteHeader";
 import { ProfileLook } from "@/components/ProfileLook";
 import { ProfileName } from "@/components/ProfileName";
 import { UserAvatar } from "@/components/UserLook";
-import { SiteThemePicker } from "@/components/site/SiteThemePicker";
+import { LookToggle } from "@/components/site/LookToggle";
 import { PrivacyCard } from "@/components/site/PrivacyCard";
 import { EmailCard } from "@/components/site/EmailCard";
 import { isSiteOwner } from "@/lib/owner";
@@ -26,8 +26,8 @@ export function ProfileView() {
           </div>
         ) : (
           <div className="flex flex-col gap-1.5">
-            <h1 className="font-display text-2xl font-extrabold tracking-tight">ur profile</h1>
-            <p className="text-sm text-muted">sign in w Jace to keep ur XP, level, look n question sets.</p>
+            <h1 className="font-display text-2xl font-extrabold tracking-tight">your profile</h1>
+            <p className="text-sm text-muted">sign in w Jace to keep your XP, level, look and question sets.</p>
           </div>
         )}
         {user ? (
@@ -44,7 +44,7 @@ export function ProfileView() {
             href={signInHref("/profile")}
             className="inline-flex h-10 items-center justify-center rounded-full bg-accent px-5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
           >
-            Sign in w/ Jace
+            Sign in with Jace
           </a>
         )}
       </section>
@@ -52,7 +52,10 @@ export function ProfileView() {
       {user && <ProfileLook user={user} />}
 
       {user && <PublicProfileCard />}
-      <SiteThemePicker />
+      <section className="flex items-center justify-between gap-3 rounded-3xl border border-line bg-panel p-5 shadow-[0_10px_30px_-18px_rgba(30,20,10,0.25)]">
+        <h2 className="font-display text-xl font-bold">Appearance</h2>
+        <LookToggle />
+      </section>
       <PrivacyCard />
       {user && <EmailCard moderator={isSiteOwner(user.id)} />}
     </div>

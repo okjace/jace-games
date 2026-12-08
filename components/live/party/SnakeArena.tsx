@@ -40,7 +40,7 @@ export function SnakeArena({ view, act, earn }: StageProps) {
     const amount = Number(view.last?.amount) || 10;
     if (solo) local.current?.feed(myId, amount);
     sfx.levelUp();
-    juice.pop(`+${amount} 🐍 longer!!`, "#a3e635");
+    juice.pop(`+${amount} 🐍 longer!`, "#a3e635");
   }, [fedKey, solo, myId, view.last, juice]);
 
   useEffect(() => {
@@ -238,13 +238,13 @@ export function SnakeArena({ view, act, earn }: StageProps) {
         />
         {!me.inArena && !solo && (
           <p className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/50 p-6 text-center font-bold">
-            waitin for the big screen… (the host needs the game open) 📺
+            waiting for the big screen… (the host needs the game open) 📺
           </p>
         )}
         {me.inArena && !me.alive && (
           <p className="absolute inset-0 flex flex-col items-center justify-center rounded-3xl bg-black/50 text-center">
             <span className="text-5xl">💥</span>
-            <span className="text-xl font-black">bonk!! respawning…</span>
+            <span className="text-xl font-black">bonk! respawning…</span>
           </p>
         )}
         <button
@@ -274,7 +274,7 @@ export function SnakeArena({ view, act, earn }: StageProps) {
           🤖 bots: {bots ? "on" : "off"}
         </button>
       )}
-      <p className="text-center text-xs font-semibold text-white/80">point or drag to steer · hold to boost (costs length) · bonk others into ur body!</p>
+      <p className="text-center text-xs font-semibold text-white/80">point or drag to steer · hold to boost (costs length) · bonk others into your body!</p>
       <p className="text-center text-sm font-black">answer right = +10 length (more on a streak) 👇</p>
       {earn}
     </div>

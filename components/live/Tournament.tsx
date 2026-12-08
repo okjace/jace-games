@@ -51,7 +51,7 @@ export function TournamentSetup({ rounds, onChange, noSet }: { rounds: LiveMode[
             </button>
           )}
           <p className="text-xs text-muted">
-            after each round: {PLACE_POINTS.slice(0, 3).join(", ")}… points for 1st, 2nd, 3rd (evryone gets at least 1). most points after the last round wins! the mode u picked above is ignored, round 1 goes first.
+            after each round: {PLACE_POINTS.slice(0, 3).join(", ")}… points for 1st, 2nd, 3rd (everyone gets at least 1). most points after the last round wins! the mode you picked above is ignored, round 1 goes first.
           </p>
         </div>
       )}
@@ -67,7 +67,7 @@ export function TournamentBoard({ t, onNext, busy = false }: { t: TournamentView
     <section className={`${card} flex flex-col gap-3`}>
       {t.done && champ && <Celebration effect={champ.avatar?.effect} />}
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-2xl font-extrabold">{t.done ? "🏆 tournament champion!!" : `🏆 after round ${t.round + 1} of ${t.rounds.length}`}</h2>
+        <h2 className="font-display text-2xl font-extrabold">{t.done ? "🏆 tournament champion!" : `🏆 after round ${t.round + 1} of ${t.rounds.length}`}</h2>
         <ol className="flex flex-wrap gap-1 text-lg" aria-label="Rounds">
           {t.rounds.map((m, i) => (
             <li key={i} title={`Round ${i + 1}: ${MODES[m].name}`} className={`rounded-full px-1.5 ${i < t.round || t.done ? "opacity-50" : i === t.round ? "bg-accent/15" : ""}`}>

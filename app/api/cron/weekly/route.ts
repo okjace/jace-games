@@ -23,13 +23,13 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
     const place = i + 1;
     const medal = place === 1 ? "🥇" : place === 2 ? "🥈" : place === 3 ? "🥉" : "🏅";
     emailUser(r.user_id, "weekly", {
-      subject: `Weekly challenge: u came #${place} in ${def.name}`,
+      subject: `Weekly challenge: you came #${place} in ${def.name}`,
       heading: `${medal} #${place} this week!`,
       message: [
-        `Last week's challenge was ${def.icon} ${def.name}, n ur best was ${def.unit(r.best)}. That put u #${place} of ${rows.length} on the board.`,
-        place <= 3 ? "U won prizes for ur locker! Open it to claim them before they're gone." : "Top 3 win locker prizes. A new challenge is up now, so go get it!",
+        `Last week's challenge was ${def.icon} ${def.name}, and your best was ${def.unit(r.best)}. That put you #${place} of ${rows.length} on the board.`,
+        place <= 3 ? "You won prizes for your locker! Open it to claim them before they're gone." : "Top 3 win locker prizes. A new challenge is up now, so go get it!",
       ].join("\n\n"),
-      button: place <= 3 ? { label: "Claim ur prizes", url: "/live/locker" } : { label: "Play this week's challenge", url: "/live" },
+      button: place <= 3 ? { label: "Claim your prizes", url: "/live/locker" } : { label: "Play this week's challenge", url: "/live" },
     });
   });
   return NextResponse.json({ week, emailed: rows.length });

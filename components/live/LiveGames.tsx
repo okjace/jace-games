@@ -29,7 +29,7 @@ export function LiveGames({ embedded = false, limit }: { embedded?: boolean; lim
       {!embedded && (
         <div>
           <h1 className="font-display text-3xl font-extrabold tracking-tight">🌍 join a live game</h1>
-          <p className="text-muted">games ppl r hosting rn that anyone can join. this list updates by itself (magic).</p>
+          <p className="text-muted">games people r hosting right now that anyone can join. this list updates by itself (magic).</p>
         </div>
       )}
       {games === null ? (
@@ -37,7 +37,7 @@ export function LiveGames({ embedded = false, limit }: { embedded?: boolean; lim
       ) : games.length === 0 ? (
         <div className={`${card} flex flex-col items-center gap-3 py-10 text-center`}>
           <p className="text-5xl">🛋️</p>
-          <p className="text-lg font-semibold">no public games rn 🛋️</p>
+          <p className="text-lg font-semibold">no public games right now 🛋️</p>
           <p className="max-w-md text-sm text-muted">
             When someone hosts a game and turns on <b>🌍 List on Discover</b>, it shows up here. check back soon, or start one urself!
           </p>

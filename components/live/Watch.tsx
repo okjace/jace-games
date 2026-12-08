@@ -75,7 +75,7 @@ export function Watch({ code }: { code: string }) {
       </div>
 
       {view.status === "playing" && <PowerBanner event={view.event} serverNow={view.serverNow} big />}
-      {view.status === "lobby" && <p className={`${card} text-center text-lg font-semibold`}>⏳ waitin for the host to start…</p>}
+      {view.status === "lobby" && <p className={`${card} text-center text-lg font-semibold`}>⏳ waiting for the host to start…</p>}
       {view.status === "ended" && (
         <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
           <p className="text-lg font-bold">🏁 game over! {view.players[0] ? `🥇 ${view.players[0].name} won` : ""}</p>
@@ -130,7 +130,7 @@ export function Watch({ code }: { code: string }) {
         </div>
         <div className="flex flex-col gap-4">
           {view.teams && <TeamBoard teams={view.teams} />}
-          <p className="text-xs text-muted">ur just watching: u wont see the chat, and nobody sees u. updates every couple seconds.</p>
+          <p className="text-xs text-muted">you&apos;re just watching: you won&apos;t see the chat, and nobody sees you. updates every couple seconds.</p>
         </div>
       </div>
     </div>

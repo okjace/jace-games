@@ -242,7 +242,7 @@ export function ChatPanel({
             onClick={() => setShowCall((v) => !v)}
             aria-expanded={showCall}
             aria-label={callNow.inCall ? (callNow.muted ? "Voice call (in a call, muted)" : "Voice call (in a call, talking)") : "Voice call"}
-            title="voice call w/ friends"
+            title="voice call with friends"
             className={`shrink-0 rounded-full px-2 py-0.5 text-base ${callNow.inCall ? (callNow.muted ? "bg-amber-400 text-black" : "bg-emerald-500 text-white") : `border ${line}`}`}
           >
             {callNow.inCall ? (callNow.muted ? "🔇" : "🎙️") : "📞"}
@@ -273,14 +273,14 @@ export function ChatPanel({
               onClick={() => setToTeam(t)}
               className={`flex-1 rounded-full px-2 py-1 ${toTeam === t ? "bg-accent text-on-accent" : "hover:bg-foreground/[.08]"}`}
             >
-              {t ? `${TEAMS[myTeam!]?.icon ?? "👥"} my team` : "🌍 evryone"}
+              {t ? `${TEAMS[myTeam!]?.icon ?? "👥"} my team` : "🌍 everyone"}
             </button>
           ))}
         </div>
       )}
           {!messagesOff && <>
           <ol ref={listRef} className="flex min-h-40 flex-1 flex-col gap-1.5 overflow-y-auto p-3 text-sm" aria-live="polite">
-            {visible.length === 0 && <li className={`m-auto text-center text-xs ${muted}`}>{teamChat && toTeam ? "Just ur team sees this chat. Make a plan! 🤫" : "No messages yet. Say hi! 👋"}</li>}
+            {visible.length === 0 && <li className={`m-auto text-center text-xs ${muted}`}>{teamChat && toTeam ? "Just your team sees this chat. Make a plan! 🤫" : "No messages yet. Say hi! 👋"}</li>}
             {visible.map((m) => (
               <li key={m.id} className={`group flex flex-col ${m.mine ? "items-end" : "items-start"}`}>
                 <span className={`text-[11px] ${muted}`}>
@@ -318,7 +318,7 @@ export function ChatPanel({
               <input
                 value={text}
                 onChange={(e) => setText(e.target.value.slice(0, CHAT_MAX))}
-                placeholder={!chatOn ? "Chat is off (only u can send)" : teamChat && toTeam ? "Message ur team…" : "Say somthing nice…"}
+                placeholder={!chatOn ? "Chat is off (only you can send)" : teamChat && toTeam ? "Message your team…" : "Say something nice…"}
                 aria-label="Chat message"
                 className={`h-10 min-w-0 flex-1 rounded-full border px-3 text-sm outline-none focus:border-accent ${stage ? "border-white/25 bg-white/10 text-white placeholder:text-white/50" : "border-line bg-background"}`}
               />

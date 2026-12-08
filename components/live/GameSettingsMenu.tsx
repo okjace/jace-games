@@ -58,14 +58,14 @@ export function GameSettingsMenu({
   }, [open, code]);
 
   const rejoin = async () => {
-    if (!name.trim() || !/^\d{4}$/.test(typed)) return setMsg("type ur name n the 4-number rejoin code");
+    if (!name.trim() || !/^\d{4}$/.test(typed)) return setMsg("type your name and the 4-number rejoin code");
     setBusy(true);
     setMsg(null);
     const res = await fetch(`/api/live/games/${code}/join`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name.trim(), pin: typed, avatar: guestAvatar() }) }).catch(() => null);
     const body = await res?.json().catch(() => null);
     setBusy(false);
-    if (!res?.ok || !body?.token) return setMsg(body?.error ?? "couldnt rejoin :(");
-    if (!body.rejoined) return setMsg("that made a new player instead. check the name matches ur old one exactly.");
+    if (!res?.ok || !body?.token) return setMsg(body?.error ?? "couldn't rejoin :(");
+    if (!body.rejoined) return setMsg("that made a new player instead. check the name matches your old one exactly.");
     setToken(code, body.token);
     setPin(code, typed);
     window.location.reload();
@@ -86,7 +86,7 @@ export function GameSettingsMenu({
               className="flex items-center justify-between rounded-xl border border-line px-3 py-2 font-semibold hover:bg-accent/10"
             >
               <span>{watching ? "🎮 switch to playing" : "👀 switch to watching"}</span>
-              <span className="text-xs text-muted">{watching ? "join or get ur spot back" : "ur spot stays saved"}</span>
+              <span className="text-xs text-muted">{watching ? "join or get your spot back" : "your spot stays saved"}</span>
             </a>
           )}
           {/* Sound */}
@@ -119,7 +119,7 @@ export function GameSettingsMenu({
               {chatAvailable && (
                 <label className="flex items-center gap-2">
                   <input type="checkbox" checked={!off.chat} disabled={off.locked.chat} onChange={(e) => setGameOff(code, "chat", !e.target.checked)} />
-                  <span>💬 chat {off.locked.chat && <span className="text-xs text-muted">(off for ur whole account)</span>}</span>
+                  <span>💬 chat {off.locked.chat && <span className="text-xs text-muted">(off for your whole account)</span>}</span>
                 </label>
               )}
               {callsAvailable && (
@@ -133,10 +133,10 @@ export function GameSettingsMenu({
                       if (!e.target.checked) void leaveCall();
                     }}
                   />
-                  <span>📞 voice calls {off.locked.calls && <span className="text-xs text-muted">(off for ur whole account)</span>}</span>
+                  <span>📞 voice calls {off.locked.calls && <span className="text-xs text-muted">(off for your whole account)</span>}</span>
                 </label>
               )}
-              <p className="text-xs text-muted">just for u, in this game. turn them off evrywhere in ur profile settings.</p>
+              <p className="text-xs text-muted">just for you, in this game. turn them off everywhere in your profile settings.</p>
             </div>
           )}
           {!solo && (
@@ -147,18 +147,18 @@ export function GameSettingsMenu({
           {!solo && !watching && (
           <>
           <div className="flex flex-col gap-1 rounded-xl bg-foreground/[.05] p-3">
-            <p className="font-semibold">🔑 ur rejoin code</p>
+            <p className="font-semibold">🔑 your rejoin code</p>
             {signedIn ? (
-              <p className="text-xs text-muted">ur signed in, so u dont need one: just join this game again w/ the same name.</p>
+              <p className="text-xs text-muted">you&apos;re signed in, so you don&apos;t need one: just join this game again with the same name.</p>
             ) : pin ? (
               <>
                 <button type="button" onClick={() => setShow((v) => !v)} className="self-start rounded-full border border-line px-3 py-1 font-mono text-lg tracking-widest hover:bg-accent/10">
                   {show ? pin : "••••"} <span className="font-sans text-xs text-muted">{show ? "hide" : "show"}</span>
                 </button>
-                <p className="text-xs text-muted">left by accident or switching devices? use ur same name + this code. keep it secret!</p>
+                <p className="text-xs text-muted">left by accident or switching devices? use your same name + this code. keep it secret!</p>
               </>
             ) : (
-              <p className="text-xs text-muted">this device doesnt have one saved.</p>
+              <p className="text-xs text-muted">this device doesn&apos;t have one saved.</p>
             )}
           </div>
           <form
@@ -169,7 +169,7 @@ export function GameSettingsMenu({
             }}
           >
             <p className="font-semibold">got a rejoin code?</p>
-            <input value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} placeholder="ur name in the game" aria-label="Your name in the game" className="h-9 rounded-full border border-line bg-background px-3 outline-none focus:border-accent" />
+            <input value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} placeholder="your name in the game" aria-label="Your name in the game" className="h-9 rounded-full border border-line bg-background px-3 outline-none focus:border-accent" />
             <div className="flex gap-2">
               <input
                 value={typed}

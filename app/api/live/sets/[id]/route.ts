@@ -56,20 +56,20 @@ export async function PATCH(req: NextRequest, ctx: RouteContext<"/api/live/sets/
   if (!set) return NextResponse.json({ error: "Not found." }, { status: 404 });
   if (before && patch.removed !== undefined && patch.removed !== !!before.removed) {
     emailUser(set.owner_id, "moderation", {
-      subject: patch.removed ? `Ur set ${set.title} was taken down` : `Ur set ${set.title} is back up`,
+      subject: patch.removed ? `Your set ${set.title} was taken down` : `Your set ${set.title} is back up`,
       heading: patch.removed ? "🛡️ set taken down" : "✅ set is back",
       message: patch.removed
-        ? `A moderator took ur question set ${set.title} down, usually because it broke the rules after someone reported it. U can still open n edit it.\n\nIf u think it was a mistake, fix what might be wrong n reach out to the Jace Live team.`
-        : `Good news: ur question set ${set.title} is back up for evryone.`,
-      button: { label: "Open ur set", url: `/live/sets/${id}` },
+        ? `A moderator took your question set ${set.title} down, usually because it broke the rules after someone reported it. You can still open and edit it.\n\nIf you think it was a mistake, fix what might be wrong and reach out to the Jace Live team.`
+        : `Good news: your question set ${set.title} is back up for everyone.`,
+      button: { label: "Open your set", url: `/live/sets/${id}` },
     });
   }
   if (before && patch.verified && !before.verified) {
     emailUser(set.owner_id, "moderation", {
-      subject: `Ur set ${set.title} got verified!`,
+      subject: `Your set ${set.title} got verified!`,
       heading: "✅ verified!",
-      message: `The Jace Live team checked ur question set ${set.title} n gave it a ✓ Verified badge. Great work!`,
-      button: { label: "See ur set", url: `/live/sets/${id}` },
+      message: `The Jace Live team checked your question set ${set.title} and gave it a ✓ Verified badge. Great work!`,
+      button: { label: "See your set", url: `/live/sets/${id}` },
     });
   }
   return NextResponse.json({ ok: true });
