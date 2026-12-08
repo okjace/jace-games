@@ -10,21 +10,13 @@ import { useSeason } from "./ThemeContext";
 import { SoundToggle } from "./SeasonFx";
 import { AccountMenu } from "./AccountMenu";
 
-/** The menu bar: every part of Jace Live. `match` decides which item is lit up. */
+/** The menu bar: every part of Jace Games. `match` decides which item is lit up. */
 const LINKS: { href: string; label: string; icon: string; signedIn?: boolean; match?: (p: string) => boolean }[] = [
   { href: "/", label: "Home", icon: "🏠", match: (p) => p === "/" },
-  { href: "/live/host/new", label: "Host", icon: "📺", match: (p) => p.startsWith("/live/host") },
-  { href: "/join", label: "Join", icon: "🎮", match: (p) => p === "/join" || p.startsWith("/live/play") || p.startsWith("/live/games") },
-  { href: "/live/discover", label: "Discover", icon: "🔎", match: (p) => p.startsWith("/live/discover") },
-  { href: "/live/sets", label: "My sets", icon: "📚", match: (p) => p.startsWith("/live/sets") },
-  { href: "/leaderboards", label: "Top", icon: "🏆", match: (p) => p.startsWith("/leaderboards") },
-  { href: "/challenge", label: "Challenge", icon: "🗓️", match: (p) => p.startsWith("/challenge") },
-  { href: "/live/maps", label: "Maps", icon: "🗺️", match: (p) => p.startsWith("/live/maps") },
-  { href: "/live/locker", label: "Locker", icon: "🎽", match: (p) => p.startsWith("/live/locker") || p === "/locker" },
-  { href: "/live/reports", label: "Reports", icon: "📋", signedIn: true, match: (p) => p.startsWith("/live/reports") },
-  { href: "/studio", label: "Studio", icon: "🧩", match: (p) => p.startsWith("/studio") },
-  { href: "/community", label: "Community", icon: "💬", match: (p) => p.startsWith("/community") },
+  { href: "/#games", label: "Games", icon: "🎮", match: (p) => p.startsWith("/play") || p.startsWith("/r/") },
+  { href: "/leaderboards", label: "Leaderboards", icon: "🏆", match: (p) => p.startsWith("/leaderboards") },
   { href: "/people", label: "People", icon: "👥", match: (p) => p.startsWith("/people") || p.startsWith("/u/") },
+  { href: "https://live.jace.company", label: "Jace Live ↗", icon: "📺", match: () => false },
 ];
 
 export function signInHref(next: string): string {
@@ -40,13 +32,13 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-panel/85 shadow-[0_1px_0_rgba(0,0,0,0.02),0_8px_24px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md">
       <div className="mx-auto flex min-h-16 w-full max-w-7xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6">
-        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Jace Live home">
+        <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Jace Games home">
           <span data-egg="logo" className="inline-flex">
             <Logo />
           </span>
           <span className="hidden font-display text-xl font-extrabold tracking-tight sm:inline">Jace</span>
           <span data-egg="live" className="rounded-lg bg-gradient-to-r from-[var(--accent)] to-[var(--accent2)] px-2 py-0.5 font-display text-sm font-extrabold uppercase tracking-wider text-white shadow-sm">
-            Live
+            Games
           </span>
         </Link>
         <NavRow>

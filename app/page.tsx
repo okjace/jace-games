@@ -1,5 +1,5 @@
-import { LiveHome } from "@/components/live/LiveHome";
+import { GamesHome } from "@/components/GamesHome";
 
 export default function Home() {
-  return <LiveHome />;
+  return <GamesHome />;
 }

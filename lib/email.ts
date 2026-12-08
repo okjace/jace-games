@@ -24,7 +24,7 @@ export type Email = {
   button?: { label: string; url: string };
 };
 
-export const SITE_URL = (process.env.APP_URL || "https://jace-live.vercel.app").replace(/\/$/, "");
+export const SITE_URL = (process.env.APP_URL || "https://game.jace.company").replace(/\/$/, "");
 const link = (url: string) => (url.startsWith("/") ? `${SITE_URL}${url}` : url);
 
 /** Jace user ids only (guests have none). */

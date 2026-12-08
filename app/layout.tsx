@@ -20,8 +20,8 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 const display = Bricolage_Grotesque({ variable: "--font-display-face", subsets: ["latin"], weight: ["600", "700", "800"] });
 
 export const metadata: Metadata = {
-  title: { default: "Jace Live: play together, live", template: "%s · Jace Live" },
-  description: "Live quiz and party games for the whole room: host on the big screen, everyone plays from their phone.",
+  title: { default: "Jace Games: every game in one launcher", template: "%s · Jace Games" },
+  description: "The Jace Games Launcher keeps Steam games, Minecraft and any game or app in one library, with a free store. Or play quick games in your browser, solo or with friends.",
 };
 
 export const viewport: Viewport = {
