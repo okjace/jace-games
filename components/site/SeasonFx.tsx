@@ -280,7 +280,8 @@ export function VolumeButton({ className = "", onTest }: { className?: string; o
       window.removeEventListener("keydown", esc);
     };
   }, [open]);
-  const icon = sfx === 0 && music === 0 ? "🔇" : music > 0 ? "🎵" : "🔉";
+  void music;
+  const icon = sfx === 0 ? "🔇" : "🔉";
   const slider = (label: string, emoji: string, value: number, onChange: (v: number) => void) => (
     <label className="flex flex-col gap-1">
       <span className="flex items-center justify-between text-sm font-semibold">
@@ -298,29 +299,27 @@ export function VolumeButton({ className = "", onTest }: { className?: string; o
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        aria-label="Sound and music volume"
-        title="sound n music"
-        className={className || `flex h-9 w-9 items-center justify-center rounded-full text-lg transition-[background-color,transform] hover:-rotate-12 hover:bg-foreground/[.06] ${music > 0 ? "jl-bob-small" : ""}`}
+        aria-label="Sound effects volume"
+        title="Sound effects"
+        className={className || `flex h-9 w-9 items-center justify-center rounded-full text-lg transition-[background-color,transform] hover:-rotate-12 hover:bg-foreground/[.06]`}
       >
         {icon}
       </button>
       {open && (
         <div className="jl-pop-in absolute right-0 top-11 z-50 flex w-64 flex-col gap-3 rounded-2xl border border-line bg-panel p-4 text-left text-foreground shadow-xl">
-          <p className="font-display text-lg font-extrabold">🔊 sound stuff</p>
-          {slider("sound effects", "💥", sfx, (v) => {
+          <p className="font-display text-lg font-extrabold">Sound</p>
+          {slider("Sound effects", "🔉", sfx, (v) => {
             setAudio({ sfx: v });
             if (v > 0) (onTest ?? (() => clickSound("pop")))();
           })}
-          {slider("music", "🎶", music, (v) => setAudio({ music: v }))}
           <div className="flex gap-2">
-            <button type="button" onClick={() => setAudio({ sfx: 0, music: 0 })} className="flex-1 rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:bg-accent/10">
-              🔇 mute all
+            <button type="button" onClick={() => setAudio({ sfx: 0 })} className="flex-1 rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:bg-accent/10">
+              🔇 Mute
             </button>
-            <button type="button" onClick={() => setAudio({ sfx: 0.8, music: 0.6 })} className="flex-1 rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:bg-accent/10">
-              ↩️ reset
+            <button type="button" onClick={() => setAudio({ sfx: 0.8 })} className="flex-1 rounded-full border border-line px-3 py-1.5 text-xs font-semibold hover:bg-accent/10">
+              Reset
             </button>
           </div>
-          <p className="text-[11px] text-muted">music starts when u click somthing (browsers r strict abt that)</p>
         </div>
       )}
     </div>

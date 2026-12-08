@@ -7,8 +7,6 @@ import { useEffect, useState } from "react";
 import { useScores } from "@/components/ScoresProvider";
 import { signInHref } from "@/components/site/SiteHeader";
 import { MODES, type LiveMode, type SetSummary } from "@/lib/live/types";
-import { SEASONS } from "@/lib/seasons";
-import { useSeason } from "@/components/site/ThemeContext";
 import { JoinCodeForm } from "./JoinPage";
 import { LiveGames } from "./LiveGames";
 import { RejoinBanner } from "./RejoinBanner";
@@ -29,13 +27,11 @@ const TILES = [
 
 /** The Jace Live home page. */
 export function LiveHome() {
-  const season = useSeason();
   const { user } = useScores();
   const router = useRouter();
   const [code, setCode] = useState("");
   const [sets, setSets] = useState<SetSummary[] | null>(null);
   const [featured, setFeatured] = useState<SetSummary[] | null>(null);
-  const greeting = SEASONS[season].greeting;
 
   useEffect(() => {
     if (!user) return;
@@ -59,32 +55,28 @@ export function LiveHome() {
       <RejoinBanner />
       <section className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px] lg:items-center">
         <div className="flex flex-col gap-4">
-          {greeting && (
-            <p className="w-fit rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-sm font-semibold text-accent">{greeting}</p>
-          )}
           <h1 className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight sm:text-6xl">
-            play together,{" "}
-            <span className="jl-shimmer bg-gradient-to-r from-[var(--accent)] via-[var(--accent2)] to-[var(--accent)] bg-clip-text text-transparent">LIVE!!</span>
+            Play together, <span className="text-accent">live</span>
           </h1>
           <p className="max-w-xl text-lg text-muted">
-            throw a game on the big screen and evryone plays from there phone 📱 quizes, races, heists, towers, puzzels n way more. bring ur
-            own questions, grab a set from Discover, or skip questions totally lol
+            Put a game on the big screen and everyone plays from their own device. Quizzes, races, towers, puzzles and more. Bring your own
+            questions, pick a set from Discover, or play without questions.
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             {user ? (
               <Link href="/live/host/new" className={`${primary} h-12 px-7 text-base`}>
-                📺 host a game
+                Host a game
               </Link>
             ) : (
               <a href={signInHref("/live/host/new")} className={`${primary} h-12 px-7 text-base`}>
-                📺 sign in to host
+                Sign in to host
               </a>
             )}
             <Link href="/live/host/new?solo=1" className={`${secondary} h-12`}>
-              🎮 play solo
+              Play solo
             </Link>
             <Link href="/live/discover" className={`${secondary} h-12`}>
-              🔎 find sets
+              Find sets
             </Link>
           </div>
         </div>
@@ -93,16 +85,16 @@ export function LiveHome() {
 
       <section className="flex flex-col gap-4">
         <div className="flex items-end justify-between gap-2">
-          <h2 className="font-display text-3xl font-extrabold tracking-tight">pick ur game mode 🎲</h2>
-          <p className="hidden text-sm text-muted sm:block">{modes.length} ways to play (thats a lot)</p>
+          <h2 className="font-display text-3xl font-extrabold tracking-tight">Game modes</h2>
+          <p className="hidden text-sm text-muted sm:block">{modes.length} ways to play</p>
         </div>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
           {modes.map((m, i) => (
             <li key={m}>
               <Link
                 href={`/live/host/new?mode=${m}`}
-                style={{ animationDelay: `${i * 30}ms` }}
-                className={`jl-pop-in group flex h-full flex-col gap-1.5 rounded-3xl bg-gradient-to-br ${TILES[i % TILES.length]} p-4 text-slate-900 shadow-[0_10px_24px_-16px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-1 hover:rotate-[-0.5deg]`}
+                
+                className={`group flex h-full flex-col gap-1.5 rounded-3xl bg-gradient-to-br ${TILES[i % TILES.length]} p-4 text-slate-900 shadow-[0_10px_24px_-16px_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-1`}
               >
                 <span className="text-4xl transition-transform group-hover:scale-110" aria-hidden="true">
                   {MODES[m].icon}

@@ -3,8 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { setAudio, useAudio } from "@/lib/audioSettings";
 import { LookToggle } from "@/components/site/LookToggle";
-import { EffectsToggle } from "@/components/site/Seasonal";
-import { useSeason } from "@/components/site/ThemeContext";
 import { setGameOff, useGameOff } from "@/components/site/privacy";
 import { leaveCall } from "./callClient";
 import { guestAvatar } from "./LiveAvatar";
@@ -35,8 +33,7 @@ export function GameSettingsMenu({
   watching?: boolean;
   className?: string;
 }) {
-  const { sfx, music } = useAudio();
-  const season = useSeason();
+  const { sfx } = useAudio();
   const off = useGameOff(code);
   const [open, setOpen] = useState(false);
   const [pin, setPinState] = useState<string | null>(null);
@@ -96,7 +93,6 @@ export function GameSettingsMenu({
           {(
             [
               ["💥 sound effects", sfx, (v: number) => setAudio({ sfx: v })],
-              ["🎶 music", music, (v: number) => setAudio({ music: v })],
             ] as const
           ).map(([label, value, set]) => (
             <label key={label} className="flex flex-col gap-1">
@@ -107,7 +103,7 @@ export function GameSettingsMenu({
             </label>
           ))}
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setAudio({ sfx: 0, music: 0 })} className="rounded-full border border-line px-3 py-1 text-xs font-semibold hover:bg-accent/10">
+            <button type="button" onClick={() => setAudio({ sfx: 0 })} className="rounded-full border border-line px-3 py-1 text-xs font-semibold hover:bg-accent/10">
               🔇 mute all
             </button>
             {fullscreen && (
@@ -117,10 +113,6 @@ export function GameSettingsMenu({
             )}
           </div>
           <LookToggle />
-          <div className="flex items-center justify-between rounded-xl bg-foreground/[.04] px-3 py-1">
-            <span className="font-semibold">falling stuff</span>
-            <EffectsToggle season={season} />
-          </div>
           {/* Chat and calls, just for me */}
           {!solo && !watching && (chatAvailable || callsAvailable) && (
             <div className="flex flex-col gap-1.5 rounded-xl bg-foreground/[.04] p-3">

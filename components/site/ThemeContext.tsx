@@ -32,7 +32,7 @@ export const SPECIAL_MODES = [
 export type SpecialMode = (typeof SPECIAL_MODES)[number]["id"];
 
 /** Runs in <head> before anything draws. */
-export const HEAD_SCRIPT = `try{var d=document.documentElement,l=localStorage.getItem("${LOOK_KEY}");if(l==="dark"||(l==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))d.dataset.theme="dark";var t=localStorage.getItem("${MY_THEME_KEY}");if(t&&t.indexOf("custom:")===0){var c=localStorage.getItem("${CUSTOM_CSS_KEY}");if(c){var s=document.createElement("style");s.id="jl-custom-css";s.textContent=c;document.head.appendChild(s);d.dataset.season="custom"}}else if(t&&t!=="site")d.dataset.season=t;JSON.parse(localStorage.getItem("${MY_MODES_KEY}")||"[]").forEach(function(m){d.classList.add("jl-mode-"+m)})}catch(e){}`;
+export const HEAD_SCRIPT = `try{var d=document.documentElement,l=localStorage.getItem("${LOOK_KEY}");if(l==="dark"||(l==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches))d.dataset.theme="dark";var t=localStorage.getItem("${MY_THEME_KEY}");if(t&&t.indexOf("custom:")===0){var c=localStorage.getItem("${CUSTOM_CSS_KEY}");if(c){var s=document.createElement("style");s.id="jl-custom-css";s.textContent=c;document.head.appendChild(s);d.dataset.season="custom"}}else if(t&&t!=="site")d.dataset.season=t;void 0}catch(e){}`;
 
 const subs = new Set<() => void>();
 const notify = () => subs.forEach((f) => f());

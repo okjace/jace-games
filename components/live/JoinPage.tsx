@@ -14,7 +14,7 @@ export function JoinPage() {
     <div className="mx-auto flex max-w-4xl flex-col gap-6">
       <RejoinBanner />
       <div className="text-center">
-        <h1 className="font-display text-4xl font-extrabold tracking-tight">join a game 🎮</h1>
+        <h1 className="font-display text-4xl font-extrabold tracking-tight">Join a game</h1>
         <p className="mt-1 text-muted">got a code from the big screen? pop it in. no acount needed!!</p>
       </div>
       <JoinCodeForm code={code} setCode={setCode} onJoin={(c) => router.push(`/live/play/${c}`)} big />
@@ -42,7 +42,7 @@ export function JoinCodeForm({ code, setCode, onJoin, big = false }: { code: str
         if (/^\d{6}$/.test(code)) onJoin(code);
       }}
     >
-      {!big && <h2 className="font-display text-xl font-bold">join a game 🎮</h2>}
+      {!big && <h2 className="font-display text-xl font-bold">Join a game</h2>}
       <input
         value={code}
         onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
@@ -55,7 +55,7 @@ export function JoinCodeForm({ code, setCode, onJoin, big = false }: { code: str
       <button type="submit" disabled={code.length !== 6} className={`${primary} ${big ? "h-14 text-base" : ""}`}>
         Join
       </button>
-      {!big && <p className="text-center text-xs text-muted">no acount needed to play :)</p>}
+      {!big && <p className="text-center text-xs text-muted">No account needed to play.</p>}
     </form>
   );
 }

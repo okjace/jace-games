@@ -3,18 +3,15 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { SEASONS, SEASON_IDS, type ThemeChoice } from "@/lib/seasons";
-import { EffectsToggle } from "./Seasonal";
 import { MyThemeChips } from "./MyThemeChips";
 import { LookToggle } from "./LookToggle";
-import { ThemeMusicDownload } from "./ThemeMusicDownload";
-import { SPECIAL_MODES, setMyTheme, toggleMode, useModes, useMyThemeChoice, useSeason, useSiteSeason } from "./ThemeContext";
+import { setMyTheme, useMyThemeChoice, useSeason, useSiteSeason } from "./ThemeContext";
 
 /** The menu bar's theme button: pick ur own theme (or follow the site's), moving decorations, and special modes. */
 export function ThemeMenu() {
   const season = useSeason();
   const site = useSiteSeason();
   const mine = useMyThemeChoice();
-  const modes = useModes();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -112,27 +109,8 @@ export function ThemeMenu() {
                 {SEASON_IDS.map((id) => chip(id, SEASONS[id].icon, SEASONS[id].name, mine === id, () => setMyTheme(id)))}
                 <MyThemeChips compact />
               </div>
-              <ThemeMusicDownload compact />
             </>
           )}
-          <div className="flex items-center justify-between rounded-xl bg-foreground/[.04] px-3 py-2 text-sm font-semibold">
-            <span>falling stuff</span>
-            <EffectsToggle season={season} />
-          </div>
-          <p className="font-display text-lg font-extrabold">✨ special modes</p>
-          <ul className="flex flex-col gap-1">
-            {SPECIAL_MODES.map((m) => (
-              <li key={m.id}>
-                <label className="flex cursor-pointer items-center gap-2 rounded-xl px-2 py-1.5 hover:bg-accent/10">
-                  <input type="checkbox" checked={modes.includes(m.id)} onChange={() => toggleMode(m.id)} className="h-4 w-4 accent-[var(--accent)]" />
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-semibold">{m.name}</span>
-                    <span className="block text-xs text-muted">{m.blurb}</span>
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
           <p className="text-[11px] text-muted">this is just for u, on this device. the site&apos;s theme stays the same for evryone else.</p>
         </div>
       )}

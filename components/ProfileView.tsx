@@ -6,7 +6,6 @@ import { ProfileLook } from "@/components/ProfileLook";
 import { ProfileName } from "@/components/ProfileName";
 import { UserAvatar } from "@/components/UserLook";
 import { SiteThemePicker } from "@/components/site/SiteThemePicker";
-import { SpecialModesCard } from "@/components/site/SpecialModesCard";
 import { PrivacyCard } from "@/components/site/PrivacyCard";
 import { EmailCard } from "@/components/site/EmailCard";
 import { isSiteOwner } from "@/lib/owner";
@@ -54,7 +53,6 @@ export function ProfileView() {
 
       {user && <PublicProfileCard />}
       <SiteThemePicker />
-      <SpecialModesCard />
       <PrivacyCard />
       {user && <EmailCard moderator={isSiteOwner(user.id)} />}
     </div>
