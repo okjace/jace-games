@@ -18,7 +18,7 @@ function detectOs(): LauncherOs {
  * scroll down, every game to play right here in the browser (solo or with
  * friends).
  */
-export function GamesHome() {
+export function GamesHome({ released }: { released: boolean }) {
   const [os, setOs] = useState<LauncherOs>("windows");
   // eslint-disable-next-line react-hooks/set-state-in-effect
   useEffect(() => setOs(detectOs()), []);
@@ -37,6 +37,17 @@ export function GamesHome() {
           Jace Games Launcher keeps your Steam games, Minecraft and any other game or app in one library, with a store where every game is
           free, an in-game overlay, and it stays light on memory.
         </p>
+        {!released ? (
+          <div className="flex flex-col items-center gap-3">
+            <span className="inline-flex h-14 cursor-default items-center gap-3 rounded-full border border-line bg-panel px-8 text-lg font-bold text-muted">Coming soon</span>
+            <p className="text-sm text-muted">
+              The launcher is being tested right now.{" "}
+              <a href={LAUNCHER_REPO} className="font-semibold text-foreground hover:underline">
+                Follow it on GitHub
+              </a>
+            </p>
+          </div>
+        ) : (
         <div className="flex flex-col items-center gap-3">
           {os === "mac" ? (
             <button type="button" onClick={() => setAskMac(true)} className="inline-flex h-14 items-center gap-3 rounded-full bg-accent px-8 text-lg font-bold text-on-accent shadow-lg transition-colors hover:bg-accent-hover">
@@ -73,6 +84,7 @@ export function GamesHome() {
             </a>
           </p>
         </div>
+        )}
         {askMac && <MacChoice onClose={() => setAskMac(false)} />}
         <a href="#games" className="mt-6 flex flex-col items-center gap-1 text-sm font-semibold text-muted hover:text-foreground">
           Or play in your browser
