@@ -2,14 +2,13 @@
 
 import { useScores } from "@/components/ScoresProvider";
 import { signInHref } from "@/components/site/SiteHeader";
-import { ProfileLook } from "@/components/ProfileLook";
 import { ProfileName } from "@/components/ProfileName";
 import { UserAvatar } from "@/components/UserLook";
 import { LookToggle } from "@/components/site/LookToggle";
 import { PrivacyCard } from "@/components/site/PrivacyCard";
 import { EmailCard } from "@/components/site/EmailCard";
 import { isSiteOwner } from "@/lib/owner";
-import { PublicProfileCard } from "@/components/site/People";
+import { GameProfileEditor } from "@/components/GameProfile";
 
 export function ProfileView() {
   const { user } = useScores();
@@ -49,9 +48,7 @@ export function ProfileView() {
         )}
       </section>
 
-      {user && <ProfileLook user={user} />}
-
-      {user && <PublicProfileCard />}
+      {user && <GameProfileEditor />}
       <section className="flex items-center justify-between gap-3 rounded-3xl border border-line bg-panel p-5 shadow-[0_10px_30px_-18px_rgba(30,20,10,0.25)]">
         <h2 className="font-display text-xl font-bold">Appearance</h2>
         <LookToggle />
