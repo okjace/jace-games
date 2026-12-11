@@ -13,6 +13,10 @@ export type CatalogGame = {
   image: string | null;
   homepage: string;
   downloads: Partial<Record<"windows" | "macos" | "linux", string>>;
+  /** "owner/repo": the launcher downloads the newest GitHub release's file for each system itself. */
+  github?: string;
+  /** Words that file's name contains, per system ("{arch}" = the computer's chip: arm64 or x86_64). */
+  assets?: Partial<Record<"windows" | "macos" | "linux", string[]>>;
 };
 
 const steamArt = (appid: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`;
@@ -28,6 +32,8 @@ export const CATALOG: CatalogGame[] = [
     image: null,
     homepage: "https://supertuxkart.net",
     downloads: everywhere("https://supertuxkart.net/Download"),
+    github: "supertuxkart/stk-code",
+    assets: { windows: ["installer-x86_64", ".exe"], macos: ["mac", ".zip"], linux: ["linux-x86_64", ".tar.gz"] },
   },
   {
     id: "luanti",
@@ -38,6 +44,8 @@ export const CATALOG: CatalogGame[] = [
     image: null,
     homepage: "https://www.luanti.org",
     downloads: everywhere("https://www.luanti.org/downloads/"),
+    github: "luanti-org/luanti",
+    assets: { windows: ["win64", ".zip"], macos: ["macos", "{arch}", ".zip"] },
   },
   {
     id: "mindustry",
@@ -68,6 +76,8 @@ export const CATALOG: CatalogGame[] = [
     image: null,
     homepage: "https://www.supertux.org",
     downloads: everywhere("https://www.supertux.org/download.html"),
+    github: "SuperTux/supertux",
+    assets: { windows: ["win64-portable", ".zip"], macos: ["darwin-{arch}", ".dmg"], linux: [".appimage"] },
   },
   {
     id: "pixelwheels",
@@ -78,6 +88,8 @@ export const CATALOG: CatalogGame[] = [
     image: null,
     homepage: "https://agateau.com/projects/pixelwheels/",
     downloads: everywhere("https://agateau.itch.io/pixelwheels"),
+    github: "agateau/pixelwheels",
+    assets: { windows: ["windows64", ".zip"], macos: ["mac", ".zip"], linux: ["linux64", ".zip"] },
   },
   {
     id: "endless-sky",
@@ -88,6 +100,8 @@ export const CATALOG: CatalogGame[] = [
     image: steamArt(404410),
     homepage: "https://endless-sky.github.io",
     downloads: everywhere("https://endless-sky.github.io/download.html"),
+    github: "endless-sky/endless-sky",
+    assets: { windows: ["win64", ".zip"], macos: [".dmg"], linux: [".appimage"] },
   },
   {
     id: "wesnoth",
