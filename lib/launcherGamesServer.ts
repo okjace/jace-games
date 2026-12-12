@@ -82,7 +82,7 @@ export function publicGame(g: LauncherGameRow, extra: { studio?: { name: string;
     rating: g.rating,
     image: media(g.image_path),
     homepage: g.homepage || g.web_url,
-    web_url: g.web_url || null,
+    web_url: null, // browser games aren't in the store any more
     downloads: g.downloads,
     by: g.owner_name,
   };
@@ -190,8 +190,9 @@ async function clean(body: Record<string, unknown>, session: Session, old: Launc
   const downloads = Object.fromEntries(
     (["windows", "macos", "linux"] as const).map((os) => [os, https(d[os], `the ${os === "macos" ? "Mac" : os[0].toUpperCase() + os.slice(1)} download link`)]).filter(([, v]) => v),
   );
-  const web_url = https(body.web_url, "the browser game link");
-  if (!web_url && Object.keys(downloads).length === 0 && !hasFiles) throw new PublishError("Add a download link (or a link to play it in the browser).");
+  // Store games are downloads only (no browser games).
+  const web_url = "";
+  if (Object.keys(downloads).length === 0 && !hasFiles) throw new PublishError("Add a download link or upload a version.");
   const homepage = https(body.homepage, "the website link");
   // Leaving the picture out keeps the old one (null removes it).
   let image_path: string | null = body.image === undefined ? (old?.image_path ?? null) : null;

@@ -109,7 +109,6 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
           <p className="text-2xl font-bold">Free</p>
           {latest ? Object.entries(latest.files).map(([os, f]) => <Download key={os} main id={g.id} href={f!.url}>Download for {OS[os]} · {size(f!.size)}</Download>)
             : Object.entries(g.downloads ?? {}).map(([os, u]) => <Download key={os} main id={g.id} href={u!}>Download for {OS[os]}</Download>)}
-          {g.web_url && <a className="inline-flex h-12 items-center justify-center rounded-full border border-line font-semibold" href={g.web_url}>Play in the browser</a>}
           <a className="text-center text-sm text-accent" href={LAUNCHER_RELEASES}>Get it in the Jace Games Launcher</a>
           {latest?.files && Object.values(latest.files).some((f) => f?.sha256) && <p className="break-all text-xs text-muted">SHA-256: {Object.entries(latest.files).map(([os, f]) => f?.sha256 && `${OS[os]} ${f.sha256}`).filter(Boolean).join(" · ")}</p>}
         </div>

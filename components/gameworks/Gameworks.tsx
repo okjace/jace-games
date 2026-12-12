@@ -299,7 +299,6 @@ export function GameEditor({ id }: { id?: string }) {
           ) : null}
         </div>
         <label className={label}>Website<input className={field} value={form.homepage} onChange={(e) => set({ homepage: e.target.value })} placeholder="https://" /></label>
-        <label className={label}>Browser game link (optional)<input className={field} value={form.web_url} onChange={(e) => set({ web_url: e.target.value })} placeholder="https://" /></label>
       </section>
 
       <section className={card + " flex flex-col gap-3"}>
