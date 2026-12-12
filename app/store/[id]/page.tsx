@@ -6,6 +6,7 @@ import { Download, Shots } from "@/components/store/StoreParts";
 import { CATALOG } from "@/lib/launcherCatalog";
 import { FEATURES } from "@/lib/launcherGamesServer";
 import { storeGame } from "@/lib/storeGames";
+import { gameProfileStore } from "@/lib/db/gameProfiles";
 import { LAUNCHER_RELEASES } from "@/lib/sites";
 
 export const revalidate = 120;
@@ -31,6 +32,9 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   const g = await find((await params).id);
   if (!g) notFound();
   const latest = g.latest;
+  // The maker's public profile (when they have one).
+  const ownerId = (g as { owner_id?: string }).owner_id;
+  const byName = !g.studio && ownerId ? ((await gameProfileStore().get(ownerId).catch(() => null))?.username ?? null) : null;
   const v = g.video as { kind: "upload"; url: string } | { kind: "youtube"; id: string } | null;
   const req = g.requirements as Partial<Record<string, Record<string, string>>>;
   return (
@@ -39,10 +43,10 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
         {g.preview && <p className="rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold">{g.preview}</p>}
         {g.visibility === "unlisted" && !g.preview && <p className="text-xs text-muted">Unlisted: only people with the link can see this game.</p>}
         <div>
-          <Link href="/store" className="text-sm font-semibold text-accent">← Store</Link>
+          <a href="https://game.jace.company/store" className="text-sm font-semibold text-accent">← Store</a>
           <h1 className="font-display text-4xl font-extrabold tracking-tight">{g.name}</h1>
           {g.tagline && <p className="text-lg text-muted">{g.tagline}</p>}
-          {(g.studio || g.by) && <p className="text-sm">by {g.studio ? <a className="font-semibold text-accent" href={`https://gameworks.jace.company/studios/${g.studio.slug}`}>{g.studio.name}</a> : <b>{g.by}</b>}</p>}
+          {(g.studio || g.by) && <p className="text-sm">by {g.studio ? <a className="font-semibold text-accent" href={`https://gameworks.jace.company/studios/${g.studio.slug}`}>{g.studio.name}</a> : byName ? <a className="font-semibold text-accent" href={`/u/${encodeURIComponent(byName)}`}>{g.by}</a> : <b>{g.by}</b>}</p>}
         </div>
         {v?.kind === "upload" ? <video src={v.url} controls playsInline poster={g.image ?? undefined} className="aspect-video w-full rounded-2xl bg-black" /> : v?.kind === "youtube" ? (
           <iframe className="aspect-video w-full rounded-2xl" src={`https://www.youtube-nocookie.com/embed/${v.id}`} title="Trailer" allow="encrypted-media; picture-in-picture; fullscreen" />

@@ -20,7 +20,7 @@ type Game = {
   features: Record<string, boolean>; requirements: Partial<Record<Os, Record<string, string>>>; released_at: string | null; answers: Record<string, boolean>;
   status: string; review_note: string; studio_id: string | null; visibility?: Vis; public_on_release?: boolean; released?: boolean; by: string; all_versions: Ver[]; download_count: number; can_edit?: boolean;
 };
-type Studio = { id: string; slug: string; name: string; role: string; accepted: boolean };
+type Studio = { id: string; slug: string; name: string; role: string; accepted: boolean; people?: { user_id: string; username: string; role: string; accepted: boolean }[] };
 type Me = {
   owner: boolean; checks: { email: boolean; twoFactor: boolean; goodStanding: boolean; ok: boolean }; studios: Studio[]; games: Game[];
   usage: Record<string, { used: number; limit: number }>; requests: { owner: string; gb: number; status: string }[];
@@ -175,7 +175,20 @@ export function GameworksHome() {
                 <button className={btn} onClick={() => act(() => call(`studios/${s.id}/answer`, "POST", { accept: false }))}>Decline</button>
               </>)}
               {s.accepted && s.role !== "owner" && <button className="text-xs text-danger" onClick={() => act(() => call(`studios/${s.id}/members/${me.user.id}`, "DELETE"))}>Leave</button>}
+              {s.accepted && s.role !== "member" && <button className="text-xs font-semibold text-accent" onClick={() => { const n = prompt("New name for the studio", s.name); if (n && n.trim() !== s.name) act(() => call(`studios/${s.id}`, "PATCH", { name: n }), "Studio renamed."); }}>Rename</button>}
+              {s.role === "owner" && <button className="text-xs text-danger" onClick={() => confirm(`Delete ${s.name}? This can't be undone.`) && act(() => call(`studios/${s.id}`, "DELETE"), "Studio deleted.")}>Delete studio</button>}
             </div>
+            {(s.people ?? []).length > 0 && (
+              <ul className="flex flex-col gap-1 text-sm">
+                {s.people!.map((p) => (
+                  <li key={p.user_id} className="flex items-center gap-2">
+                    <a className="font-semibold hover:text-accent" href={`https://game.jace.company/u/${encodeURIComponent(p.username)}`}>@{p.username}</a>
+                    <span className="text-xs text-muted">{p.accepted ? p.role : "invited"}</span>
+                    {p.role !== "owner" && p.user_id !== me.user.id && <button className="text-xs text-danger" onClick={() => confirm(`Remove @${p.username} from ${s.name}?`) && act(() => call(`studios/${s.id}/members/${p.user_id}`, "DELETE"), "Removed.")}>{p.accepted ? "Remove" : "Cancel invite"}</button>}
+                  </li>
+                ))}
+              </ul>
+            )}
             {s.accepted && s.role !== "member" && (
               <form className="flex gap-2" onSubmit={(e) => (e.preventDefault(), act(() => call(`studios/${s.id}/invite`, "POST", { username: invite[s.id], role: "member" }), "Invite sent."))}>
                 <input className={field} placeholder="Invite by Jace Games username" value={invite[s.id] ?? ""} onChange={(e) => setInvite({ ...invite, [s.id]: e.target.value })} />
@@ -253,7 +266,7 @@ export function GameEditor({ id }: { id?: string }) {
   return (
     <Shell title={id ? `Edit ${game?.name}` : "Publish a game"}>
       <Checks c={me.checks} />
-      {game && <p className="text-sm">{statusOf(game)}{game.review_note ? ` · Note: ${game.review_note}` : ""} · <a className="font-semibold text-accent" href={`https://game.jace.company/store/${game.id}`} target="_blank" rel="noreferrer">See its store page ↗</a></p>}
+      {game && <p className="text-sm">{statusOf(game)}{game.review_note ? ` · Note: ${game.review_note}` : ""} · <a className="font-semibold text-accent" href={`/games/${game.id}/store`}>See its store page</a></p>}
       <section className={card + " grid gap-4 md:grid-cols-2"}>
         {!id && me.studios.some((s) => s.accepted && s.role !== "member") && (
           <label className={label}>Publish as
@@ -318,7 +331,7 @@ export function GameEditor({ id }: { id?: string }) {
           </div>
         )}
         <Progress p={prog} />
-      <p className="text-xs text-muted">Have lots of files? Put the whole game folder in a <b>.zip</b> (or .tar.gz) and upload that. The launcher unpacks it, then starts the program you name (paths inside the zip). A first-run script runs once, before the game&apos;s first start, for setup like installing extras.</p>
+        <Usage me={me} owner={game?.studio_id ? `studio:${game.studio_id}` : form.studio ? `studio:${form.studio}` : `user:${me.user.id}`} name="Storage" />
       </section>
 
       <section className={card + " flex flex-col gap-3"}>
@@ -400,6 +413,8 @@ function Versions({ game, me, reload }: { game: Game; me: Me; reload: () => Prom
         </div>
       ))}
       <Progress p={prog} />
+      <Usage me={me} owner={game.studio_id ? `studio:${game.studio_id}` : `user:${me.user.id}`} name="Storage" />
+      <p className="text-xs text-muted">Have lots of files? Put the whole game folder in a <b>.zip</b> (or .tar.gz) and upload that. The launcher unpacks it, then starts the program you name (paths inside the zip). A first-run script runs once, before the game&apos;s first start, for setup like installing extras.</p>
       {prog && <button className={btn + " self-start"} onClick={() => abort.current?.abort()}>Cancel upload</button>}
       <button className={primary + " self-start"} disabled={!!prog || !version || !Object.values(files).some(Boolean)} onClick={async () => {
         try {
@@ -436,7 +451,7 @@ export function GameworksReview() {
       <h2 className="text-xl font-bold">Games ({d.games.length})</h2>
       {d.games.map((g) => (
         <div key={g.id} className={card + " flex flex-col gap-2 text-sm"}>
-          <a className="text-base font-bold text-accent" href={`https://game.jace.company/store/${g.id}`} target="_blank" rel="noreferrer">{g.name} ↗</a><span className="text-muted">by {g.by} · {g.genre} · rated {g.rating}</span>
+          <a className="text-base font-bold text-accent" href={`/games/${g.id}/store`}>{g.name}</a><span className="text-muted">by {g.by} · {g.genre} · rated {g.rating}</span>
           <p>{g.description}</p>
           {g.all_versions.map((v) => <p key={v.id} className="text-xs">Version {v.version}: {Object.entries(v.files).map(([os, f]) => `${os} ${f!.name} (${sizeText(f!.size)})${f!.start ? ` starts ${f!.start}` : ""}${f!.first_run ? ` · first run ${f!.first_run}` : ""}${f!.sha256 ? ` sha256 ${f!.sha256.slice(0, 12)}…` : ""}`).join(" · ")}</p>)}
           {noteBox(g.id)}

@@ -95,7 +95,7 @@ export function Reviews({ gameId, versions }: { gameId: string; versions: string
         <article key={r.id} className="flex flex-col gap-2 rounded-3xl border border-line bg-panel p-4">
           <div className="flex flex-wrap items-center gap-2">
             {r.picture ? <img src={r.picture} alt="" className="h-8 w-8 rounded-full object-cover" /> : <span className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/20 font-bold">{r.username[0]}</span>}
-            <b>{r.username}</b><Stars n={r.stars} /><span className="text-sm">{r.recommended ? "👍 Recommends" : "👎 Doesn't recommend"}</span>
+            <a className="font-bold hover:text-accent" href={`https://game.jace.company/u/${encodeURIComponent(r.username)}`}>{r.username}</a><Stars n={r.stars} /><span className="text-sm">{r.recommended ? "👍 Recommends" : "👎 Doesn't recommend"}</span>
             <span className="ml-auto text-xs text-muted">{new Date(r.created_at).toLocaleDateString()}{r.edited ? " · edited" : ""}</span>
           </div>
           <p className="text-xs text-muted">

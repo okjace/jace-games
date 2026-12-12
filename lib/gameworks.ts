@@ -305,13 +305,40 @@ async function runStudio(session: Session, studioId: string) {
 }
 export async function editStudio(session: Session, studioId: string, body: Record<string, unknown>) {
   const { studio } = await runStudio(session, studioId);
-  const patch: Partial<Studio> = { about: String(body.about ?? studio.about).replace(/[<>]/g, "").slice(0, 1000), website: cleanUrl(body.website ?? studio.website) };
+  const patch: Partial<Studio> = {};
+  if (body.name !== undefined && String(body.name).trim() !== studio.name) {
+    const name = String(body.name).replace(/[<>]/g, "").trim().slice(0, 50);
+    const slug = slugOf(name);
+    if (name.length < 2 || slug.length < 2) throw new PublishError("Give your studio a name.");
+    const other = await studios().one({ slug });
+    if (other && other.id !== studio.id) throw new PublishError("A studio with that name already exists.");
+    Object.assign(patch, { name, slug });
+    // Its games say "by" the new name.
+    const { launcherGameStore } = await import("./db/launcherGames");
+    for (const g of await launcherGameStore().byStudio(studio.id)) await launcherGameStore().update(g.id, { owner_name: name });
+  }
+  Object.assign(patch, { about: String(body.about ?? studio.about).replace(/[<>]/g, "").slice(0, 1000), website: cleanUrl(body.website ?? studio.website) });
   if (body.logo !== undefined) {
     const old = studio.logo?.key;
     patch.logo = body.logo ? mediaRef(await ownedFile(`studio:${studio.id}`, body.logo, "media")) : null;
     if (old && old !== patch.logo?.key) await deleteFiles([old]);
   }
   await studios().update({ id: studio.id }, patch);
+}
+/** Deletes a studio (its owner only). Its games have to be deleted first. */
+export async function deleteStudio(session: Session, studioId: string) {
+  const { studio, me } = await runStudio(session, studioId);
+  if (me.role !== "owner") throw new PublishError("Only the studio's owner can delete it.", 403);
+  const { launcherGameStore } = await import("./db/launcherGames");
+  if ((await launcherGameStore().byStudio(studio.id)).length) throw new PublishError("Delete the studio's games first.");
+  if (studio.logo?.key) await deleteFiles([studio.logo.key]);
+  await members().remove({ studio_id: studio.id });
+  await studios().remove({ id: studio.id });
+}
+/** Everyone in a studio and invited (for its owner and admins). */
+export async function studioPeople(session: Session, studioId: string) {
+  await runStudio(session, studioId);
+  return (await members().find({ studio_id: studioId })).map((m) => ({ user_id: m.user_id, username: m.username, role: m.role, accepted: m.accepted }));
 }
 export async function inviteMember(session: Session, studioId: string, username: unknown, role: unknown) {
   const { studio } = await runStudio(session, studioId);

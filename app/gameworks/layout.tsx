@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GameworksAccount } from "@/components/gameworks/Account";
 
 /**
  * Gameworks is its own site: its own title bar and footer instead of Jace Games'
@@ -19,6 +20,7 @@ export default function GameworksLayout({ children }: { children: React.ReactNod
             <Link href="/" className={link}>Dashboard</Link>
             <Link href="/new" className={link}>Publish a game</Link>
           </nav>
+          <div className="ml-auto"><GameworksAccount /></div>
         </div>
       </header>
       {children}

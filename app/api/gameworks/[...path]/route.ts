@@ -65,7 +65,7 @@ async function route(req: NextRequest, ctx: Ctx, method: string): Promise<NextRe
       user: session.user,
       owner: isSiteOwner(me),
       checks: await gw.accountChecks(session),
-      studios: studios.map((s) => ({ ...s.studio, role: s.role, accepted: s.accepted })),
+      studios: await Promise.all(studios.map(async (s) => ({ ...s.studio, role: s.role, accepted: s.accepted, people: s.accepted && s.role !== "member" ? await gw.studioPeople(session, s.studio!.id) : [] }))),
       games: await myGames(session),
       usage,
       requests: (await Promise.all(owners.map((o) => storageRequests().find({ owner: o })))).flat(),
@@ -108,6 +108,7 @@ async function route(req: NextRequest, ctx: Ctx, method: string): Promise<NextRe
     const x = method === "GET" ? {} : await body(req);
     if (method === "POST" && !b) return ok({ studio: await gw.createStudio(session, x) });
     if (method === "PATCH" && b && !c) return (await gw.editStudio(session, b, x), ok({ ok: true }));
+    if (method === "DELETE" && b && !c) return (await gw.deleteStudio(session, b), ok({ ok: true }));
     if (method === "POST" && c === "invite") return (await gw.inviteMember(session, b, x.username, x.role), ok({ ok: true }));
     if (method === "POST" && c === "answer") return (await gw.answerInvite(session, b, x.accept === true), ok({ ok: true }));
     if (method === "DELETE" && c === "members" && d) return (await gw.removeMember(session, b, d), ok({ ok: true }));
