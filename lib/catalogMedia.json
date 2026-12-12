@@ -1,0 +1,81 @@
+{
+ "mindustry": {
+  "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/98714db25e9ef5a6ea3d39cd0709a60aae41e8dd/header.jpg",
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_19dbb62a615fc63788cf499ab948947fe365a9d2.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_e072ee95cfadac2674575814218137caaad2ee69.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_d332d08a91caa2a8fe9504c3e11f15ec220d521c.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_6dec4c801cd7ddca04a04ad97a0e85e4c315f9a2.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_4394351c612e1114b2b3d945e2b2d80d00bb2dcb.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_5746f12da344754ae860d24e800cdb7536d01ce4.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_d73367d8ca6ba91297c3ca4e10974c767431d3f1.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1127400/ss_7fe22e4c65f08f89b19114d57c3e6a7f1ce32bcc.1920x1080.jpg"
+  ],
+  "video": null,
+  "long_description": "Mindustry is a factory-building game with tower defense and RTS elements. Create elaborate supply chains to feed ammo into your turrets, produce materials to use for building, and construct units. Command units to capture enemy bases, and expand your production. Defend your core from waves of enemies.\n\nPlay through the campaign alone or with with your friends in cross-platform multiplayer co-op and challenge them in team-based PvP matches.\n\nFactory Building\n Create elaborate supply chains of conveyor belts to feed ammo into your turrets and produce materials to use for building\n Use production blocks to create a wide variety of advanced materials\n Distribute liquids and fight constant challenges, like outbreaks of fire or enemy flier raids\n Get the most out of your production by supplying optional coolant and lubricant\n Produce a wide variety of units for automatic management of your base or assault on enemy basesTower Defense\n Defend your structures from waves of enemies\n Strategically place your turrets to destroy them before they reach your core\n Supply your turrets with ammo, coolant, and power\n Bolster your defenses with powered shields, regeneration projectors and other support buildings\nReal Time Strategy\n Set up assembly lines to construct armies of mechanized units\n Use your units to square up against fully functional enemy bases\n Capture more territory to place down more cores and get access to additional resources for expansionCampaign\n Play through two separate planetary campaigns\n Conquer the planet Serpulo and Erekir as you advance through 35 hand-made maps and 250+ procedurally generated sectors\n Capture territory and set up factories to produce resources while you play other sectors\n Defend your sectors from periodic invasions\n Coordinate resource distribution between sectors via launch pads\n Research new blocks to fuel progress\n Invite your friends to complete missions together\n 250+ technology blocks to master\n 50+ different types of drones, mechs and ships\n 80+ achievements to completeCommunity and Modding\n Use the steam workshop to browse community-made maps and schematics\n Join public community servers to play with others across platforms\n Play co-op, PvP or sandbox\n Community servers support plugins for custom maps and gamemodes\n Create your public dedicated server, or invite friends to your own private session\n Customizable game rules: Change block costs, enemy stats, starting items, wave timing and more\n Built-in map editor lets you make your own maps to play and share with the community\n Browse community-made mods to add or remix even more content",
+  "released_at": null
+ },
+ "openttd": {
+  "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/header.jpg",
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_c9a92a42367f9a8d9b753db033ed4e9936e8c5f8.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_8ca5fbab351d4b8c0aa448e74e20a8eb9c1ef6ba.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_7aa0cf0c2a0d8815956fc1f89aebcb417feae2e3.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_8994cb799dfad2e4ba93b9f29943ceb6aeaacaf3.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_7ed31f573f29f898608a0f60e9002008e20a1107.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_9655380a197475b9e6297be0e17b514e0b13deb1.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_14e97388c5fbec7ef4e034e8583569e6ab74c0ef.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1536610/ss_7deaff26919ced80cb5a603fa0f62d4f4e923fc8.1920x1080.jpg"
+  ],
+  "video": null,
+  "long_description": "OpenTTD is a business simulation game in which players earn money by transporting passengers and cargo via road, rail, water, and air. It is an open-source remake and expansion of the 1995 Chris Sawyer video game Transport Tycoon Deluxe.Build\nConnect industries and cities on procedurally-generated maps of up to 4096 x 4096 tiles by building a network of roads, railways, docks, and airports. Navigate dense city streets, cross oceans and rivers, and conquer high mountains in one of four climates.Transport\nWork alone or with friends to complete production chains and transport finished goods to towns. Assemble a fleet of hundreds of vehicles, transferring cargo as needed in an interconnected, multimodal network with optional cargo destinations.Upgrade\nKeep up with technological improvements through the years as towns grow; new modes of transport are invented; and industries appear, change production, or fail. Expand stations and build network capacity to keep up with demand and avoid delays.Extend\nCustomize your OpenTTD experience via community-made mods downloaded through an in-game content service, including real-world vehicles, new industry sets, custom scenarios, and more.Free and open-source\nOpenTTD is free and open-source software, licensed under the GNU General Public License version 2.0. OpenTTD is under ongoing development. OpenTTD is not an abbreviation of anything.",
+  "released_at": null
+ },
+ "supertux": {
+  "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/header.jpg",
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/4e983ef4b472b854379e693c34e5526186e37fb5/ss_4e983ef4b472b854379e693c34e5526186e37fb5.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/6b55ed49516eadf1c310e02cf2ba918f77451d64/ss_6b55ed49516eadf1c310e02cf2ba918f77451d64.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/d15413bb43e82ca35718c69c353a09582c000d3c/ss_d15413bb43e82ca35718c69c353a09582c000d3c.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/227589014cec7d4ea0adff70a714977a38093338/ss_227589014cec7d4ea0adff70a714977a38093338.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/3f5db137928c2e84b33e3d7ee59c18f4232c75dc/ss_3f5db137928c2e84b33e3d7ee59c18f4232c75dc.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/e0e5757d80c3148a56a7976a47e2f6b9d27c2173/ss_e0e5757d80c3148a56a7976a47e2f6b9d27c2173.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/d2fbb885c5c3a95f547e58fd46e83c0ff6cef20a/ss_d2fbb885c5c3a95f547e58fd46e83c0ff6cef20a.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1572920/c3b45583f5833dde8519d65c7931eba669413eca/ss_c3b45583f5833dde8519d65c7931eba669413eca.1920x1080.jpg"
+  ],
+  "video": null,
+  "long_description": "Run and jump through SuperTux, the sidescrolling 2D platformer starring Tux, the Linux mascot.  Squish and knock out enemies, collect powerups, and solve platforming puzzles throughout the Icy Island and the Rooted Forest, as Tux tries to save his beloved Penny from her kidnapper, Nolok!Featuring: Platforming gameplay similar to original Super Mario games, with some unique abilities such as backflipping and dynamic swimming\n Lovingly hand-crafted graphics contributed by a variety of artists, alongside engaging and catchy music\n Engaging levels designed with casual gameplay, puzzling and speedrunning in mind\n Weird, quirky and some not-so-adorable enemies that might be too cute to kill\n Two full worlds packed with unique and challenging levels, castles, and boss fights\n Other contrib levels, including seasonal worlds, storyless bonus islands, and downloadable Add-ons, which feature new and unique stories and levels\n Simple, flexible Level Editor, which allows for the creation and sharing of levels of any complexity",
+  "released_at": null
+ },
+ "endless-sky": {
+  "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/header.jpg",
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_af75baf860ad0dddcdc86f00dfb7b3ff3761133f.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_c7f18a682e8df27368c2c6a421624a395719c6c5.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_93d13da0bdfe2c4b987eb4f5e06fb67344df518d.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_df5a65876c0a23d178f047d53ed5f9944a6c438b.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_4467e08dadf09d4bbaecf713e56faf134e590980.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_1e369b0752dba42ad18503e4ae6326faef4337b3.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_eab3f8ba47f7b85030a98c3423caaef4852f0063.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/404410/ss_9b2871e176b9a96ed1013e3870ee9be28b9c7ee8.1920x1080.jpg"
+  ],
+  "video": null,
+  "long_description": "Take to the StarsEndless Sky is a 2D space trading and combat game inspired by the classic Escape Velocity series. Work your way up from a relatively wimpy shuttle, cargo ship, or fighter, to a highly upgraded and customized flagship. Grow your fleet while exploring an expansive galaxy with hundreds of systems. Earn money by carrying passengers or cargo, escorting convoys, bounty hunting, mining asteroids, or plundering and capturing enemy ships.Write Your StoryEnter the 31st century and choose from one of multiple starting locations and backgrounds where you set out on your own journey as the captain of a new ship. Take sides in a civil war, or ignore the story line and just enjoy exploring the galaxy at your own pace. The main story line alone takes about 8-16 hours to play through, with over a hundred hours worth of story content spread across the galaxy in the form of other story lines both big and small.Extensive Plugin SupportThe game's content can be added to using the plugin system, which allows anyone with a text editor and a paint program to create new ships, weapons, missions, and more to the game. All of the game's content is built using the same system, so anything you see in the vanilla game can be done in a plugin. The capabilities of plugins are fully documented on our GitHub wiki.A FOSS Labor of LoveEndless Sky is free, open source, and cross platform (Windows, Mac, and Linux). The game has been developed for over 10 years as a labor of love from hundreds of volunteer contributors. Updates occur regularly with three major updates every year. Over time, the game will continue to expand as contributors add new missions, story lines, alien species, places to explore, sound effects, artwork, gameplay mechanics, quality-of-life improvements, and more.",
+  "released_at": null
+ },
+ "wesnoth": {
+  "image": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/header.jpg",
+  "screenshots": [
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_634ece7cfb5ee74d354a9355649e6a0977088e69.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_725b764a4be8e097024050f1729447ae762444e8.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_1ecc14c0bce636bd2a23187bb3628e556193701d.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_02da38b2c1e663933c89b8f2565bfca69a286c5e.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_d6cefdca6d30c7a7d5a7dd721263779e0a795f9c.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_a721d593bba623786657b60594ebc2418507d2aa.1920x1080.jpg",
+   "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/599390/ss_7aaa09143c6db204dc367c84394f552df73ef4ae.1920x1080.jpg"
+  ],
+  "video": null,
+  "long_description": "The Battle for Wesnoth is an open source, turn-based strategy game with a high fantasy theme. From the plains of Weldyn to the forests of Wesmere, from the mines of Knalga to the soaring peaks of the Heart Mountains, take part in over a dozen adventures spanning centuries! Play as a young prince as he flees the encroaching forces of the Lich Lords to a new home across the sea... Delve into the blackest depths of the earth to craft a jewel of fire itself... Travel the continent in a daring quest to reclaim your rightful throne from a usurping queen... Step into the shoes of a young mage, his village beset by orcish invasion, as he seeks vengeance and immortality... Battle the undead hordes of a foul necromancer as he marches upon your capital... Lead a daring group of survivors across the blazing sands to a final confrontation with an unseen evil... The choice is up to you.\n\r\n\n\r\nThen take the battle online! Choose from seven fully-balanced factions and duke it out with your friends in over 50 multiplayer maps for parties of all sizes!\n\r\n\n\r\nExplore hundreds of creative community-made campaigns, maps, and factions for both single and multiplayer, and try your hand at crafting your own! Wesnoth features a built-in map editor, a highly moddable engine, a simple and intuitive scripting language, and a friendly and dedicated modding community. There's no telling what adventures you'll bring to life!",
+  "released_at": null
+ }
+}

@@ -63,7 +63,7 @@ function Shell({ children, title }: { children: React.ReactNode; title: string }
           
           <h1 className="font-display text-4xl font-extrabold tracking-tight">{title}</h1>
         </div>
-        <a href="/store" className={btn + " inline-flex items-center"}>See the store</a>
+        <a href="https://game.jace.company/store" className={btn + " inline-flex items-center"}>See the store</a>
       </div>
       {children}
     </main>

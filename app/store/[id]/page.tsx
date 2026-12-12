@@ -18,7 +18,7 @@ async function find(id: string) {
   const g = await storeGame(id).catch(() => null);
   if (g) return g;
   const c = CATALOG.find((x) => x.id === id);
-  return c ? { ...c, tagline: "", long_description: "", tags: [], languages: [], video: null, screenshots: [], features: {}, requirements: {}, released_at: null, updated_at: null, download_count: 0, reasons: [], studio: null, versions: [], latest: null, by: "", web_url: null, published: false } : null;
+  return c ? { ...c, tagline: "", long_description: c.long_description ?? "", tags: [], languages: [], video: null, screenshots: c.screenshots ?? [], features: {}, requirements: {}, released_at: null, updated_at: null, download_count: 0, reasons: [], studio: null, versions: [], latest: null, by: "", web_url: null, published: false } : null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {

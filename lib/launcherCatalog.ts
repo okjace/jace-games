@@ -17,12 +17,17 @@ export type CatalogGame = {
   github?: string;
   /** Words that file's name contains, per system ("{arch}" = the computer's chip: arm64 or x86_64). */
   assets?: Partial<Record<"windows" | "macos" | "linux", string[]>>;
+  /** Store page media (from the game's Steam page, lib/catalogMedia.json). */
+  screenshots?: string[];
+  long_description?: string;
 };
 
 const steamArt = (appid: number) => `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`;
 const everywhere = (url: string) => ({ windows: url, macos: url, linux: url });
 
-export const CATALOG: CatalogGame[] = [
+import MEDIA from "./catalogMedia.json";
+
+const RAW: CatalogGame[] = [
   {
     id: "supertuxkart",
     name: "SuperTuxKart",
@@ -144,3 +149,9 @@ export const CATALOG: CatalogGame[] = [
     downloads: everywhere("https://xonotic.org/download/"),
   },
 ];
+
+/** The catalog, with each game's screenshots, description and cover added where there are some. */
+export const CATALOG: CatalogGame[] = RAW.map((g) => {
+  const m = (MEDIA as Record<string, { image?: string; screenshots?: string[]; long_description?: string }>)[g.id];
+  return m ? { ...g, image: g.image ?? m.image ?? null, screenshots: m.screenshots ?? [], long_description: m.long_description ?? "" } : g;
+});
