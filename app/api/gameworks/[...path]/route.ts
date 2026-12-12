@@ -59,6 +59,7 @@ async function route(req: NextRequest, ctx: Ctx, method: string): Promise<NextRe
 
   if (method === "GET" && a === "me") {
     const studios = await gw.myStudios(session);
+    await (await import("@/lib/gameProfilesServer")).myProfile(session).catch(() => null);
     const owners = [gw.userOwner(session), ...studios.filter((s) => s.accepted).map((s) => `studio:${s.studio!.id}`)];
     const usage = Object.fromEntries(await Promise.all(owners.map(async (o) => [o, await gw.usage(o)] as const)));
     return ok({

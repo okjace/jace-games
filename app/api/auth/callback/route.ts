@@ -62,6 +62,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
       iat: Date.now(),
     };
     setSessionCookie(res, session);
+    // Everyone gets a Jace Games profile when they sign in (so friends and studios can find them).
+    await (await import("@/lib/gameProfilesServer")).myProfile(session).catch(() => null);
     // The account list: whoever was signed in before stays on it, and this one goes first.
     const before = await getSession();
     setAccountsCookie(res, withAccount(before && before.user.id !== session.user.id ? withAccount(accounts, before) : accounts, session));

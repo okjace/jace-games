@@ -1,7 +1,6 @@
 import "server-only";
 import { randomBytes } from "crypto";
 import { members, storageRequests, studios, uploads, versions, type FileRef, type Os, type Studio, type Upload, type Version, type VersionFile } from "./db/gameworks";
-import { publicProfileByName } from "./db/userPrefs";
 import { emailUser, siteEmail } from "./email";
 import { getUserInfo } from "./jace";
 import { PublishError } from "./launcherGamesServer";
@@ -342,8 +341,11 @@ export async function studioPeople(session: Session, studioId: string) {
 }
 export async function inviteMember(session: Session, studioId: string, username: unknown, role: unknown) {
   const { studio } = await runStudio(session, studioId);
-  const who = await publicProfileByName(String(username ?? "").trim().replace(/^@/, ""));
-  if (!who) throw new PublishError("No Jace Games player has that username.", 404);
+  const { gameProfileStore } = await import("./db/gameProfiles");
+  const name = String(username ?? "").trim().replace(/^@/, "");
+  const who = name ? await gameProfileStore().byUsername(name) : null;
+  if (!who) throw new PublishError("No Jace Games player has that username. They need to sign in to Jace Games once first.", 404);
+  username = who.username;
   if (await members().one({ studio_id: studio.id, user_id: who.user_id })) throw new PublishError("They're already in the studio (or invited).");
   if ((await members().find({ studio_id: studio.id })).length >= 50) throw new PublishError("A studio can have up to 50 people.");
   await members().insert({ studio_id: studio.id, user_id: who.user_id, username: String(username).replace(/^@/, ""), role: role === "admin" ? "admin" : "member", accepted: false });
