@@ -119,14 +119,16 @@ export function GameProfilePage({ username }: { username: string }) {
           <h2 className="font-display text-2xl font-extrabold">Games by {p.displayName}</h2>
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {games.map((g) => (
-              <li key={g.id} className={`${card} flex flex-col gap-1 overflow-hidden`}>
+              <li key={g.id} className={`${card} overflow-hidden transition-colors hover:border-accent`}>
+                <Link href={`/store/${g.id}`} className="flex flex-col gap-1">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 {g.image && <img src={g.image} alt="" className="aspect-[460/215] w-full object-cover" />}
                 <div className="flex flex-col gap-1 p-4">
                   <b>{g.name}</b>
-                  <span className="text-xs text-muted">{g.genre} · in the Jace Games Launcher</span>
+                  <span className="text-xs text-muted">{g.genre} · in the store</span>
                   <p className="line-clamp-2 text-sm text-muted">{g.description}</p>
                 </div>
+                </Link>
               </li>
             ))}
           </ul>
