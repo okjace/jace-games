@@ -22,9 +22,9 @@ function putPart(url: string, blob: Blob, onBytes: (n: number) => void, signal: 
     let last = 0;
     x.upload.onprogress = (e) => (onBytes(e.loaded - last), (last = e.loaded));
     x.onload = () => {
-      const etag = x.getResponseHeader("ETag");
-      if (x.status >= 200 && x.status < 300 && etag) resolve(etag);
-      else (onBytes(-last), reject(new Error(etag ? `Part failed (${x.status}).` : "The storage didn't share the ETag header (check the bucket's CORS).")));
+      // The server looks the parts up itself, so the ETag is only a bonus.
+      if (x.status >= 200 && x.status < 300) resolve(x.getResponseHeader("ETag") ?? "");
+      else (onBytes(-last), reject(new Error(`Part failed (${x.status}). Trying again…`)));
     };
     x.onerror = () => (onBytes(-last), reject(new Error("Network error.")));
     signal.addEventListener("abort", () => x.abort());

@@ -202,6 +202,8 @@ export async function submitGame(session: Session, body: Record<string, unknown>
   const mine = await store.byOwner(session.user.id);
   if (mine.filter((g) => g.status === "pending").length >= 5) throw new PublishError("You have 5 games waiting for review. Wait for those first.", 429);
   const row = await store.create(await clean(body, session, null));
+  // Games with only uploads coming are drafts: the reviewer hears about them when the first version arrives.
+  if (!row.web_url && !Object.keys(row.downloads ?? {}).length) return row;
   siteEmail("reports", {
     subject: `New game to review: ${row.name}`,
     heading: "🎮 a game was submitted",
@@ -238,6 +240,7 @@ export async function reviewGame(session: Session, id: string, decision: unknown
   if (!row) throw new PublishError("That game doesn't exist.", 404);
   const status = decision === "approve" ? "approved" : decision === "reject" ? "rejected" : decision === "remove" ? "removed" : null;
   if (!status) throw new PublishError("Approve, reject or remove.");
+  if (status === "approved" && !row.web_url && !Object.keys(row.downloads ?? {}).length && !(await (await import("./gameworks")).gameVersions(id)).length) throw new PublishError("This game has no version uploaded yet.");
   const r = ORDER.includes(rating as Rating) ? (rating as Rating) : row.rating;
   const text = typeof note === "string" ? note.replace(/[<>]/g, "").trim().slice(0, 500) : "";
   const updated = await store.update(id, { status, review_note: text, rating: r });

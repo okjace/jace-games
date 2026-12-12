@@ -120,7 +120,9 @@ async function route(req: NextRequest, ctx: Ctx, method: string): Promise<NextRe
       const pending = await store.byStatus("pending", 100);
       const pv = await versions().find({ status: "pending" });
       const named = await Promise.all(pv.map(async (v) => ({ ...v, game: (await store.get(v.game_id))?.name ?? "?" })));
-      return ok({ games: await Promise.all(pending.map(async (g) => ownGame(g, await gw.gameVersions(g.id)))), approved: (await store.byStatus("approved", 200)).map((g) => ownGame(g)), versions: named, storage: await gw.pendingStorage() });
+      // Drafts (nothing to download or play yet) aren't sent for review.
+      const withVersions = await Promise.all(pending.map(async (g) => ownGame(g, await gw.gameVersions(g.id))));
+      return ok({ games: withVersions.filter((g) => g.all_versions.length || g.web_url || Object.keys(g.downloads ?? {}).length), approved: (await store.byStatus("approved", 200)).map((g) => ownGame(g)), versions: named, storage: await gw.pendingStorage() });
     }
     const x = await body(req);
     const id = String(x.id ?? "");

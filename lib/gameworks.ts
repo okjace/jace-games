@@ -150,7 +150,10 @@ export async function finishUpload(session: Session, key: string, parts: unknown
     await uploads().update({ key }, { status: "done", url: b.url });
     return fileOf({ ...u, status: "done", url: b.url });
   }
-  const list = (Array.isArray(parts) ? parts : []).map((p) => ({ part: Number((p as { part?: unknown }).part), etag: String((p as { etag?: unknown }).etag ?? "") })).filter((p) => p.part > 0 && p.etag);
+  void parts;
+  // The parts as R2 has them (the browser can't always read ETags, depending on the bucket's CORS).
+  const list = await r2.listParts(key, u.upload_id!);
+  if (!list.length) throw new PublishError("None of the file arrived. Try again.");
   await r2.finishUpload(key, u.upload_id!, list);
   const real = await r2.sizeOf(key);
   if (real === null || real !== Number(u.size)) {

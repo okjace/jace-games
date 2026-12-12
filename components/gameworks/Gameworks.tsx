@@ -35,6 +35,8 @@ const primary = "h-10 rounded-full bg-accent px-5 text-sm font-semibold text-on-
 const label = "flex flex-col gap-1 text-sm font-semibold";
 const OSES: [Os, string][] = [["windows", "Windows"], ["macos", "Mac"], ["linux", "Linux"]];
 const STATUS: Record<string, string> = { pending: "Waiting for review", approved: "In the store", rejected: "Needs changes", removed: "Taken down" };
+/** A game with nothing to download or play yet is a draft: it goes to review once a version is uploaded. */
+const statusOf = (g: Game) => (g.status === "pending" && !g.all_versions.length && !g.web_url && !Object.keys(g.downloads ?? {}).length ? "Draft: upload a version below to send it for review" : STATUS[g.status]);
 const JACE_SECURITY = "https://jaceo.vercel.app/account";
 
 async function call<T = Record<string, unknown>>(path: string, method = "GET", body?: unknown): Promise<T> {
@@ -148,7 +150,7 @@ export function GameworksHome() {
             {g.image ? <img src={g.image} alt="" className="h-16 w-28 rounded-xl object-cover" /> : <div className="h-16 w-28 rounded-xl bg-foreground/10" />}
             <div className="min-w-0">
               <b>{g.name}</b>
-              <p className="text-xs text-muted">{STATUS[g.status]} · {g.all_versions.length} version{g.all_versions.length === 1 ? "" : "s"} · {g.download_count} downloads{g.studio_id ? ` · ${g.by}` : ""} · {({ public: "Public", unlisted: "Unlisted", private: "Private" } as const)[g.visibility ?? "public"]}</p>
+              <p className="text-xs text-muted">{statusOf(g)} · {g.all_versions.length} version{g.all_versions.length === 1 ? "" : "s"} · {g.download_count} downloads{g.studio_id ? ` · ${g.by}` : ""} · {({ public: "Public", unlisted: "Unlisted", private: "Private" } as const)[g.visibility ?? "public"]}</p>
               {g.review_note && <p className="text-xs">Note: {g.review_note}</p>}
             </div>
           </a>
@@ -251,7 +253,7 @@ export function GameEditor({ id }: { id?: string }) {
   return (
     <Shell title={id ? `Edit ${game?.name}` : "Publish a game"}>
       <Checks c={me.checks} />
-      {game && <p className="text-sm">{STATUS[game.status]}{game.review_note ? ` · Note: ${game.review_note}` : ""} · <a className="font-semibold text-accent" href={`https://game.jace.company/store/${game.id}`} target="_blank" rel="noreferrer">See its store page ↗</a></p>}
+      {game && <p className="text-sm">{statusOf(game)}{game.review_note ? ` · Note: ${game.review_note}` : ""} · <a className="font-semibold text-accent" href={`https://game.jace.company/store/${game.id}`} target="_blank" rel="noreferrer">See its store page ↗</a></p>}
       <section className={card + " grid gap-4 md:grid-cols-2"}>
         {!id && me.studios.some((s) => s.accepted && s.role !== "member") && (
           <label className={label}>Publish as
