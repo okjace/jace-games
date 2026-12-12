@@ -87,7 +87,7 @@ export function publicGame(g: LauncherGameRow, extra: { studio?: { name: string;
   };
 }
 /** What the maker (and the reviewer) sees. */
-export const ownGame = (g: LauncherGameRow, versions: Version[] = []) => ({ ...publicGame(g, { versions }), all_versions: versions.map(verOut), studio_id: g.studio_id ?? null, visibility: g.visibility ?? "public", screenshot_files: g.screenshots ?? [], status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
+export const ownGame = (g: LauncherGameRow, versions: Version[] = []) => ({ ...publicGame(g, { versions }), all_versions: versions.map(verOut), studio_id: g.studio_id ?? null, visibility: g.visibility ?? "public", public_on_release: isComing(g), released: !isComing(g) && !!g.released_at && g.released_at <= new Date().toISOString().slice(0, 10), screenshot_files: g.screenshots ?? [], status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
 
 function https(v: unknown, what: string, required = false): string {
   const s = typeof v === "string" ? v.trim().slice(0, 300) : "";
@@ -132,7 +132,12 @@ async function cleanPage(body: Record<string, unknown>, owner: string, old: Laun
       .map((os) => [os, Object.fromEntries((["os", "cpu", "memory", "gpu", "storage"] as const).map((k) => [k, short(rq[os]?.[k], 80)]).filter(([, x]) => x))] as const)
       .filter(([, x]) => Object.keys(x).length),
   );
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.released_at ?? "")) ? String(body.released_at) : null;
+  // The release date defaults to today. A future date can make the game public on that day;
+  // once a game is out, changing the date only changes what the store page says.
+  const today = new Date().toISOString().slice(0, 10);
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.released_at ?? "")) ? String(body.released_at) : (old?.released_at ?? today);
+  const alreadyOut = !!old && !isComing(old);
+  const public_on_release = !alreadyOut && body.public_on_release === true && date > today;
   const page = {
     tagline: short(body.tagline, 120),
     long_description: short(body.long_description, 8000),
@@ -143,7 +148,8 @@ async function cleanPage(body: Record<string, unknown>, owner: string, old: Laun
     features: Object.fromEntries(FEATURES.map(([k]) => [k, f[k] === true])),
     requirements,
     released_at: date,
-    visibility: (["public", "unlisted", "private"] as const).find((v) => v === body.visibility) ?? old?.visibility ?? "public",
+    visibility: public_on_release ? ("public" as const) : ((["public", "unlisted", "private"] as const).find((v) => v === body.visibility) ?? old?.visibility ?? "public"),
+    public_on_release,
   };
   // Pictures or a video taken off the page are deleted.
   if (old) {
@@ -162,6 +168,8 @@ export async function canEdit(session: Session, row: LauncherGameRow) {
   }
   return row.owner_id === session.user.id;
 }
+/** Waiting for its release date to go public? */
+export const isComing = (g: Pick<LauncherGameRow, "public_on_release" | "released_at">) => !!g.public_on_release && !!g.released_at && g.released_at > new Date().toISOString().slice(0, 10);
 export const ownerKey = (row: Pick<LauncherGameRow, "studio_id" | "owner_id">) => (row.studio_id ? `studio:${row.studio_id}` : `user:${row.owner_id}`);
 
 async function clean(body: Record<string, unknown>, session: Session, old: LauncherGameRow | null): Promise<NewLauncherGame> {

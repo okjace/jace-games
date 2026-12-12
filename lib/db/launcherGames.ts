@@ -33,6 +33,8 @@ export type LauncherGameRow = {
   released_at: string | null;
   /** public: in the store · unlisted: anyone with the link · private: only its makers (037). */
   visibility: "public" | "unlisted" | "private";
+  /** Hidden until released_at, then public (038). */
+  public_on_release: boolean;
   download_count: number;
   created_at: string;
   updated_at: string;

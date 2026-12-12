@@ -18,7 +18,7 @@ type Game = {
   homepage: string; web_url: string | null; downloads: Partial<Record<Os, string>>; tags: string[]; languages: string[];
   video: { kind: "upload"; key: string; url: string } | { kind: "youtube"; id: string } | null; screenshot_files: { key: string; url: string }[];
   features: Record<string, boolean>; requirements: Partial<Record<Os, Record<string, string>>>; released_at: string | null; answers: Record<string, boolean>;
-  status: string; review_note: string; studio_id: string | null; visibility?: Vis; by: string; all_versions: Ver[]; download_count: number; can_edit?: boolean;
+  status: string; review_note: string; studio_id: string | null; visibility?: Vis; public_on_release?: boolean; released?: boolean; by: string; all_versions: Ver[]; download_count: number; can_edit?: boolean;
 };
 type Studio = { id: string; slug: string; name: string; role: string; accepted: boolean };
 type Me = {
@@ -36,7 +36,7 @@ const label = "flex flex-col gap-1 text-sm font-semibold";
 const OSES: [Os, string][] = [["windows", "Windows"], ["macos", "Mac"], ["linux", "Linux"]];
 const STATUS: Record<string, string> = { pending: "Waiting for review", approved: "In the store", rejected: "Needs changes", removed: "Taken down" };
 /** A game with nothing to download or play yet is a draft: it goes to review once a version is uploaded. */
-const statusOf = (g: Game) => (g.status === "pending" && !g.all_versions.length && !g.web_url && !Object.keys(g.downloads ?? {}).length ? "Draft: upload a version below to send it for review" : STATUS[g.status]);
+const statusOf = (g: Game) => (g.public_on_release && g.status === "approved" ? `Approved · goes public ${g.released_at}` : (g.status === "pending" && !g.all_versions.length && !g.web_url && !Object.keys(g.downloads ?? {}).length ? "Draft: upload a version below to send it for review" : STATUS[g.status]));
 const JACE_SECURITY = "https://jaceo.vercel.app/account";
 
 async function call<T = Record<string, unknown>>(path: string, method = "GET", body?: unknown): Promise<T> {
@@ -198,14 +198,14 @@ export function GameworksHome() {
 type Form = {
   name: string; tagline: string; description: string; long_description: string; genre: string; homepage: string; web_url: string; downloads: Partial<Record<Os, string>>;
   tags: string; languages: string; answers: Record<string, boolean>; features: Record<string, boolean>; requirements: Partial<Record<Os, Record<string, string>>>;
-  released_at: string; image: string | null; imageUrl: string | null; screenshots: { key: string; url: string }[]; video: Game["video"]; youtube: string; studio: string; free: boolean; visibility: Vis;
+  released_at: string; image: string | null; imageUrl: string | null; screenshots: { key: string; url: string }[]; video: Game["video"]; youtube: string; studio: string; free: boolean; visibility: Vis; public_on_release: boolean;
 };
 const fromGame = (g: Game): Form => ({
   name: g.name, tagline: g.tagline, description: g.description, long_description: g.long_description, genre: g.genre, homepage: g.homepage ?? "", web_url: g.web_url ?? "",
   downloads: g.downloads ?? {}, tags: g.tags.join(", "), languages: g.languages.join(", "), answers: g.answers ?? {}, features: g.features ?? {}, requirements: g.requirements ?? {},
-  released_at: g.released_at ?? "", image: null, imageUrl: g.image, screenshots: g.screenshot_files ?? [], video: g.video, youtube: g.video?.kind === "youtube" ? `https://youtu.be/${g.video.id}` : "", studio: g.studio_id ?? "", free: true, visibility: g.visibility ?? "public",
+  released_at: g.released_at ?? "", image: null, imageUrl: g.image, screenshots: g.screenshot_files ?? [], video: g.video, youtube: g.video?.kind === "youtube" ? `https://youtu.be/${g.video.id}` : "", studio: g.studio_id ?? "", free: true, visibility: g.visibility ?? "public", public_on_release: !!g.public_on_release,
 });
-const blank: Form = { name: "", tagline: "", description: "", long_description: "", genre: "Other", homepage: "", web_url: "", downloads: {}, tags: "", languages: "English", answers: {}, features: { single: true }, requirements: {}, released_at: "", image: null, imageUrl: null, screenshots: [], video: null, youtube: "", studio: "", free: false, visibility: "public" };
+const blank: Form = { name: "", tagline: "", description: "", long_description: "", genre: "Other", homepage: "", web_url: "", downloads: {}, tags: "", languages: "English", answers: {}, features: { single: true }, requirements: {}, released_at: new Date().toISOString().slice(0, 10), image: null, imageUrl: null, screenshots: [], video: null, youtube: "", studio: "", free: false, visibility: "public", public_on_release: false };
 
 function Progress({ p }: { p: { name: string; done: number; total: number } | null }) {
   if (!p) return null;
@@ -277,7 +277,14 @@ export function GameEditor({ id }: { id?: string }) {
             <option value="private">Private: only you (and your studio)</option>
           </select>
         </label>
-        <label className={label}>Release date<input type="date" className={field} value={form.released_at} onChange={(e) => set({ released_at: e.target.value })} /></label>
+        <div className={label}>
+          <label className={label}>Release date<input type="date" className={field} value={form.released_at} onChange={(e) => set({ released_at: e.target.value })} /></label>
+          {game?.released ? (
+            <span className="text-xs text-muted">It&apos;s out, so this only changes the date on its store page.</span>
+          ) : form.released_at > new Date().toISOString().slice(0, 10) ? (
+            <label className="flex items-center gap-2 text-sm font-normal"><input type="checkbox" checked={form.public_on_release} onChange={(e) => set({ public_on_release: e.target.checked })} /> Make it public on this date (hidden until then)</label>
+          ) : null}
+        </div>
         <label className={label}>Website<input className={field} value={form.homepage} onChange={(e) => set({ homepage: e.target.value })} placeholder="https://" /></label>
         <label className={label}>Browser game link (optional)<input className={field} value={form.web_url} onChange={(e) => set({ web_url: e.target.value })} placeholder="https://" /></label>
       </section>

@@ -64,7 +64,11 @@ export function SiteHeader() {
             );
           })}
         </NavRow>
+        <form action="/search" role="search" className="hidden shrink-0 md:block">
+          <input name="q" type="search" placeholder="Search" aria-label="Search games" className="w-32 rounded-full border border-line bg-background/60 px-3 py-1.5 text-sm outline-none transition-[width] focus:w-48 focus:border-accent" />
+        </form>
         <div className="flex shrink-0 items-center gap-1">
+          <Link href="/search" aria-label="Search" title="Search" className="rounded-full p-2 text-muted hover:bg-accent/10 md:hidden">🔍</Link>
           <SoundToggle season={season} />
           <LookMenu />
           <AccountMenu pathname={pathname} />
