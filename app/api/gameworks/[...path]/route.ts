@@ -95,6 +95,14 @@ async function route(req: NextRequest, ctx: Ctx, method: string): Promise<NextRe
       return ok({ game: g ? ownGame(g, await gw.gameVersions(g.id)) : null });
     }
     if (b && !c && method === "DELETE") return (await deleteGame(session, b), ok({ ok: true }));
+    if (b && c === "achievements") {
+      const { setAchievements } = await import("@/lib/achievements");
+      if (method === "GET") {
+        const g = await editable(session, b);
+        return ok({ achievements: await gw.achievementsOf(g.id) });
+      }
+      if (method === "PUT") return ok({ achievements: await setAchievements(session, b, (await body(req)).achievements) });
+    }
     if (b && c === "versions") {
       const g = await editable(session, b);
       if (method === "POST" && !d) return ok({ version: await gw.addVersion(session, { id: g.id, name: g.name, owner: ownerKey(g) }, await body(req)) });

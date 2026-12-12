@@ -6,6 +6,8 @@ import { Download, Shots } from "@/components/store/StoreParts";
 import { CATALOG } from "@/lib/launcherCatalog";
 import { FEATURES } from "@/lib/launcherGamesServer";
 import { storeGame } from "@/lib/storeGames";
+import { gameAchievements } from "@/lib/achievements";
+import { getSession } from "@/lib/session";
 import { gameProfileStore } from "@/lib/db/gameProfiles";
 import { LAUNCHER_RELEASES } from "@/lib/sites";
 
@@ -32,6 +34,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   const g = await find((await params).id);
   if (!g) notFound();
   const latest = g.latest;
+  const session = await getSession().catch(() => null);
+  const ach = await gameAchievements(g.id, session?.user.id).catch(() => ({ achievements: [], players: 0 }));
   // The maker's public profile (when they have one).
   const ownerId = (g as { owner_id?: string }).owner_id;
   const byName = !g.studio && ownerId ? ((await gameProfileStore().get(ownerId).catch(() => null))?.username ?? null) : null;
@@ -81,6 +85,20 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
                 </div>
               </details>
             )}
+          </section>
+        )}
+        {ach.achievements.length > 0 && (
+          <section>
+            <h2 className="mb-2 text-xl font-bold">Achievements <span className="text-sm font-normal text-muted">{ach.achievements.length}{ach.achievements.some((a) => a.unlocked_at) ? ` · you have ${ach.achievements.filter((a) => a.unlocked_at).length}` : ""}</span></h2>
+            <div className="grid gap-2 sm:grid-cols-2">
+              {ach.achievements.map((a, i) => (
+                <div key={i} className={`flex items-center gap-3 rounded-2xl border p-3 text-sm ${a.unlocked_at ? "border-accent/60 bg-accent/10" : "border-line"}`}>
+                  <span className="text-2xl" aria-hidden="true">{a.unlocked_at ? "🏆" : a.hidden ? "❔" : "🔒"}</span>
+                  <span className="min-w-0 flex-1"><b>{a.name}</b><span className="block text-muted">{a.description}</span></span>
+                  <span className="shrink-0 text-xs text-muted">{a.percent}% of players</span>
+                </div>
+              ))}
+            </div>
           </section>
         )}
         <Reviews gameId={g.id} versions={g.versions.map((x) => x.version)} />

@@ -361,6 +361,7 @@ export function GameEditor({ id }: { id?: string }) {
         {msg && <p className={`text-sm ${msg.ok ? "" : "text-danger"}`}>{msg.text}</p>}
       </div>
       {game && <Versions game={game} me={me} reload={load} />}
+      {game && <Achievements game={game} />}
     </Shell>
   );
 }
@@ -430,6 +431,87 @@ function Versions({ game, me, reload }: { game: Game; me: Me; reload: () => Prom
 /* ---------------- Review (site owner) ---------------- */
 
 type ReviewData = { games: Game[]; versions: (Ver & { game: string; game_id: string; total_bytes: number; created_at: string })[]; storage: { id: string; owner: string; gb: number; reason: string }[] };
+type Ach = { key: string; name: string; description: string; hidden: boolean };
+/** A game's achievements, and how a game unlocks them. */
+function Achievements({ game }: { game: Game }) {
+  const [list, setList] = useState<Ach[] | null>(null);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  useEffect(() => {
+    call<{ achievements: Ach[] }>(`games/${game.id}/achievements`).then((r) => setList(r.achievements), () => setList([]));
+  }, [game.id]);
+  const edit = (i: number, p: Partial<Ach>) => setList((l) => l!.map((a, j) => (j === i ? { ...a, ...p } : a)));
+  if (!list) return null;
+  return (
+    <section className={card + " flex flex-col gap-3"}>
+      <h2 className="text-xl font-bold">Achievements</h2>
+      <p className="text-sm text-muted">Players see these on the game&apos;s store page and in the launcher, with how many players have each one.</p>
+      {list.map((a, i) => (
+        <div key={i} className="grid gap-2 rounded-2xl border border-line p-3 md:grid-cols-[160px_1fr_1fr_auto]">
+          <input className={field} placeholder="ID, like first_win" value={a.key} onChange={(e) => edit(i, { key: e.target.value.toLowerCase().replace(/[^a-z0-9_-]/g, "") })} />
+          <input className={field} placeholder="Name" value={a.name} onChange={(e) => edit(i, { name: e.target.value })} />
+          <input className={field} placeholder="How to get it" value={a.description} onChange={(e) => edit(i, { description: e.target.value })} />
+          <div className="flex items-center gap-2 text-xs">
+            <label className="flex items-center gap-1"><input type="checkbox" checked={a.hidden} onChange={(e) => edit(i, { hidden: e.target.checked })} /> Hidden</label>
+            <button className="text-danger" onClick={() => setList(list.filter((_, j) => j !== i))}>Remove</button>
+          </div>
+        </div>
+      ))}
+      <div className="flex gap-2">
+        <button className={btn} disabled={list.length >= 100} onClick={() => setList([...list, { key: "", name: "", description: "", hidden: false }])}>Add an achievement</button>
+        <button className={primary} onClick={async () => { try { const r = await call<{ achievements: Ach[] }>(`games/${game.id}/achievements`, "PUT", { achievements: list }); setList(r.achievements); setMsg({ ok: true, text: "Achievements saved." }); } catch (e) { setMsg({ ok: false, text: (e as Error).message }); } }}>Save achievements</button>
+      </div>
+      {msg && <p className={`text-sm ${msg.ok ? "text-accent" : "text-danger"}`}>{msg.text}</p>}
+      <details className="rounded-2xl border border-line p-3 text-sm">
+        <summary className="cursor-pointer font-semibold">How to unlock achievements from your game</summary>
+        <div className="mt-3 flex flex-col gap-3">
+          <p>When the Jace Games Launcher starts your game, it gives it a <b>play key</b> for that player in the environment variable <code>JACE_PLAY_TOKEN</code> (and the address in <code>JACE_PLAY_API</code>). The key works for 24 hours, only for your game. If it&apos;s missing, the game wasn&apos;t started from the launcher: just skip achievements.</p>
+          <p><b>Unlock one</b> (send the ID you set above). Unlocking it again does nothing, so it&apos;s safe to repeat:</p>
+          <pre className="overflow-x-auto rounded-xl bg-foreground/[.06] p-3 text-xs">{`POST https://game.jace.company/api/play/unlock
+Authorization: Bearer <JACE_PLAY_TOKEN>
+Content-Type: application/json
+
+{"achievement": "first_win"}`}</pre>
+          <p><b>JavaScript / Node</b></p>
+          <pre className="overflow-x-auto rounded-xl bg-foreground/[.06] p-3 text-xs">{`const key = process.env.JACE_PLAY_TOKEN;
+if (key) await fetch("https://game.jace.company/api/play/unlock", {
+  method: "POST",
+  headers: { Authorization: "Bearer " + key, "Content-Type": "application/json" },
+  body: JSON.stringify({ achievement: "first_win" }),
+});`}</pre>
+          <p><b>Python</b></p>
+          <pre className="overflow-x-auto rounded-xl bg-foreground/[.06] p-3 text-xs">{`import os, json, urllib.request
+key = os.environ.get("JACE_PLAY_TOKEN")
+if key:
+    req = urllib.request.Request("https://game.jace.company/api/play/unlock",
+        data=json.dumps({"achievement": "first_win"}).encode(),
+        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    urllib.request.urlopen(req)`}</pre>
+          <p><b>Godot 4 (GDScript)</b></p>
+          <pre className="overflow-x-auto rounded-xl bg-foreground/[.06] p-3 text-xs">{`var key = OS.get_environment("JACE_PLAY_TOKEN")
+if key != "":
+    var http = HTTPRequest.new()
+    add_child(http)
+    http.request("https://game.jace.company/api/play/unlock",
+        ["Authorization: Bearer " + key, "Content-Type: application/json"],
+        HTTPClient.METHOD_POST, JSON.stringify({"achievement": "first_win"}))`}</pre>
+          <p><b>Unity (C#)</b></p>
+          <pre className="overflow-x-auto rounded-xl bg-foreground/[.06] p-3 text-xs">{`var key = System.Environment.GetEnvironmentVariable("JACE_PLAY_TOKEN");
+if (!string.IsNullOrEmpty(key)) {
+    var req = new UnityWebRequest("https://game.jace.company/api/play/unlock", "POST");
+    req.uploadHandler = new UploadHandlerRaw(System.Text.Encoding.UTF8.GetBytes("{\"achievement\":\"first_win\"}"));
+    req.downloadHandler = new DownloadHandlerBuffer();
+    req.SetRequestHeader("Authorization", "Bearer " + key);
+    req.SetRequestHeader("Content-Type", "application/json");
+    yield return req.SendWebRequest();
+}`}</pre>
+          <p><b>See what the player has:</b> <code>GET https://game.jace.company/api/play/achievements</code> with the same Authorization header.</p>
+          <p className="text-muted">Achievements show up once the game is approved and in the store. Players need the Jace Games Launcher 0.6 or newer.</p>
+        </div>
+      </details>
+    </section>
+  );
+}
+
 export function GameworksReview() {
   const { user, me } = useMe();
   const [d, setD] = useState<ReviewData | null>(null);

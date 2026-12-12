@@ -110,6 +110,13 @@ export const storageRequests = table<StorageRequest>("storage_requests", () => (
 export const reviews = table<Review>("game_reviews", () => ({ id: id(), body: "", recommended: true, specs: {}, playtime_minutes: 0, version: "", source: "web", helpful: 0, reply: "", hidden: false, picture: null, created_at: now(), updated_at: now() }));
 export const votes = table<Vote>("review_votes", () => ({}));
 
+export type Achievement = { game_id: string; key: string; name: string; description: string; hidden: boolean; sort: number };
+export type Unlock = { user_id: string; game_id: string; key: string; unlocked_at: string };
+export type PlayToken = { token_hash: string; user_id: string; game_id: string; expires_at: string };
+export const achievements = table<Achievement>("game_achievements", () => ({ description: "", hidden: false, sort: 0 }));
+export const unlocks = table<Unlock>("player_achievements", () => ({ unlocked_at: now() }));
+export const playTokens = table<PlayToken>("play_tokens", () => ({}));
+
 /** Counts a download (one row update; the memory store keeps its own count). */
 export async function bumpDownloads(gameId: string) {
   if (usingSupabase()) await supabase().rpc("bump_game_downloads", { gid: gameId });

@@ -365,6 +365,7 @@ export async function removeMember(session: Session, studioId: string, userId: s
   if (m?.role === "owner") throw new PublishError("The studio's owner can't be removed.");
   await members().remove({ studio_id: studioId, user_id: userId });
 }
+export const achievementsOf = async (gameId: string) => (await import("./db/gameworks")).achievements().find({ game_id: gameId }, { order: "sort", asc: true, limit: 100 });
 export const studioMembers = (studioId: string) => members().find({ studio_id: studioId, accepted: true });
 export const studioBySlug = (slug: string) => studios().one({ slug });
 export const studioById = (id: string) => studios().one({ id });
