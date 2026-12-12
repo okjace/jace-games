@@ -10,13 +10,13 @@ const linkClass =
 
 export function SiteFooter() {
   return (
-    <footer className="mt-16 border-t border-line">
+    <footer data-site-footer className="mt-16 border-t border-line">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div className="flex items-center gap-3">
           <Logo size={24} />
           <div>
-            <p className="text-sm font-semibold">Jace Live</p>
-            <p className="text-xs text-muted">live games for the whole room, from Jace ✌️</p>
+            <p className="text-sm font-semibold">Jace Games</p>
+            <p className="text-xs text-muted">free games for everyone, from Jace</p>
           </div>
         </div>
         <nav className="-mx-3 flex flex-wrap items-center gap-1 text-sm sm:mx-0">
@@ -31,7 +31,12 @@ export function SiteFooter() {
           </a>
         </nav>
       </div>
-      <p className="pb-8 text-center text-xs text-muted">© {new Date().getFullYear()} Jace</p>
+      <p className="pb-8 text-center text-xs text-muted">
+        © {new Date().getFullYear()} Jace ·{" "}
+        <a href="https://gameworks.jace.company" className="hover:text-foreground hover:underline">
+          Gameworks
+        </a>
+      </p>
     </footer>
   );
 }

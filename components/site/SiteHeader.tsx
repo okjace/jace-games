@@ -17,8 +17,6 @@ const LINKS: { href: string; label: string; icon: string; signedIn?: boolean; ma
   { href: "/leaderboards", label: "Leaderboards", icon: "🏆", match: (p) => p.startsWith("/leaderboards") },
   { href: "/people", label: "People", icon: "👥", match: (p) => p.startsWith("/people") || p.startsWith("/u/") },
   { href: "/store", label: "Store", icon: "🛒", match: (p) => p.startsWith("/store") },
-  { href: "/publish", label: "Publish", icon: "📦", match: (p) => p.startsWith("/publish") },
-  { href: "https://live.jace.company", label: "Jace Live ↗", icon: "📺", match: () => false },
 ];
 
 export function signInHref(next: string): string {
@@ -32,7 +30,7 @@ export function SiteHeader() {
   const links = LINKS.filter((l) => !l.signedIn || user);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-panel/85 shadow-[0_1px_0_rgba(0,0,0,0.02),0_8px_24px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md">
+    <header data-site-header className="sticky top-0 z-40 border-b border-line bg-panel/85 shadow-[0_1px_0_rgba(0,0,0,0.02),0_8px_24px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md">
       <div className="mx-auto flex min-h-16 w-full max-w-7xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6">
         <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="Jace Games home">
           <span className="inline-flex">

@@ -60,7 +60,7 @@ function Shell({ children, title }: { children: React.ReactNode; title: string }
     <main className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-10">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <Link href="/" className="text-sm font-semibold text-accent">Jace Gameworks</Link>
+          
           <h1 className="font-display text-4xl font-extrabold tracking-tight">{title}</h1>
         </div>
         <a href="https://game.jace.company/store" className={btn + " inline-flex items-center"}>See the store</a>
