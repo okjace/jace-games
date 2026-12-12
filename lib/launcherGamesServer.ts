@@ -40,7 +40,8 @@ export function ratingFrom(answers: Record<string, boolean>): Rating {
   return r;
 }
 
-const media = (path: string | null) => (path ? `/api/live/media/${path}` : null);
+// Uploads, or pictures the site itself hosts (games made by Jace, under /store-games/).
+const media = (path: string | null) => (!path ? null : path.startsWith("/store-games/") ? path : `/api/live/media/${path}`);
 
 export const FEATURES = [
   ["single", "Single player"],

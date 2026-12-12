@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>Sky Hopper</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d1b2e; overflow: hidden; touch-action: none; font-family: system-ui, sans-serif; }
+  canvas { display: block; margin: 0 auto; height: 100%; max-width: 100%; aspect-ratio: 9 / 14; }
+</style>
+</head>
+<body>
+<canvas id="c" width="360" height="560"></canvas>
+<script src="/store-games/jace-play.js" data-game="8712154a-51d9-4e8f-aafe-12fb1b26716f"></script>
+<script>
+// Sky Hopper: bounce from cloud to cloud, grab stars, don't fall.
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const W = 360, H = 560;
+const ach = (id) => window.JacePlay && JacePlay.unlock(id);
+let best = Number(localStorage.skyBest || 0);
+let totalStars = Number(localStorage.skyStars || 0);
+let state = "title", p, clouds, stars, cam = 0, height = 0, runStars = 0, t0, keys = {}, tilt = 0, sparks = [];
+
+function reset() {
+  p = { x: W / 2, y: H - 80, vx: 0, vy: -11, face: 1 };
+  stars = [];
+  clouds = [{ x: W / 2 - 40, y: H - 40, w: 80, kind: "plain" }];
+  for (let y = H - 120; y > -H; y -= 70) addCloud(y);
+  cam = 0; height = 0; runStars = 0; t0 = performance.now(); sparks = [];
+}
+function addCloud(y) {
+  const level = Math.max(0, -y / 2000);
+  const r = Math.random();
+  const kind = r < 0.12 + level * 0.05 ? "moving" : r < 0.2 + level * 0.06 ? "puff" : r < 0.25 ? "spring" : "plain";
+  const w = Math.max(48, 80 - level * 6);
+  clouds.push({ x: Math.random() * (W - w), y, w, kind, dx: kind === "moving" ? (Math.random() < 0.5 ? -1.2 : 1.2) : 0, gone: false });
+  if (Math.random() < 0.35) stars.push({ x: 20 + Math.random() * (W - 40), y: y - 30 - Math.random() * 20, got: false, spin: Math.random() * 6 });
+}
+function start() { reset(); state = "play"; ach("first_flight"); }
+
+addEventListener("keydown", (e) => { keys[e.key] = true; if ((e.key === " " || e.key === "Enter") && state !== "play") start(); });
+addEventListener("keyup", (e) => (keys[e.key] = false));
+let touchX = null;
+cv.addEventListener("pointerdown", (e) => { if (state !== "play") return start(); touchX = e.clientX; });
+cv.addEventListener("pointermove", (e) => { if (touchX !== null) touchX = e.clientX; });
+addEventListener("pointerup", () => (touchX = null));
+
+function update() {
+  if (state !== "play") return;
+  let dir = (keys.ArrowLeft || keys.a ? -1 : 0) + (keys.ArrowRight || keys.d ? 1 : 0);
+  if (touchX !== null) { const r = cv.getBoundingClientRect(); dir = (touchX - r.left) / r.width < 0.5 ? -1 : 1; }
+  p.vx += dir * 0.7; p.vx *= 0.88; if (dir) p.face = dir;
+  p.x += p.vx; if (p.x < -12) p.x = W + 12; if (p.x > W + 12) p.x = -12;
+  p.vy += 0.42; p.y += p.vy;
+  for (const c of clouds) {
+    if (c.kind === "moving") { c.x += c.dx; if (c.x < 0 || c.x + c.w > W) c.dx *= -1; }
+    if (!c.gone && p.vy > 0 && p.x > c.x - 8 && p.x < c.x + c.w + 8 && p.y + 14 > c.y && p.y + 14 < c.y + 16) {
+      p.vy = c.kind === "spring" ? -18 : -11;
+      if (c.kind === "spring") ach("super_bounce");
+      if (c.kind === "puff") c.gone = true;
+      for (let i = 0; i < 6; i++) sparks.push({ x: p.x, y: c.y, vx: (Math.random() - 0.5) * 3, vy: -Math.random() * 2, life: 20 });
+    }
+  }
+  if (p.y < cam + H * 0.4) cam = p.y - H * 0.4;
+  height = Math.max(height, Math.floor((H - 80 - p.y) / 10));
+  if (height >= 100) ach("height_100");
+  if (height >= 500) ach("height_500");
+  if (height >= 1500) ach("height_1500");
+  const top = Math.min(...clouds.map((c) => c.y));
+  if (top > cam - 80) addCloud(top - 60 - Math.random() * 30 - Math.min(40, height / 40));
+  clouds = clouds.filter((c) => c.y < cam + H + 40);
+  for (const s of stars) {
+    if (!s.got && Math.hypot(s.x - p.x, s.y - p.y) < 22) {
+      s.got = true; runStars++; totalStars++; localStorage.skyStars = totalStars;
+      if (runStars >= 10) ach("stars_10");
+      if (totalStars >= 100) ach("stars_100");
+    }
+  }
+  stars = stars.filter((s) => s.y < cam + H + 40);
+  for (const s of sparks) { s.x += s.vx; s.y += s.vy; s.life--; }
+  sparks = sparks.filter((s) => s.life > 0);
+  if (p.y > cam + H + 30) {
+    state = "over";
+    if (height > best) { best = height; localStorage.skyBest = best; }
+    if ((performance.now() - t0) / 1000 >= 120) ach("marathon");
+  }
+}
+
+function cloud(x, y, w, kind, gone) {
+  if (gone) return;
+  g.fillStyle = kind === "puff" ? "rgba(255,255,255,.55)" : kind === "spring" ? "#ffe27a" : kind === "moving" ? "#cfe8ff" : "#fff";
+  g.beginPath();
+  g.ellipse(x + w / 2, y + 6, w / 2, 9, 0, 0, Math.PI * 2);
+  g.ellipse(x + w * 0.3, y, w * 0.22, 10, 0, 0, Math.PI * 2);
+  g.ellipse(x + w * 0.65, y - 2, w * 0.25, 12, 0, 0, Math.PI * 2);
+  g.fill();
+}
+function star(x, y, r, spin) {
+  g.save(); g.translate(x, y); g.rotate(spin); g.fillStyle = "#ffd23f"; g.beginPath();
+  for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5, rr = i % 2 ? r * 0.45 : r; g.lineTo(Math.sin(a) * rr, -Math.cos(a) * rr); }
+  g.fill(); g.restore();
+}
+function draw() {
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  const depth = Math.min(1, height / 1500);
+  sky.addColorStop(0, `rgb(${20 - depth * 15},${60 - depth * 45},${120 - depth * 60})`);
+  sky.addColorStop(1, `rgb(${90 - depth * 60},${160 - depth * 100},${220 - depth * 100})`);
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(0, -cam);
+  if (state !== "title") {
+    for (const c of clouds) cloud(c.x, c.y, c.w, c.kind, c.gone);
+    for (const s of stars) if (!s.got) star(s.x, s.y + Math.sin((s.spin += 0.05)) * 3, 9, s.spin * 0.3);
+    for (const s of sparks) { g.fillStyle = `rgba(255,255,255,${s.life / 20})`; g.fillRect(s.x, s.y, 3, 3); }
+    // The hopper: a round little bird.
+    g.fillStyle = "#ff7a59"; g.beginPath(); g.arc(p.x, p.y, 14, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#fff"; g.beginPath(); g.arc(p.x + p.face * 5, p.y - 4, 5, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#222"; g.beginPath(); g.arc(p.x + p.face * 6.5, p.y - 4, 2.4, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffc93c"; g.beginPath(); g.moveTo(p.x + p.face * 13, p.y); g.lineTo(p.x + p.face * 20, p.y + 3); g.lineTo(p.x + p.face * 12, p.y + 6); g.fill();
+  }
+  g.restore();
+  g.fillStyle = "#fff"; g.font = "700 18px system-ui"; g.textAlign = "left";
+  if (state === "play") { g.fillText(`${height} m`, 12, 28); g.fillText(`★ ${runStars}`, W - 70, 28); }
+  g.textAlign = "center";
+  if (state === "title") {
+    g.font = "800 42px system-ui"; g.fillText("Sky Hopper", W / 2, 200);
+    g.font = "500 16px system-ui"; g.fillText("Bounce up the clouds. Grab the stars.", W / 2, 236);
+    g.fillText("← → or A D  ·  tap left / right", W / 2, 262);
+    g.fillText("Yellow clouds bounce extra high.", W / 2, 288);
+    g.font = "700 20px system-ui"; g.fillStyle = "#5fe39a"; g.fillText("Press Space or tap to start", W / 2, 360);
+    g.fillStyle = "#fff"; g.font = "500 15px system-ui"; g.fillText(`Best: ${best} m  ·  Stars collected: ${totalStars}`, W / 2, 400);
+  }
+  if (state === "over") {
+    g.fillStyle = "rgba(0,0,0,.45)"; g.fillRect(0, 0, W, H); g.fillStyle = "#fff";
+    g.font = "800 36px system-ui"; g.fillText("You fell!", W / 2, 220);
+    g.font = "600 18px system-ui"; g.fillText(`${height} m  ·  ★ ${runStars}`, W / 2, 260); g.fillText(`Best: ${best} m`, W / 2, 288);
+    g.fillStyle = "#5fe39a"; g.font = "700 20px system-ui"; g.fillText("Space or tap to hop again", W / 2, 350);
+  }
+}
+// Same speed on any screen: 60 updates a second.
+let last = performance.now(), acc = 0;
+(function loop(now) { acc += Math.min(100, now - last); last = now; while (acc >= 1000 / 60) { update(); acc -= 1000 / 60; } draw(); requestAnimationFrame(loop); })(last);
+</script>
+</body>
+</html>

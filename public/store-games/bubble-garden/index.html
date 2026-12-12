@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+<title>Bubble Garden</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0f2a22; overflow: hidden; touch-action: none; font-family: system-ui, sans-serif; }
+  canvas { display: block; margin: 0 auto; height: 100%; max-width: 100%; aspect-ratio: 3 / 4; cursor: crosshair; }
+</style>
+</head>
+<body>
+<canvas id="c" width="480" height="640"></canvas>
+<script src="/store-games/jace-play.js" data-game="00275ce9-dc1a-4b60-a213-dffc7183821f"></script>
+<script>
+// Bubble Garden: flowers blow bubbles. Pop them before they float away. Same colors in a row = combo.
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const W = 480, H = 640;
+const ach = (id) => window.JacePlay && JacePlay.unlock(id);
+const COLORS = ["#ff6b8b", "#5fc9ff", "#ffd23f", "#8f7bff", "#5fe39a"];
+let best = Number(localStorage.bubbleBest || 0);
+let state = "title", bubbles, pops, score, lives, streak, lastColor, combo, frame, popped, slow;
+
+function reset() { bubbles = []; pops = []; score = 0; lives = 5; streak = 0; lastColor = -1; combo = 1; frame = 0; popped = 0; slow = 0; }
+function spawn() {
+  const level = Math.min(10, score / 400);
+  const r = Math.random();
+  const kind = r < 0.02 ? "gold" : r < 0.05 ? "snow" : r < 0.1 + level * 0.01 ? "thorn" : "plain";
+  const size = kind === "plain" ? 20 + Math.random() * 18 : 26;
+  bubbles.push({ x: 40 + Math.random() * (W - 80), y: H - 70, r: size, vy: -(0.8 + Math.random() * 0.8 + level * 0.18), wob: Math.random() * 6, kind, c: Math.floor(Math.random() * COLORS.length) });
+}
+function start() { reset(); state = "play"; }
+reset();
+
+function popAt(x, y) {
+  if (state !== "play") return start();
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    const b = bubbles[i];
+    if (Math.hypot(b.x - x, b.y - y) > b.r + 6) continue;
+    bubbles.splice(i, 1);
+    burst(b);
+    if (b.kind === "thorn") { lives--; streak = 0; combo = 1; if (lives <= 0) end(); return; }
+    popped++;
+    if (b.kind === "gold") { score += 250; ach("golden"); }
+    else if (b.kind === "snow") { slow = 300; ach("snowflake"); }
+    else {
+      combo = b.c === lastColor ? Math.min(combo + 1, 8) : 1;
+      lastColor = b.c;
+      score += 10 * combo;
+      if (combo >= 5) ach("combo_5");
+    }
+    streak++;
+    if (popped === 1) ach("first_pop");
+    if (streak >= 30) ach("streak_30");
+    if (score >= 2000) ach("score_2000");
+    if (score >= 10000) ach("score_10000");
+    return;
+  }
+  streak = 0; combo = 1;
+}
+function burst(b) { for (let i = 0; i < 10; i++) { const a = Math.random() * Math.PI * 2; pops.push({ x: b.x, y: b.y, vx: Math.cos(a) * 3, vy: Math.sin(a) * 3, life: 24, c: b.kind === "gold" ? "#ffd23f" : b.kind === "thorn" ? "#7a4a2a" : COLORS[b.c] }); } }
+function end() { state = "over"; if (score > best) { best = score; localStorage.bubbleBest = best; } }
+
+cv.addEventListener("pointerdown", (e) => { const r = cv.getBoundingClientRect(); popAt(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * H); });
+addEventListener("keydown", (e) => { if ((e.key === " " || e.key === "Enter") && state !== "play") start(); });
+
+function update() {
+  if (state !== "play") return;
+  frame++;
+  const every = Math.max(14, 45 - Math.floor(score / 300));
+  if (frame % every === 0) spawn();
+  if (slow > 0) slow--;
+  const speed = slow > 0 ? 0.4 : 1;
+  for (const b of bubbles) { b.y += b.vy * speed; b.wob += 0.05; b.x += Math.sin(b.wob) * 0.6; }
+  for (let i = bubbles.length - 1; i >= 0; i--) {
+    if (bubbles[i].y < -bubbles[i].r) {
+      const b = bubbles.splice(i, 1)[0];
+      if (b.kind !== "thorn") { lives--; streak = 0; combo = 1; if (lives <= 0) return end(); }
+    }
+  }
+  for (const p of pops) { p.x += p.vx; p.y += p.vy; p.vy += 0.1; p.life--; }
+  pops = pops.filter((p) => p.life > 0);
+}
+
+function flower(x, c) {
+  g.strokeStyle = "#2e7d4f"; g.lineWidth = 4; g.beginPath(); g.moveTo(x, H); g.lineTo(x, H - 50); g.stroke();
+  g.fillStyle = c; for (let i = 0; i < 6; i++) { const a = (i * Math.PI) / 3; g.beginPath(); g.arc(x + Math.cos(a) * 11, H - 58 + Math.sin(a) * 11, 8, 0, Math.PI * 2); g.fill(); }
+  g.fillStyle = "#ffd23f"; g.beginPath(); g.arc(x, H - 58, 7, 0, Math.PI * 2); g.fill();
+}
+function draw() {
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, "#9ee6ff"); sky.addColorStop(1, "#e8fff2");
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#6fcf8b"; g.fillRect(0, H - 24, W, 24);
+  [60, 150, 240, 330, 420].forEach((x, i) => flower(x, COLORS[i]));
+  for (const b of bubbles) {
+    if (b.kind === "thorn") {
+      g.fillStyle = "#7a4a2a"; g.beginPath();
+      for (let i = 0; i < 16; i++) { const a = (i * Math.PI) / 8, rr = i % 2 ? b.r * 0.7 : b.r; g.lineTo(b.x + Math.cos(a) * rr, b.y + Math.sin(a) * rr); }
+      g.fill(); continue;
+    }
+    const col = b.kind === "gold" ? "#ffd23f" : b.kind === "snow" ? "#ffffff" : COLORS[b.c];
+    g.fillStyle = col + "55"; g.strokeStyle = col; g.lineWidth = 3;
+    g.beginPath(); g.arc(b.x, b.y, b.r, 0, Math.PI * 2); g.fill(); g.stroke();
+    g.fillStyle = "rgba(255,255,255,.8)"; g.beginPath(); g.arc(b.x - b.r * 0.35, b.y - b.r * 0.35, b.r * 0.22, 0, Math.PI * 2); g.fill();
+    if (b.kind === "snow") { g.fillStyle = "#5fc9ff"; g.font = `${b.r}px system-ui`; g.textAlign = "center"; g.fillText("❄", b.x, b.y + b.r * 0.35); }
+    if (b.kind === "gold") { g.fillStyle = "#b8860b"; g.font = `700 ${b.r * 0.8}px system-ui`; g.textAlign = "center"; g.fillText("★", b.x, b.y + b.r * 0.3); }
+  }
+  for (const p of pops) { g.fillStyle = p.c; g.globalAlpha = p.life / 24; g.fillRect(p.x, p.y, 4, 4); g.globalAlpha = 1; }
+  g.fillStyle = "#123"; g.font = "700 20px system-ui"; g.textAlign = "left";
+  if (state === "play") {
+    g.fillText(`Score ${score}`, 14, 30);
+    if (combo > 1) { g.fillStyle = COLORS[lastColor]; g.fillText(`Combo ×${combo}`, 14, 56); }
+    g.textAlign = "right"; g.fillStyle = "#c33"; g.fillText("♥".repeat(Math.max(0, lives)), W - 14, 30);
+    if (slow > 0) { g.fillStyle = "#1d8fd0"; g.fillText("Slow time!", W - 14, 56); }
+  }
+  g.textAlign = "center"; g.fillStyle = "#123";
+  if (state === "title") {
+    g.font = "800 46px system-ui"; g.fillText("Bubble Garden", W / 2, 190);
+    g.font = "500 17px system-ui";
+    ["Click or tap bubbles before they float away.", "Pop the same color in a row for combos.", "★ gold = bonus  ·  ❄ snow = slow time", "Don't pop the thorny ones!"].forEach((l, i) => g.fillText(l, W / 2, 236 + i * 28));
+    g.font = "700 22px system-ui"; g.fillStyle = "#1f9d5a"; g.fillText("Click or press Space to start", W / 2, 400);
+    g.fillStyle = "#123"; g.font = "500 16px system-ui"; g.fillText(`Best: ${best}`, W / 2, 436);
+  }
+  if (state === "over") {
+    g.fillStyle = "rgba(255,255,255,.7)"; g.fillRect(0, 0, W, H); g.fillStyle = "#123";
+    g.font = "800 40px system-ui"; g.fillText("Garden closed!", W / 2, 240);
+    g.font = "600 20px system-ui"; g.fillText(`Score ${score}  ·  Best ${best}`, W / 2, 280);
+    g.fillStyle = "#1f9d5a"; g.font = "700 22px system-ui"; g.fillText("Click to play again", W / 2, 340);
+  }
+}
+let last = performance.now(), acc = 0;
+(function loop(now) { acc += Math.min(100, now - last); last = now; while (acc >= 1000 / 60) { update(); acc -= 1000 / 60; } draw(); requestAnimationFrame(loop); })(last);
+</script>
+</body>
+</html>
