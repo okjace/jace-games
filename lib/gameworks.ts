@@ -354,6 +354,8 @@ export async function inviteMember(session: Session, studioId: string, username:
 export async function answerInvite(session: Session, studioId: string, accept: boolean) {
   const m = await members().one({ studio_id: studioId, user_id: session.user.id });
   if (!m || m.accepted) throw new PublishError("There's no invite to answer.", 404);
+  // Joining needs the same account checks as publishing.
+  if (accept) await requireChecks(session);
   if (accept) await members().update({ studio_id: studioId, user_id: session.user.id }, { accepted: true });
   else await members().remove({ studio_id: studioId, user_id: session.user.id });
 }

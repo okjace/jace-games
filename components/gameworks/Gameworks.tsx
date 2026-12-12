@@ -171,7 +171,7 @@ export function GameworksHome() {
               <b>{s.name}</b><span className="text-xs text-muted">{s.accepted ? s.role : "invited"}</span>
               <a className="text-xs font-semibold text-accent" href={`/studios/${s.slug}`}>Page</a>
               {!s.accepted && (<>
-                <button className={btn} onClick={() => act(() => call(`studios/${s.id}/answer`, "POST", { accept: true }), `You joined ${s.name}.`)}>Join</button>
+                <button className={btn} disabled={!me.checks.ok} title={me.checks.ok ? "" : "Meet the publishing requirements above to join"} onClick={() => act(() => call(`studios/${s.id}/answer`, "POST", { accept: true }), `You joined ${s.name}.`)}>Join</button>
                 <button className={btn} onClick={() => act(() => call(`studios/${s.id}/answer`, "POST", { accept: false }))}>Decline</button>
               </>)}
               {s.accepted && s.role !== "owner" && <button className="text-xs text-danger" onClick={() => act(() => call(`studios/${s.id}/members/${me.user.id}`, "DELETE"))}>Leave</button>}
