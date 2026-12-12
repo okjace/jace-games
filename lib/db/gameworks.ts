@@ -4,7 +4,8 @@ import { supabase, usingSupabase } from "./rooms";
 /** Gameworks tables (supabase/migrations/036_gameworks.sql), with an in-memory stand-in for local development. */
 
 export type FileRef = { key: string; url: string };
-export type VersionFile = FileRef & { name: string; size: number; sha256: string };
+/** A zip can say which program inside it starts the game, and a script to run once before the first play. */
+export type VersionFile = FileRef & { name: string; size: number; sha256: string; start?: string; first_run?: string };
 export type Os = "windows" | "macos" | "linux";
 
 export type Studio = { id: string; slug: string; name: string; about: string; website: string; logo: FileRef | null; created_by: string; created_at: string };

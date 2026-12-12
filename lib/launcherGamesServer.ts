@@ -87,7 +87,7 @@ export function publicGame(g: LauncherGameRow, extra: { studio?: { name: string;
   };
 }
 /** What the maker (and the reviewer) sees. */
-export const ownGame = (g: LauncherGameRow, versions: Version[] = []) => ({ ...publicGame(g, { versions }), all_versions: versions.map(verOut), studio_id: g.studio_id ?? null, screenshot_files: g.screenshots ?? [], status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
+export const ownGame = (g: LauncherGameRow, versions: Version[] = []) => ({ ...publicGame(g, { versions }), all_versions: versions.map(verOut), studio_id: g.studio_id ?? null, visibility: g.visibility ?? "public", screenshot_files: g.screenshots ?? [], status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
 
 function https(v: unknown, what: string, required = false): string {
   const s = typeof v === "string" ? v.trim().slice(0, 300) : "";
@@ -143,6 +143,7 @@ async function cleanPage(body: Record<string, unknown>, owner: string, old: Laun
     features: Object.fromEntries(FEATURES.map(([k]) => [k, f[k] === true])),
     requirements,
     released_at: date,
+    visibility: (["public", "unlisted", "private"] as const).find((v) => v === body.visibility) ?? old?.visibility ?? "public",
   };
   // Pictures or a video taken off the page are deleted.
   if (old) {

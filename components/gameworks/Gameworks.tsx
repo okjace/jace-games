@@ -10,14 +10,15 @@ import { sizeText, uploadFile, type Uploaded } from "./upload";
 /** Gameworks (gameworks.jace.company): publish free games to the Jace Games store, with uploads, versions and studios. */
 
 type Os = "windows" | "macos" | "linux";
-type VFile = { key: string; url: string; name: string; size: number; sha256: string };
+type VFile = { key: string; url: string; name: string; size: number; sha256: string; start?: string; first_run?: string };
+type Vis = "public" | "unlisted" | "private";
 type Ver = { id: string; version: string; changelog: string; files: Partial<Record<Os, VFile>>; size: number; date: string; status: string; review_note: string };
 type Game = {
   id: string; name: string; description: string; tagline: string; long_description: string; genre: string; rating: string; image: string | null;
   homepage: string; web_url: string | null; downloads: Partial<Record<Os, string>>; tags: string[]; languages: string[];
   video: { kind: "upload"; key: string; url: string } | { kind: "youtube"; id: string } | null; screenshot_files: { key: string; url: string }[];
   features: Record<string, boolean>; requirements: Partial<Record<Os, Record<string, string>>>; released_at: string | null; answers: Record<string, boolean>;
-  status: string; review_note: string; studio_id: string | null; by: string; all_versions: Ver[]; download_count: number; can_edit?: boolean;
+  status: string; review_note: string; studio_id: string | null; visibility?: Vis; by: string; all_versions: Ver[]; download_count: number; can_edit?: boolean;
 };
 type Studio = { id: string; slug: string; name: string; role: string; accepted: boolean };
 type Me = {
@@ -147,7 +148,7 @@ export function GameworksHome() {
             {g.image ? <img src={g.image} alt="" className="h-16 w-28 rounded-xl object-cover" /> : <div className="h-16 w-28 rounded-xl bg-foreground/10" />}
             <div className="min-w-0">
               <b>{g.name}</b>
-              <p className="text-xs text-muted">{STATUS[g.status]} · {g.all_versions.length} version{g.all_versions.length === 1 ? "" : "s"} · {g.download_count} downloads{g.studio_id ? ` · ${g.by}` : ""}</p>
+              <p className="text-xs text-muted">{STATUS[g.status]} · {g.all_versions.length} version{g.all_versions.length === 1 ? "" : "s"} · {g.download_count} downloads{g.studio_id ? ` · ${g.by}` : ""} · {({ public: "Public", unlisted: "Unlisted", private: "Private" } as const)[g.visibility ?? "public"]}</p>
               {g.review_note && <p className="text-xs">Note: {g.review_note}</p>}
             </div>
           </a>
@@ -195,14 +196,14 @@ export function GameworksHome() {
 type Form = {
   name: string; tagline: string; description: string; long_description: string; genre: string; homepage: string; web_url: string; downloads: Partial<Record<Os, string>>;
   tags: string; languages: string; answers: Record<string, boolean>; features: Record<string, boolean>; requirements: Partial<Record<Os, Record<string, string>>>;
-  released_at: string; image: string | null; imageUrl: string | null; screenshots: { key: string; url: string }[]; video: Game["video"]; youtube: string; studio: string; free: boolean;
+  released_at: string; image: string | null; imageUrl: string | null; screenshots: { key: string; url: string }[]; video: Game["video"]; youtube: string; studio: string; free: boolean; visibility: Vis;
 };
 const fromGame = (g: Game): Form => ({
   name: g.name, tagline: g.tagline, description: g.description, long_description: g.long_description, genre: g.genre, homepage: g.homepage ?? "", web_url: g.web_url ?? "",
   downloads: g.downloads ?? {}, tags: g.tags.join(", "), languages: g.languages.join(", "), answers: g.answers ?? {}, features: g.features ?? {}, requirements: g.requirements ?? {},
-  released_at: g.released_at ?? "", image: null, imageUrl: g.image, screenshots: g.screenshot_files ?? [], video: g.video, youtube: g.video?.kind === "youtube" ? `https://youtu.be/${g.video.id}` : "", studio: g.studio_id ?? "", free: true,
+  released_at: g.released_at ?? "", image: null, imageUrl: g.image, screenshots: g.screenshot_files ?? [], video: g.video, youtube: g.video?.kind === "youtube" ? `https://youtu.be/${g.video.id}` : "", studio: g.studio_id ?? "", free: true, visibility: g.visibility ?? "public",
 });
-const blank: Form = { name: "", tagline: "", description: "", long_description: "", genre: "Other", homepage: "", web_url: "", downloads: {}, tags: "", languages: "English", answers: {}, features: { single: true }, requirements: {}, released_at: "", image: null, imageUrl: null, screenshots: [], video: null, youtube: "", studio: "", free: false };
+const blank: Form = { name: "", tagline: "", description: "", long_description: "", genre: "Other", homepage: "", web_url: "", downloads: {}, tags: "", languages: "English", answers: {}, features: { single: true }, requirements: {}, released_at: "", image: null, imageUrl: null, screenshots: [], video: null, youtube: "", studio: "", free: false, visibility: "public" };
 
 function Progress({ p }: { p: { name: string; done: number; total: number } | null }) {
   if (!p) return null;
@@ -250,7 +251,7 @@ export function GameEditor({ id }: { id?: string }) {
   return (
     <Shell title={id ? `Edit ${game?.name}` : "Publish a game"}>
       <Checks c={me.checks} />
-      {game && <p className="text-sm">{STATUS[game.status]}{game.review_note ? ` · Note: ${game.review_note}` : ""}</p>}
+      {game && <p className="text-sm">{STATUS[game.status]}{game.review_note ? ` · Note: ${game.review_note}` : ""} · <a className="font-semibold text-accent" href={`https://game.jace.company/store/${game.id}`} target="_blank" rel="noreferrer">See its store page ↗</a></p>}
       <section className={card + " grid gap-4 md:grid-cols-2"}>
         {!id && me.studios.some((s) => s.accepted && s.role !== "member") && (
           <label className={label}>Publish as
@@ -267,6 +268,13 @@ export function GameEditor({ id }: { id?: string }) {
         <label className={label + " md:col-span-2"}>About this game (the store page)<textarea className={area} rows={8} maxLength={8000} value={form.long_description} onChange={(e) => set({ long_description: e.target.value })} /></label>
         <label className={label}>Tags (comma separated)<input className={field} value={form.tags} onChange={(e) => set({ tags: e.target.value })} placeholder="pixel art, roguelike" /></label>
         <label className={label}>Languages<input className={field} value={form.languages} onChange={(e) => set({ languages: e.target.value })} /></label>
+        <label className={label}>Who can see it
+          <select className={field} value={form.visibility} onChange={(e) => set({ visibility: e.target.value as Vis })}>
+            <option value="public">Public: in the store for everyone</option>
+            <option value="unlisted">Unlisted: only people with the link</option>
+            <option value="private">Private: only you (and your studio)</option>
+          </select>
+        </label>
         <label className={label}>Release date<input type="date" className={field} value={form.released_at} onChange={(e) => set({ released_at: e.target.value })} /></label>
         <label className={label}>Website<input className={field} value={form.homepage} onChange={(e) => set({ homepage: e.target.value })} placeholder="https://" /></label>
         <label className={label}>Browser game link (optional)<input className={field} value={form.web_url} onChange={(e) => set({ web_url: e.target.value })} placeholder="https://" /></label>
@@ -301,6 +309,7 @@ export function GameEditor({ id }: { id?: string }) {
           </div>
         )}
         <Progress p={prog} />
+      <p className="text-xs text-muted">Have lots of files? Put the whole game folder in a <b>.zip</b> (or .tar.gz) and upload that. The launcher unpacks it, then starts the program you name (paths inside the zip). A first-run script runs once, before the game&apos;s first start, for setup like installing extras.</p>
       </section>
 
       <section className={card + " flex flex-col gap-3"}>
@@ -337,7 +346,7 @@ export function GameEditor({ id }: { id?: string }) {
 function Versions({ game, me, reload }: { game: Game; me: Me; reload: () => Promise<unknown> }) {
   const [version, setVersion] = useState("");
   const [changelog, setChangelog] = useState("");
-  const [files, setFiles] = useState<Partial<Record<Os, Uploaded & { sha256: string }>>>({});
+  const [files, setFiles] = useState<Partial<Record<Os, Uploaded & { sha256: string; start?: string; first_run?: string }>>>({});
   const [prog, setProg] = useState<{ name: string; done: number; total: number } | null>(null);
   const [msg, setMsg] = useState("");
   const abort = useRef<AbortController | null>(null);
@@ -373,6 +382,10 @@ function Versions({ game, me, reload }: { game: Game; me: Me; reload: () => Prom
           {files[os] ? (<>
             <span>{files[os]!.name} ({sizeText(files[os]!.size)})</span>
             <input className={field + " max-w-xs"} placeholder="SHA-256 (optional)" value={files[os]!.sha256} onChange={(e) => setFiles({ ...files, [os]: { ...files[os]!, sha256: e.target.value } })} />
+            {/\.(zip|tar\.gz|tgz|tar\.xz)$/i.test(files[os]!.name) && (<>
+              <input className={field + " max-w-xs"} placeholder="Program to start, like MyGame/run.sh" value={files[os]!.start ?? ""} onChange={(e) => setFiles({ ...files, [os]: { ...files[os]!, start: e.target.value } })} />
+              <input className={field + " max-w-xs"} placeholder="First-run script (optional), like setup.sh" value={files[os]!.first_run ?? ""} onChange={(e) => setFiles({ ...files, [os]: { ...files[os]!, first_run: e.target.value } })} />
+            </>)}
             <button className="text-xs text-danger" onClick={async () => { await call("uploads/cancel", "POST", { key: files[os]!.key }).catch(() => {}); setFiles({ ...files, [os]: undefined }); }}>Remove</button>
           </>) : <input type="file" disabled={!!prog} onChange={(e) => e.target.files?.[0] && pick(os, e.target.files[0])} />}
         </div>
@@ -381,7 +394,7 @@ function Versions({ game, me, reload }: { game: Game; me: Me; reload: () => Prom
       {prog && <button className={btn + " self-start"} onClick={() => abort.current?.abort()}>Cancel upload</button>}
       <button className={primary + " self-start"} disabled={!!prog || !version || !Object.values(files).some(Boolean)} onClick={async () => {
         try {
-          await call(`games/${game.id}/versions`, "POST", { version, changelog, files: Object.fromEntries(Object.entries(files).filter(([, f]) => f).map(([os, f]) => [os, { key: f!.key, sha256: f!.sha256 }])) });
+          await call(`games/${game.id}/versions`, "POST", { version, changelog, files: Object.fromEntries(Object.entries(files).filter(([, f]) => f).map(([os, f]) => [os, { key: f!.key, sha256: f!.sha256, start: f!.start, first_run: f!.first_run }])) });
           setFiles({}); setVersion(""); setChangelog(""); setMsg("Version sent for review."); await reload();
         } catch (e) { setMsg(String((e as Error).message)); }
       }}>Add version</button>
@@ -414,9 +427,9 @@ export function GameworksReview() {
       <h2 className="text-xl font-bold">Games ({d.games.length})</h2>
       {d.games.map((g) => (
         <div key={g.id} className={card + " flex flex-col gap-2 text-sm"}>
-          <b className="text-base">{g.name}</b><span className="text-muted">by {g.by} · {g.genre} · rated {g.rating}</span>
+          <a className="text-base font-bold text-accent" href={`https://game.jace.company/store/${g.id}`} target="_blank" rel="noreferrer">{g.name} ↗</a><span className="text-muted">by {g.by} · {g.genre} · rated {g.rating}</span>
           <p>{g.description}</p>
-          {g.all_versions.map((v) => <p key={v.id} className="text-xs">Version {v.version}: {Object.entries(v.files).map(([os, f]) => `${os} ${f!.name} (${sizeText(f!.size)})${f!.sha256 ? ` sha256 ${f!.sha256.slice(0, 12)}…` : ""}`).join(" · ")}</p>)}
+          {g.all_versions.map((v) => <p key={v.id} className="text-xs">Version {v.version}: {Object.entries(v.files).map(([os, f]) => `${os} ${f!.name} (${sizeText(f!.size)})${f!.start ? ` starts ${f!.start}` : ""}${f!.first_run ? ` · first run ${f!.first_run}` : ""}${f!.sha256 ? ` sha256 ${f!.sha256.slice(0, 12)}…` : ""}`).join(" · ")}</p>)}
           {noteBox(g.id)}
           <div className="flex gap-2"><button className={primary} onClick={() => decide("game", g.id, "approve")}>Approve</button><button className={btn} onClick={() => decide("game", g.id, "reject")}>Reject</button></div>
         </div>

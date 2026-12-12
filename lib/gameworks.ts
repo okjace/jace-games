@@ -206,7 +206,14 @@ export async function addVersion(session: Session, game: { id: string; name: str
   if (!version) throw new PublishError("Give the version a number or name (like 1.0).");
   if ((await versions().find({ game_id: game.id })).some((v) => v.version === version)) throw new PublishError(`Version ${version} already exists.`);
   const changelog = String(body.changelog ?? "").replace(/[<>]/g, "").trim().slice(0, 4000);
-  const raw = (body.files ?? {}) as Record<string, { key?: unknown; sha256?: unknown }>;
+  const raw = (body.files ?? {}) as Record<string, { key?: unknown; sha256?: unknown; start?: unknown; first_run?: unknown }>;
+  // A path inside the zip: no leading slash, no "..".
+  const inside = (x: unknown) => {
+    const p = String(x ?? "").trim().replace(/\\/g, "/").replace(/^\.\//, "");
+    if (!p) return undefined;
+    if (p.startsWith("/") || p.split("/").includes("..") || p.length > 200) throw new PublishError("Paths inside the zip look like Game/start.sh (no leading / and no ..).");
+    return p;
+  };
   const files: Partial<Record<Os, VersionFile>> = {};
   const used = new Set<string>();
   for (const os of OSES) {
@@ -216,7 +223,10 @@ export async function addVersion(session: Session, game: { id: string; name: str
     if (u.version_id || used.has(u.key)) throw new PublishError("Each file can be in one version only.");
     used.add(u.key);
     const sha256 = typeof f.sha256 === "string" && SHA.test(f.sha256.trim()) ? f.sha256.trim().toLowerCase() : "";
-    files[os] = { key: u.key, url: urlOf(u), name: u.name, size: Number(u.size), sha256 };
+    const zip = /\.(zip|tar\.gz|tgz|tar\.xz)$/i.test(u.name);
+    const start = zip ? inside(f.start) : undefined;
+    const first_run = zip ? inside(f.first_run) : undefined;
+    files[os] = { key: u.key, url: urlOf(u), name: u.name, size: Number(u.size), sha256, ...(start ? { start } : {}), ...(first_run ? { first_run } : {}) };
   }
   const total = Object.values(files).reduce((n, f) => n + f!.size, 0);
   if (!total) throw new PublishError("Upload the game's file for at least one system.");

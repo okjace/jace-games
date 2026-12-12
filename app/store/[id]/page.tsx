@@ -18,7 +18,7 @@ async function find(id: string) {
   const g = await storeGame(id).catch(() => null);
   if (g) return g;
   const c = CATALOG.find((x) => x.id === id);
-  return c ? { ...c, tagline: "", long_description: c.long_description ?? "", tags: [], languages: [], video: null, screenshots: c.screenshots ?? [], features: {}, requirements: {}, released_at: null, updated_at: null, download_count: 0, reasons: [], studio: null, versions: [], latest: null, by: "", web_url: null, published: false } : null;
+  return c ? { ...c, tagline: "", long_description: c.long_description ?? "", tags: [], languages: [], video: null, screenshots: c.screenshots ?? [], features: {}, requirements: {}, released_at: null, updated_at: null, download_count: 0, reasons: [], studio: null, versions: [], latest: null, by: "", web_url: null, published: false, visibility: "public", preview: "" } : null;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
@@ -36,6 +36,8 @@ export default async function GamePage({ params }: { params: Promise<{ id: strin
   return (
     <main className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-10 lg:grid-cols-[1fr_300px]">
       <div className="flex min-w-0 flex-col gap-5">
+        {g.preview && <p className="rounded-2xl border border-accent/40 bg-accent/10 px-4 py-3 text-sm font-semibold">{g.preview}</p>}
+        {g.visibility === "unlisted" && !g.preview && <p className="text-xs text-muted">Unlisted: only people with the link can see this game.</p>}
         <div>
           <Link href="/store" className="text-sm font-semibold text-accent">← Store</Link>
           <h1 className="font-display text-4xl font-extrabold tracking-tight">{g.name}</h1>

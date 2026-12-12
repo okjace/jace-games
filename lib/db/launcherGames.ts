@@ -31,6 +31,8 @@ export type LauncherGameRow = {
   features: Record<string, boolean>;
   requirements: Partial<Record<"windows" | "macos" | "linux", { os?: string; cpu?: string; memory?: string; storage?: string; gpu?: string }>>;
   released_at: string | null;
+  /** public: in the store · unlisted: anyone with the link · private: only its makers (037). */
+  visibility: "public" | "unlisted" | "private";
   download_count: number;
   created_at: string;
   updated_at: string;
