@@ -51,7 +51,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
           <SiteHeader />
           <AutoSignIn />
           <Notices />
-          <main className="relative mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8">{children}</main>
+          <main data-site-main className="relative mx-auto w-full max-w-6xl flex-1 px-4 pt-6 sm:px-6 sm:pt-8">{children}</main>
           <SiteFooter />
           <TermsNotice />
           <ThemeLayer />

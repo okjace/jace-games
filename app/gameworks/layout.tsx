@@ -8,7 +8,7 @@ export default function GameworksLayout({ children }: { children: React.ReactNod
   const link = "rounded-full px-3 py-1.5 text-sm font-semibold text-muted transition-colors hover:bg-foreground/[.05] hover:text-foreground";
   return (
     <>
-      <style>{`[data-site-header],[data-site-footer]{display:none!important}`}</style>
+      <style>{`[data-site-header],[data-site-footer]{display:none!important}[data-site-main]{max-width:none!important;padding:0!important}`}</style>
       <header className="sticky top-0 z-40 border-b border-line bg-panel/85 shadow-[0_1px_0_rgba(0,0,0,0.02),0_8px_24px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-4">
           <Link href="/" className="flex items-center gap-2">
