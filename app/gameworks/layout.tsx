@@ -5,15 +5,15 @@ import Link from "next/link";
  * (the shared ones are hidden here; the root layout still provides sign-in and styles).
  */
 export default function GameworksLayout({ children }: { children: React.ReactNode }) {
-  const link = "rounded-lg px-3 py-1.5 text-sm font-semibold text-white/75 hover:bg-white/10 hover:text-white";
+  const link = "rounded-full px-3 py-1.5 text-sm font-semibold text-muted transition-colors hover:bg-foreground/[.05] hover:text-foreground";
   return (
     <>
       <style>{`[data-site-header],[data-site-footer]{display:none!important}`}</style>
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0d1117] text-white">
+      <header className="sticky top-0 z-40 border-b border-line bg-panel/85 shadow-[0_1px_0_rgba(0,0,0,0.02),0_8px_24px_-16px_rgba(0,0,0,0.18)] backdrop-blur-md">
         <div className="mx-auto flex h-14 w-full max-w-6xl items-center gap-4 px-4">
           <Link href="/" className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-orange-400 to-rose-500 text-sm font-black">G</span>
-            <span className="text-lg font-extrabold tracking-tight">Gameworks</span>
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-sm font-black text-on-accent">G</span>
+            <span className="font-display text-lg font-extrabold tracking-tight">Jace <span className="text-accent">Gameworks</span></span>
           </Link>
           <nav className="flex items-center gap-1">
             <Link href="/" className={link}>Dashboard</Link>
