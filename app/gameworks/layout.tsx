@@ -19,6 +19,7 @@ export default function GameworksLayout({ children }: { children: React.ReactNod
           <nav className="flex items-center gap-1">
             <Link href="/" className={link}>Dashboard</Link>
             <Link href="/new" className={link}>Publish a game</Link>
+            <Link href="/docs" className={link}>Docs</Link>
           </nav>
           <div className="ml-auto"><GameworksAccount /></div>
         </div>

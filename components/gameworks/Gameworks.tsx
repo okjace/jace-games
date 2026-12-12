@@ -505,7 +505,7 @@ if (!string.IsNullOrEmpty(key)) {
     yield return req.SendWebRequest();
 }`}</pre>
           <p><b>See what the player has:</b> <code>GET https://game.jace.company/api/play/achievements</code> with the same Authorization header.</p>
-          <p className="text-muted">Achievements show up once the game is approved and in the store. Players need the Jace Games Launcher 0.6 or newer.</p>
+          <p className="text-muted">Achievements show up once the game is approved and in the store. Players need the Jace Games Launcher 0.6 or newer. More in the <a className="font-semibold text-accent" href="/docs#api">docs</a>.</p>
         </div>
       </details>
     </section>
