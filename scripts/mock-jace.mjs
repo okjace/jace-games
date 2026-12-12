@@ -14,7 +14,7 @@ import { randomUUID } from "node:crypto";
 
 const PORT = Number(process.env.PORT || 4000);
 const SCORES_ON = process.env.MOCK_SCORES !== "off";
-const USER = { sub: "u-oldplayer", username: "oldplayer", picture: null, banned: process.env.MOCK_BANNED === "1", muted: false };
+const USER = { sub: "u-oldplayer", username: "oldplayer", picture: null, banned: process.env.MOCK_BANNED === "1", muted: false, email_verified: true, two_factor: true };
 const FRIEND = { sub: "u-friend", username: "friend", picture: null, banned: false, muted: false };
 const ACCOUNTS = { oldplayer: USER, friend: FRIEND };
 const OTHERS = [

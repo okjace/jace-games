@@ -16,3 +16,8 @@ export type LauncherFile = keyof typeof LAUNCHER_FILES;
 export type LauncherOs = "windows" | "mac" | "linux";
 export const OS_LABEL: Record<LauncherOs, string> = { windows: "Windows", mac: "macOS", linux: "Linux" };
 export const launcherDownload = (f: LauncherFile) => `${LAUNCHER_REPO}/releases/latest/download/${LAUNCHER_FILES[f].file}`;
+
+/** Gameworks: where people publish games (the same app, on its own address). gameworks.localhost works for testing. */
+export const GAMEWORKS_HOST = "gameworks.jace.company";
+export const GAMEWORKS_URL = `https://${GAMEWORKS_HOST}`;
+export const isGameworksHost = (host: string | null | undefined) => !!host && /^gameworks\.(jace\.company|localhost)(:\d+)?$/.test(host);

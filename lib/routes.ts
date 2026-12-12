@@ -1,6 +1,7 @@
 import "server-only";
 import { NextResponse, type NextRequest } from "next/server";
 import { JaceNeedsScope, JaceUnauthorized, JaceUnavailable } from "./jace";
+import { GAMEWORKS_URL, isGameworksHost } from "./sites";
 import { clearSessionCookie, getSession, type Session } from "./session";
 
 /**
@@ -9,6 +10,8 @@ import { clearSessionCookie, getSession, type Session } from "./session";
  * when the page was opened on 127.0.0.1).
  */
 export function appOrigin(req: NextRequest): string {
+  const fwd = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
+  if (isGameworksHost(fwd)) return fwd!.endsWith("jace.company") ? GAMEWORKS_URL : `${req.nextUrl.protocol}//${fwd}`;
   if (process.env.APP_URL) return process.env.APP_URL.replace(/\/$/, "");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
   const proto = req.headers.get("x-forwarded-proto") ?? req.nextUrl.protocol.replace(":", "");

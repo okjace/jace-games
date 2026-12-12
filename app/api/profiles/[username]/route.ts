@@ -13,6 +13,6 @@ export async function GET(req: NextRequest, ctx: RouteContext<"/api/profiles/[us
   if (!row || (!row.public && session?.user.id !== row.user_id)) {
     return NextResponse.json({ error: "That profile is private or doesn't exist." }, { status: 404, headers: LAUNCHER_CORS });
   }
-  const games = (await launcherGameStore().byOwner(row.user_id)).filter((g) => g.status === "approved").map(publicGame);
+  const games = (await launcherGameStore().byOwner(row.user_id)).filter((g) => g.status === "approved").map((g) => publicGame(g));
   return NextResponse.json({ profile: viewOf(row), games }, { headers: LAUNCHER_CORS });
 }

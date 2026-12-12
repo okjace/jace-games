@@ -20,10 +20,22 @@ export type LauncherGameRow = {
   downloads: Partial<Record<"windows" | "macos" | "linux", string>>;
   status: GameStatus;
   review_note: string;
+  // Gameworks (036_gameworks.sql): the store page.
+  studio_id: string | null;
+  tagline: string;
+  long_description: string;
+  tags: string[];
+  languages: string[];
+  video: { kind: "upload"; key: string; url: string } | { kind: "youtube"; id: string } | null;
+  screenshots: { key: string; url: string }[];
+  features: Record<string, boolean>;
+  requirements: Partial<Record<"windows" | "macos" | "linux", { os?: string; cpu?: string; memory?: string; storage?: string; gpu?: string }>>;
+  released_at: string | null;
+  download_count: number;
   created_at: string;
   updated_at: string;
 };
-export type NewLauncherGame = Omit<LauncherGameRow, "id" | "created_at" | "updated_at" | "status" | "review_note">;
+export type NewLauncherGame = Omit<LauncherGameRow, "id" | "created_at" | "updated_at" | "status" | "review_note" | "download_count">;
 
 export interface LauncherGameStore {
   create(g: NewLauncherGame): Promise<LauncherGameRow>;
@@ -31,6 +43,7 @@ export interface LauncherGameStore {
   update(id: string, patch: Partial<LauncherGameRow>): Promise<LauncherGameRow | null>;
   remove(id: string): Promise<void>;
   byOwner(ownerId: string): Promise<LauncherGameRow[]>;
+  byStudio(studioId: string): Promise<LauncherGameRow[]>;
   byStatus(status: GameStatus, limit: number): Promise<LauncherGameRow[]>;
 }
 
@@ -56,6 +69,9 @@ const supabaseStore: LauncherGameStore = {
   async byOwner(ownerId) {
     return check(await supabase().from(T).select().eq("owner_id", ownerId).order("updated_at", { ascending: false }).limit(50)) as LauncherGameRow[];
   },
+  async byStudio(studioId) {
+    return check(await supabase().from(T).select().eq("studio_id", studioId).order("updated_at", { ascending: false }).limit(100)) as LauncherGameRow[];
+  },
   async byStatus(status, limit) {
     return check(await supabase().from(T).select().eq("status", status).order("updated_at", { ascending: status === "pending" }).limit(limit)) as LauncherGameRow[];
   },
@@ -67,7 +83,7 @@ const mem = () => (g.__jgLauncherGames ??= new Map());
 const memoryStore: LauncherGameStore = {
   async create(x) {
     const now = new Date().toISOString();
-    const row: LauncherGameRow = { ...structuredClone(x), id: crypto.randomUUID(), status: "pending", review_note: "", created_at: now, updated_at: now };
+    const row: LauncherGameRow = { ...structuredClone(x), id: crypto.randomUUID(), status: "pending", review_note: "", download_count: 0, created_at: now, updated_at: now };
     mem().set(row.id, row);
     return structuredClone(row);
   },
@@ -87,6 +103,9 @@ const memoryStore: LauncherGameStore = {
   },
   async byOwner(ownerId) {
     return [...mem().values()].filter((r) => r.owner_id === ownerId).sort((a, b) => b.updated_at.localeCompare(a.updated_at)).map((r) => structuredClone(r));
+  },
+  async byStudio(studioId) {
+    return [...mem().values()].filter((r) => r.studio_id === studioId).map((r) => structuredClone(r));
   },
   async byStatus(status, limit) {
     return [...mem().values()].filter((r) => r.status === status).slice(0, limit).map((r) => structuredClone(r));

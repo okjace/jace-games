@@ -10,7 +10,7 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   if (!isSiteOwner(session?.user.id)) return NextResponse.json({ error: "Only the site owner can review games." }, { status: 403 });
   const store = launcherGameStore();
   const [pending, approved] = await Promise.all([store.byStatus("pending", 100), store.byStatus("approved", 200)]);
-  return NextResponse.json({ pending: pending.map(ownGame), approved: approved.map(ownGame) }, { headers: { "Cache-Control": "no-store" } });
+  return NextResponse.json({ pending: pending.map((g) => ownGame(g)), approved: approved.map((g) => ownGame(g)) }, { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(req: NextRequest): Promise<NextResponse> {

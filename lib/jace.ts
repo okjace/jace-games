@@ -67,6 +67,9 @@ export type UserInfo = {
   picture: string | null;
   banned: boolean;
   muted: boolean;
+  /** Shared with Jace's own apps only (Gameworks requires both to publish). */
+  email_verified?: boolean;
+  two_factor?: boolean;
 };
 
 async function call(token: string, path: string, init?: RequestInit): Promise<unknown> {
@@ -107,6 +110,8 @@ export async function getUserInfo(token: string): Promise<UserInfo> {
     picture: typeof data.picture === "string" ? data.picture : null,
     banned: !!data.banned,
     muted: !!data.muted,
+    email_verified: data.email_verified === true,
+    two_factor: data.two_factor === true,
   };
 }
 

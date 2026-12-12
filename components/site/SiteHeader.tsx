@@ -16,6 +16,7 @@ const LINKS: { href: string; label: string; icon: string; signedIn?: boolean; ma
   { href: "/#games", label: "Games", icon: "🎮", match: (p) => p.startsWith("/play") || p.startsWith("/r/") },
   { href: "/leaderboards", label: "Leaderboards", icon: "🏆", match: (p) => p.startsWith("/leaderboards") },
   { href: "/people", label: "People", icon: "👥", match: (p) => p.startsWith("/people") || p.startsWith("/u/") },
+  { href: "/store", label: "Store", icon: "🛒", match: (p) => p.startsWith("/store") },
   { href: "/publish", label: "Publish", icon: "📦", match: (p) => p.startsWith("/publish") },
   { href: "https://live.jace.company", label: "Jace Live ↗", icon: "📺", match: () => false },
 ];

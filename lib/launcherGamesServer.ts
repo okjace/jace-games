@@ -4,6 +4,7 @@ import { emailUser, siteEmail } from "./email";
 import { UPLOAD_PATH } from "./live/media";
 import { isSiteOwner } from "./owner";
 import type { Session } from "./session";
+import type { Version } from "./db/gameworks";
 
 /**
  * Publishing games to the Jace Games Launcher's store. Every game must be free.
@@ -41,9 +42,38 @@ export function ratingFrom(answers: Record<string, boolean>): Rating {
 
 const media = (path: string | null) => (path ? `/api/live/media/${path}` : null);
 
-/** What the store and profiles show. */
-export function publicGame(g: LauncherGameRow) {
+export const FEATURES = [
+  ["single", "Single player"],
+  ["multi_local", "Local multiplayer"],
+  ["multi_online", "Online multiplayer"],
+  ["coop", "Co-op"],
+  ["controller", "Controller support"],
+  ["cloud_saves", "Cloud saves"],
+  ["achievements", "Achievements"],
+  ["offline", "Plays offline"],
+] as const;
+const verOut = (v: Version) => ({ id: v.id, version: v.version, changelog: v.changelog, files: v.files, size: v.total_bytes, date: v.created_at, status: v.status, review_note: v.review_note });
+
+/** What the store and profiles show (versions: the approved ones, newest first). */
+export function publicGame(g: LauncherGameRow, extra: { studio?: { name: string; slug: string; logo: string | null } | null; versions?: Version[] } = {}) {
+  const vs = (extra.versions ?? []).filter((v) => v.status === "approved").sort((a, b) => b.created_at.localeCompare(a.created_at)).map(verOut);
   return {
+    tagline: g.tagline ?? "",
+    long_description: g.long_description ?? "",
+    tags: g.tags ?? [],
+    languages: g.languages ?? [],
+    video: g.video ?? null,
+    screenshots: (g.screenshots ?? []).map((x) => x.url),
+    features: g.features ?? {},
+    requirements: g.requirements ?? {},
+    released_at: g.released_at ?? null,
+    updated_at: g.updated_at,
+    download_count: g.download_count ?? 0,
+    reasons: QUESTIONS.filter((q) => g.answers?.[q.id]).map((q) => q.text),
+    studio: extra.studio ?? null,
+    owner_id: g.owner_id,
+    versions: vs,
+    latest: vs[0] ?? null,
     id: g.id,
     name: g.name,
     description: g.description,
@@ -57,7 +87,7 @@ export function publicGame(g: LauncherGameRow) {
   };
 }
 /** What the maker (and the reviewer) sees. */
-export const ownGame = (g: LauncherGameRow) => ({ ...publicGame(g), status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
+export const ownGame = (g: LauncherGameRow, versions: Version[] = []) => ({ ...publicGame(g, { versions }), all_versions: versions.map(verOut), studio_id: g.studio_id ?? null, screenshot_files: g.screenshots ?? [], status: g.status, review_note: g.review_note, answers: g.answers, updated_at: g.updated_at });
 
 function https(v: unknown, what: string, required = false): string {
   const s = typeof v === "string" ? v.trim().slice(0, 300) : "";
@@ -75,7 +105,69 @@ function https(v: unknown, what: string, required = false): string {
   return u.toString();
 }
 
-function clean(body: Record<string, unknown>, session: Session): NewLauncherGame {
+const words = (v: unknown, n: number, len: number) =>
+  (Array.isArray(v) ? v : String(v ?? "").split(","))
+    .map((x) => String(x).replace(/[<>]/g, "").trim().slice(0, len))
+    .filter(Boolean)
+    .slice(0, n);
+const short = (v: unknown, n: number) => String(v ?? "").replace(/[<>]/g, "").trim().slice(0, n);
+const YT = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/;
+
+/** The store-page fields (Gameworks). Files must be the publisher's own finished uploads. */
+async function cleanPage(body: Record<string, unknown>, owner: string, old: LauncherGameRow | null) {
+  const { ownedFile, mediaRef } = await import("./gameworks");
+  const shots = await Promise.all(words(body.screenshots, 8, 300).map(async (k) => mediaRef(await ownedFile(owner, k, "media"))));
+  let video: LauncherGameRow["video"] = null;
+  const v = body.video as { kind?: unknown; key?: unknown; url?: unknown } | null | undefined;
+  if (v?.kind === "upload") video = { kind: "upload", ...mediaRef(await ownedFile(owner, v.key, "media")) };
+  else if (v?.kind === "youtube") {
+    const id = YT.exec(String(v.url ?? ""))?.[1];
+    if (!id) throw new PublishError("That isn't a YouTube video link.");
+    video = { kind: "youtube", id };
+  }
+  const f = (body.features ?? {}) as Record<string, unknown>;
+  const rq = (body.requirements ?? {}) as Record<string, Record<string, unknown> | undefined>;
+  const requirements = Object.fromEntries(
+    (["windows", "macos", "linux"] as const)
+      .map((os) => [os, Object.fromEntries((["os", "cpu", "memory", "gpu", "storage"] as const).map((k) => [k, short(rq[os]?.[k], 80)]).filter(([, x]) => x))] as const)
+      .filter(([, x]) => Object.keys(x).length),
+  );
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(String(body.released_at ?? "")) ? String(body.released_at) : null;
+  const page = {
+    tagline: short(body.tagline, 120),
+    long_description: short(body.long_description, 8000),
+    tags: words(body.tags, 10, 24),
+    languages: words(body.languages, 20, 30),
+    screenshots: shots,
+    video,
+    features: Object.fromEntries(FEATURES.map(([k]) => [k, f[k] === true])),
+    requirements,
+    released_at: date,
+  };
+  // Pictures or a video taken off the page are deleted.
+  if (old) {
+    const keep = new Set([...shots.map((x) => x.key), video?.kind === "upload" ? video.key : ""]);
+    const gone = [...(old.screenshots ?? []).map((x) => x.key), old.video?.kind === "upload" ? old.video.key : ""].filter((k) => k && !keep.has(k));
+    if (gone.length) await (await import("./gameworks")).deleteFiles(gone);
+  }
+  return page;
+}
+
+/** Can this person change the game? (its publisher, or an owner/admin of its studio) */
+export async function canEdit(session: Session, row: LauncherGameRow) {
+  if (row.studio_id) {
+    const { ownerFor } = await import("./gameworks");
+    return ownerFor(session, row.studio_id).then(() => true, () => false);
+  }
+  return row.owner_id === session.user.id;
+}
+export const ownerKey = (row: Pick<LauncherGameRow, "studio_id" | "owner_id">) => (row.studio_id ? `studio:${row.studio_id}` : `user:${row.owner_id}`);
+
+async function clean(body: Record<string, unknown>, session: Session, old: LauncherGameRow | null): Promise<NewLauncherGame> {
+  const gw = await import("./gameworks");
+  // A game keeps the studio it was published as.
+  const { owner, studio } = old ? { owner: ownerKey(old), studio: old.studio_id ? await gw.studioById(old.studio_id) : null } : await gw.ownerFor(session, body.studio);
+  const hasFiles = old ? (await gw.gameVersions(old.id)).length > 0 : body.files_coming === true;
   const name = String(body.name ?? "").replace(/[<>]/g, "").trim().slice(0, 60);
   if (name.length < 2) throw new PublishError("Give your game a name.");
   const description = String(body.description ?? "").replace(/[<>]/g, "").trim().slice(0, 500);
@@ -89,28 +181,31 @@ function clean(body: Record<string, unknown>, session: Session): NewLauncherGame
     (["windows", "macos", "linux"] as const).map((os) => [os, https(d[os], `the ${os === "macos" ? "Mac" : os[0].toUpperCase() + os.slice(1)} download link`)]).filter(([, v]) => v),
   );
   const web_url = https(body.web_url, "the browser game link");
-  if (!web_url && Object.keys(downloads).length === 0) throw new PublishError("Add a download link (or a link to play it in the browser).");
+  if (!web_url && Object.keys(downloads).length === 0 && !hasFiles) throw new PublishError("Add a download link (or a link to play it in the browser).");
   const homepage = https(body.homepage, "the website link");
-  let image_path: string | null = null;
+  // Leaving the picture out keeps the old one (null removes it).
+  let image_path: string | null = body.image === undefined ? (old?.image_path ?? null) : null;
   if (body.image) {
     const p = String(body.image);
     const folder = session.user.id.replace(/[^A-Za-z0-9_-]/g, "_").slice(0, 64);
     if (!UPLOAD_PATH.test(p) || !p.startsWith(`${folder}/`)) throw new PublishError("That picture isn't one of your uploads.");
     image_path = p;
   }
-  return { owner_id: session.user.id, owner_name: session.user.displayName || session.user.username, name, description, genre, rating: ratingFrom(answers), answers, image_path, homepage, web_url, downloads };
+  const page = await cleanPage(body, owner, old);
+  return { ...page, studio_id: studio?.id ?? null, owner_id: old?.owner_id ?? session.user.id, owner_name: studio?.name ?? old?.owner_name ?? (session.user.displayName || session.user.username), name, description, genre, rating: ratingFrom(answers), answers, image_path, homepage, web_url, downloads };
 }
 
 export async function submitGame(session: Session, body: Record<string, unknown>) {
+  await (await import("./gameworks")).requireChecks(session);
   const store = launcherGameStore();
   const mine = await store.byOwner(session.user.id);
   if (mine.filter((g) => g.status === "pending").length >= 5) throw new PublishError("You have 5 games waiting for review. Wait for those first.", 429);
-  const row = await store.create(clean(body, session));
+  const row = await store.create(await clean(body, session, null));
   siteEmail("reports", {
     subject: `New game to review: ${row.name}`,
     heading: "🎮 a game was submitted",
     message: `${row.owner_name} submitted ${row.name} (${row.genre}, rated ${row.rating}) to the Jace Games store.\n\n${row.description}`,
-    button: { label: "Review it", url: "/publish/review" },
+    button: { label: "Review it", url: "https://gameworks.jace.company/review" },
   });
   return row;
 }
@@ -119,14 +214,18 @@ export async function submitGame(session: Session, body: Record<string, unknown>
 export async function editGame(session: Session, id: string, body: Record<string, unknown>) {
   const store = launcherGameStore();
   const row = await store.get(id);
-  if (!row || row.owner_id !== session.user.id || row.status === "removed") throw new PublishError("That game isn't yours.", 404);
-  return store.update(id, { ...clean(body, session), status: "pending", review_note: "" });
+  if (!row || row.status === "removed" || !(await canEdit(session, row))) throw new PublishError("That game isn't yours.", 404);
+  await (await import("./gameworks")).requireChecks(session);
+  return store.update(id, { ...(await clean(body, session, row)), status: "pending", review_note: "" });
 }
 
 export async function deleteGame(session: Session, id: string) {
   const store = launcherGameStore();
   const row = await store.get(id);
-  if (!row || (row.owner_id !== session.user.id && !isSiteOwner(session.user.id))) throw new PublishError("That game isn't yours.", 404);
+  if (!row || !(isSiteOwner(session.user.id) || (await canEdit(session, row)))) throw new PublishError("That game isn't yours.", 404);
+  const gw = await import("./gameworks");
+  for (const v of await gw.gameVersions(id)) await gw.removeVersion(v);
+  await gw.deleteFiles([...(row.screenshots ?? []).map((x) => x.key), row.video?.kind === "upload" ? row.video.key : ""].filter(Boolean));
   await store.remove(id);
 }
 
@@ -141,6 +240,12 @@ export async function reviewGame(session: Session, id: string, decision: unknown
   const r = ORDER.includes(rating as Rating) ? (rating as Rating) : row.rating;
   const text = typeof note === "string" ? note.replace(/[<>]/g, "").trim().slice(0, 500) : "";
   const updated = await store.update(id, { status, review_note: text, rating: r });
+  // Approving a game approves the versions sent with it.
+  if (status === "approved") {
+    const { gameVersions } = await import("./gameworks");
+    const { versions } = await import("./db/gameworks");
+    for (const v of await gameVersions(id)) if (v.status === "pending") await versions().update({ id: v.id }, { status: "approved" });
+  }
   emailUser(row.owner_id, "moderation", {
     subject: status === "approved" ? `${row.name} is in the Jace Games store!` : status === "rejected" ? `${row.name} wasn't approved yet` : `${row.name} was taken out of the Jace Games store`,
     heading: status === "approved" ? "🎉 your game is live" : status === "rejected" ? "📝 changes needed" : "🛡️ game taken down",
@@ -148,7 +253,7 @@ export async function reviewGame(session: Session, id: string, decision: unknown
       status === "approved"
         ? `${row.name} was approved and is now in the Jace Games Launcher's store, free for everyone.${text ? `\n\nNote from the reviewer: ${text}` : ""}`
         : `${row.name} ${status === "rejected" ? "wasn't approved yet" : "was taken out of the store"}.${text ? `\n\nWhy: ${text}` : ""}\n\nYou can change it and send it again from your games page.`,
-    button: { label: "Your games", url: "/publish" },
+    button: { label: "Your games", url: "https://gameworks.jace.company" },
   });
   return updated;
 }

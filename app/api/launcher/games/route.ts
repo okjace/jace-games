@@ -8,7 +8,7 @@ import { LAUNCHER_CORS, sessionFrom } from "@/lib/requestSession";
 export async function GET(req: NextRequest): Promise<NextResponse> {
   const session = await sessionFrom(req);
   if (!session) return NextResponse.json({ error: "Sign in with Jace." }, { status: 401, headers: LAUNCHER_CORS });
-  const games = (await launcherGameStore().byOwner(session.user.id)).map(ownGame);
+  const games = (await launcherGameStore().byOwner(session.user.id)).map((g) => ownGame(g));
   return NextResponse.json({ games, questions: QUESTIONS, genres: GENRES }, { headers: { ...LAUNCHER_CORS, "Cache-Control": "no-store" } });
 }
 
