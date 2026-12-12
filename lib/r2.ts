@@ -76,11 +76,14 @@ export async function finishUpload(key: string, uploadId: string, parts: { part:
   if (res.status === 404 || text.includes("<Error>")) throw new Error("The upload couldn't be finished. Try again.");
 }
 /** The parts R2 has for an upload (so the browser doesn't need to read each part's ETag). */
-export async function listParts(key: string, uploadId: string): Promise<{ part: number; etag: string }[]> {
+export async function listParts(key: string, uploadId: string): Promise<{ parts: { part: number; etag: string }[]; said: string }> {
   const out: { part: number; etag: string }[] = [];
-  let marker = "0";
+  let marker = "";
+  let said = "";
   for (let i = 0; i < 20; i++) {
-    const text = await (await send("GET", key, { uploadId, "max-parts": "1000", "part-number-marker": marker })).text();
+    const res = await send("GET", key, marker ? { uploadId, "part-number-marker": marker } : { uploadId });
+    const text = await res.text();
+    if (!said) said = `${res.status} ${text.replace(/\s+/g, " ").slice(0, 160)}`;
     for (const m of text.matchAll(/<Part>([\s\S]*?)<\/Part>/g)) {
       const n = Number(/<PartNumber>(\d+)<\/PartNumber>/.exec(m[1])?.[1]);
       const etag = /<ETag>([^<]+)<\/ETag>/.exec(m[1])?.[1]?.replace(/&quot;/g, '"');
@@ -90,7 +93,7 @@ export async function listParts(key: string, uploadId: string): Promise<{ part: 
     marker = /<NextPartNumberMarker>(\d+)<\/NextPartNumberMarker>/.exec(text)?.[1] ?? "";
     if (!marker) break;
   }
-  return out;
+  return { parts: out, said };
 }
 export async function abortUpload(key: string, uploadId: string) {
   await send("DELETE", key, { uploadId }).catch(() => {});
