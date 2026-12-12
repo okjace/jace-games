@@ -43,7 +43,7 @@ export function viewOf(row: GameProfileRow, jacePicture: string | null = null): 
     pronouns: row.pronouns,
     website: row.website,
     links: row.links ?? [],
-    avatar: media(row.avatar_path) ?? jacePicture,
+    avatar: media(row.avatar_path) ?? jacePicture ?? row.jace_picture ?? null,
     banner: media(row.banner_path),
     accent: row.accent,
     public: row.public,
@@ -57,7 +57,18 @@ const cleanName = (s: string) => s.toLowerCase().replace(/[^a-z0-9_.]/g, "").sli
 export async function myProfile(session: Session): Promise<GameProfileRow> {
   const store = gameProfileStore();
   const have = await store.get(session.user.id);
-  if (have) return have;
+  if (have) {
+    // Keep the Jace picture current, so the public profile can show it.
+    const pic = session.user.picture ?? null;
+    if ((have.jace_picture ?? null) !== pic) {
+      const { created_at, updated_at, ...rest } = have;
+      void created_at;
+      void updated_at;
+      const saved = await store.save({ ...rest, jace_picture: pic }).catch(() => null);
+      if (saved && saved !== "taken") return saved;
+    }
+    return have;
+  }
   let base = cleanName(session.user.username);
   if (base.length < 3 || RESERVED.has(base)) base = `player${base}`.slice(0, 20).padEnd(3, "0");
   for (let i = 0; i < 20; i++) {
@@ -72,6 +83,7 @@ export async function myProfile(session: Session): Promise<GameProfileRow> {
       links: [],
       avatar_path: null,
       banner_path: null,
+      jace_picture: session.user.picture ?? null,
       accent: "",
       public: true,
     });

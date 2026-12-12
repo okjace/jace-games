@@ -13,6 +13,8 @@ export type GameProfileRow = {
   links: { label: string; url: string }[];
   avatar_path: string | null;
   banner_path: string | null;
+  /** The Jace account picture (039): shown when there's no profile picture. */
+  jace_picture?: string | null;
   accent: string;
   public: boolean;
   created_at: string;
