@@ -113,9 +113,11 @@ export async function beginUpload(session: Session, body: Record<string, unknown
     }
   }
   if (!r2.r2Ready()) throw new PublishError("Uploads aren't switched on yet.", 503);
-  const uploadId = await r2.startUpload(key, type);
+  // Up to 5 GB goes in one piece; bigger files in parts.
+  const single = size <= 5 * 1024 ** 3;
+  const uploadId = single ? r2.SINGLE : await r2.startUpload(key, type);
   await uploads().insert({ key, owner, uploaded_by: session.user.id, kind, name, size, upload_id: uploadId, status: "uploading", game_id: body.game ? String(body.game) : null });
-  const part = partSize(size);
+  const part = single ? size : partSize(size);
   return { key, store: "r2" as const, partSize: part, parts: Math.ceil(size / part) };
 }
 
@@ -129,7 +131,21 @@ export async function partLinks(session: Session, key: string, parts: unknown) {
   const u = await myUpload(session, key);
   if (u.status !== "uploading" || !u.upload_id) throw new PublishError("That upload is already finished.");
   const list = (Array.isArray(parts) ? parts : []).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 10_000).slice(0, 50);
+  if (u.upload_id === r2.SINGLE) return { 1: r2.fileUrl(key) };
   return Object.fromEntries(list.map((n) => [n, r2.partUrl(key, u.upload_id!, n)]));
+}
+/** Is the whole file in R2? Then it's done. */
+async function checkArrived(u: Awaited<ReturnType<typeof myUpload>>) {
+  const key = u.key;
+  const real = await r2.sizeOf(key);
+  if (real === null || real !== Number(u.size)) {
+    console.error("R2 upload incomplete", key, real, u.size);
+    await r2.removeFile(key);
+    await uploads().remove({ key });
+    throw new PublishError(real === null ? "The file didn't reach storage. Try again." : "The upload didn't arrive whole. Try again.");
+  }
+  await uploads().update({ key }, { status: "done", upload_id: null, url: r2.publicUrl(key) });
+  return fileOf({ ...u, status: "done", url: r2.publicUrl(key) });
 }
 /** Vercel Blob: may this person upload to this path right now? (the Blob upload token handshake) */
 export async function blobAllowed(session: Session, key: string) {
@@ -150,6 +166,10 @@ export async function finishUpload(session: Session, key: string, parts: unknown
     await uploads().update({ key }, { status: "done", url: b.url });
     return fileOf({ ...u, status: "done", url: b.url });
   }
+  if (u.upload_id === r2.SINGLE) {
+    void parts;
+    return checkArrived(u);
+  }
   // The browser's ETags when it could read them; otherwise ask R2 (the bucket's CORS may hide them).
   const sent = (Array.isArray(parts) ? parts : []).map((p) => ({ part: Number((p as { part?: unknown }).part), etag: String((p as { etag?: unknown }).etag ?? "") }));
   const expected = Math.ceil(Number(u.size) / partSize(Number(u.size)));
@@ -163,14 +183,7 @@ export async function finishUpload(session: Session, key: string, parts: unknown
     }
   }
   await r2.finishUpload(key, u.upload_id!, list);
-  const real = await r2.sizeOf(key);
-  if (real === null || real !== Number(u.size)) {
-    await r2.removeFile(key);
-    await uploads().remove({ key });
-    throw new PublishError("The upload didn't arrive whole. Try again.");
-  }
-  await uploads().update({ key }, { status: "done", upload_id: null, url: r2.publicUrl(key) });
-  return fileOf({ ...u, status: "done", url: r2.publicUrl(key) });
+  return checkArrived(u);
 }
 export async function cancelUpload(session: Session, key: string) {
   const u = await myUpload(session, key);

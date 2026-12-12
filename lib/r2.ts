@@ -56,6 +56,8 @@ async function send(method: string, key: string, query: Record<string, string> =
   return res;
 }
 
+/** The upload id kept for files sent in one piece (no multipart upload on R2). */
+export const SINGLE = "single";
 /** Starts a multipart upload; returns its id. */
 export async function startUpload(key: string, type: string): Promise<string> {
   const text = await (await send("POST", key, { uploads: "" }, "", { "content-type": type })).text();
@@ -83,7 +85,7 @@ export async function listParts(key: string, uploadId: string): Promise<{ parts:
   for (let i = 0; i < 20; i++) {
     const res = await send("GET", key, marker ? { uploadId, "part-number-marker": marker } : { uploadId });
     const text = await res.text();
-    if (!said) said = `${res.status} ${text.replace(/\s+/g, " ").slice(0, 160)}`;
+    if (!said) said = `${res.status} ${text.replace(/\s+/g, " ").slice(0, 3000)}`;
     for (const m of text.matchAll(/<Part>([\s\S]*?)<\/Part>/g)) {
       const n = Number(/<PartNumber>(\d+)<\/PartNumber>/.exec(m[1])?.[1]);
       const etag = /<ETag>([^<]+)<\/ETag>/.exec(m[1])?.[1]?.replace(/&quot;/g, '"');
@@ -95,7 +97,10 @@ export async function listParts(key: string, uploadId: string): Promise<{ parts:
   }
   return { parts: out, said };
 }
+/** A signed link to PUT a whole file in one go (files up to 5 GB). */
+export const fileUrl = (key: string) => sign("PUT", key, {}, { presign: 6 * 3600 }).url;
 export async function abortUpload(key: string, uploadId: string) {
+  if (uploadId === SINGLE) return removeFile(key);
   await send("DELETE", key, { uploadId }).catch(() => {});
 }
 /** The stored file's real size (null if it isn't there). */
