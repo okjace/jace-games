@@ -13,26 +13,6 @@ function goTo(url: string) {
   window.location.assign(url);
 }
 
-const cookie = (name: string) => typeof document !== "undefined" && document.cookie.split("; ").some((c) => c.startsWith(`${name}=`) && c.length > name.length + 1);
-
-/**
- * Signing in by itself: when someone opens Jace Live signed out, ask Jace
- * quietly (prompt=none). Signed in to Jace → back with a code, no clicks.
- * Not signed in (or auto sign-in switched off) → back with an error, and the
- * Sign in button shows. Never again for 6 hours after a no, and never after
- * signing out on purpose (see lib/accounts.ts).
- */
-export function AutoSignIn() {
-  const { user } = useScores();
-  useEffect(() => {
-    if (user || window.top !== window || navigator.webdriver) return;
-    if (cookie("jg_auto_tried") || cookie("jg_signed_out")) return;
-    const url = new URL(window.location.href);
-    if (url.searchParams.has("error") || url.pathname.startsWith("/api/")) return;
-    window.location.replace(`/api/auth/signin?silent=1&next=${encodeURIComponent(url.pathname + url.search)}`);
-  }, [user]);
-  return null;
-}
 
 /**
  * The account button in the top bar: the Jace accounts used on this device
